@@ -2,6 +2,7 @@
 """Generate unique raster Open Graph cards from the site's existing SVG artwork."""
 from __future__ import annotations
 import re
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 import cairosvg
@@ -104,15 +105,24 @@ def main():
         html, n = re.subn(r'<meta\s+name=["\']twitter:image["\']\s+content=["\'][^"\']+["\']\s*/?>', f'<meta name="twitter:image" content="{public_url}">', html, count=1, flags=re.I)
         if n != 1:
             raise RuntimeError(f"Could not update Twitter image in {page}")
-        html = re.sub(r'<meta\s+property=["\']og:image:(?:type|width|height|alt)["\'][^>]*>', "", html, flags=re.I)
+        # Normalize all Open Graph image properties to one canonical set.
+        html = re.sub(r'<meta\s+property=["\']og:image:(?:type|width|height|alt)["\'][^>]*>\s*', "", html, flags=re.I)
         metadata = (
-            f'\n<meta property="og:image:type" content="image/jpeg">'
-            f'\n<meta property="og:image:width" content="1200">'
-            f'\n<meta property="og:image:height" content="630">'
-            f'\n<meta property="og:image:alt" content="{title.replace(chr(34), "&quot;")}">'
+            '<meta property="og:image:type" content="image/jpeg">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{escape(title, quote=True)}">'
         )
-        html = re.sub(r'(<meta\s+property=["\']og:image["\']\s+content=["\'][^"\']+["\']\s*/?>)', r'\1' + metadata, html, count=1, flags=re.I)
-        page.write_text(html, encoding="utf-8")
+        html = re.sub(
+            r'(<meta\s+property=["\']og:image["\']\s+content=["\'][^"\']+["\']\s*/?>)\s*',
+            lambda match: match.group(1) + "\\n" + metadata + "\\n",
+            html,
+            count=1,
+            flags=re.I,
+        )
+        # Avoid needless file rewrites; a second run with the same inputs is a no-op.
+        if html != page.read_text(encoding="utf-8"):
+            page.write_text(html, encoding="utf-8")
         count += 1
     print(f"Generated {count} unique 1200x630 JPEG social cards.")
 
