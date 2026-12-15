@@ -4,27 +4,30 @@ on:
   push:
     branches:
       - fix/social-preview-raster-cards-20261118
+      - publish-arduino-uno-sensor-interfacing-2026-11-20
     paths:
       - 'assets/*.svg'
       - 'assets/*-social.png'
       - scripts/generate_social_cards.py
+      - sitemap.xml
 
 permissions:
   contents: write
 
 concurrency:
-  group: social-card-generation
-  cancel-in-progress: false
+  group: social-card-generation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   generate:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out branch
+      - name: Check out triggering branch
         uses: actions/checkout@v4
         with:
-          ref: fix/social-preview-raster-cards-20261118
+          ref: ${{ github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -37,10 +40,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social '*.html' */index.html
+          git add -A -- assets/social '*.html' '*/index.html'
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else
             git commit -m "Generate raster social preview cards for all pages"
-            git push origin HEAD:fix/social-preview-raster-cards-20261118
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
