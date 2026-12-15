@@ -115,7 +115,7 @@ def main():
         )
         html = re.sub(
             r'(<meta\s+property=["\']og:image["\']\s+content=["\'][^"\']+["\']\s*/?>)\s*',
-            lambda match: match.group(1) + "\\n" + metadata + "\\n",
+            lambda match: match.group(1) + "\n" + metadata + "\n",
             html,
             count=1,
             flags=re.I,
