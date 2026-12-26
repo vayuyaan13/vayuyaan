@@ -212,3 +212,26 @@ Scope: the ten existing article pages in this repository only. The review checke
 The `/esp32/` URL is an intentional legacy redirect to `/what-is-esp32/`, marked `noindex,follow`; it is not a second article and was not changed.
 
 No broad rewrites, new articles, canonical changes, redirects or Search Console actions were made. Keep the ten pages' existing ownership boundaries and review new performance data before making further title or content changes.
+
+## NodeMCU ESP8266 CP2102 troubleshooting guide (27 December 2026)
+
+New GitHub Pages URL: `nodemcu-esp8266-cp2102-upload-troubleshooting/`.
+
+- Search intent: diagnose USB detection, missing COM ports and Arduino IDE upload failures on NodeMCU ESP8266 boards.
+- Content boundary: this is a diagnostic guide, not a second general NodeMCU setup tutorial. The WordPress.com article covers initial CP2102 driver installation, Arduino IDE setup and a first test. This GitHub page covers fault isolation after setup: data cable, CP210x versus CH340 bridge identification, Windows Device Manager, COM port selection, upload errors, serial output and power safety.
+- Main-site boundary: the Vayuyaan product page remains the commercial destination for the NodeMCU ESP8266 CP2102 board. The GitHub guide links to it only where relevant. No file, setting, content, metadata, link, sitemap, redirect or Search Console configuration on `vayuyaan.com` was changed.
+- Canonical: `https://vayuyaan13.github.io/vayuyaan/nodemcu-esp8266-cp2102-upload-troubleshooting/`.
+- The page is linked from the GitHub Pages homepage and included in the GitHub Pages sitemap.
+- One original SVG diagnostic flow diagram was added to explain the order of checks.
+- The guide does not claim that the code or board was physically tested. It advises readers to identify the actual USB bridge chip because some NodeMCU-style boards use CH340/CH341 rather than CP2102.
+- Technical references include Silicon Labs CP210x drivers, WCH CH341SER drivers and the ESP8266 Arduino Core documentation.
+
+### Canonical and sitemap validation (27 December 2026)
+
+- Confirmed the new page's canonical points to its own GitHub Pages URL.
+- Confirmed the new canonical URL is present in the sitemap.
+- Checked all 17 sitemap URLs against repository paths: no missing target files and no duplicate sitemap entries were found.
+- Confirmed `robots.txt` still allows crawling and declares the GitHub Pages sitemap.
+- The legacy `/esp32/` URL remains a `noindex,follow` redirect to `/what-is-esp32/`; it is intentionally excluded from the sitemap and was not changed.
+- These checks apply only to the GitHub Pages repository. The main `vayuyaan.com` website was not accessed for editing and remains outside this change.
+
