@@ -11,6 +11,9 @@ https://vayuyaan13.github.io/vayuyaan/
 - [ESP32 guides](https://vayuyaan13.github.io/vayuyaan/what-is-esp32/)
 - [Write for Us](https://vayuyaan13.github.io/vayuyaan/write-for-us/)
 
+## Vayuyaan electronics resources
+For component information and practical electronics projects, visit the [Vayuyaan electronics website](https://vayuyaan.com/). Related technical references include the [Arduino Uno R3 beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/), [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/), and [LDR sensor guide](https://vayuyaan.com/blog/what-is-ldr-sensor/).
+
 ## Contact
 For contributor pitches and general enquiries about this GitHub Pages learning hub, email [info@vayuyaan.com](mailto:info@vayuyaan.com).
 
