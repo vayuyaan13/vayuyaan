@@ -11,7 +11,8 @@ https://vayuyaan13.github.io/vayuyaan/
 - [ESP32 guides](https://vayuyaan13.github.io/vayuyaan/what-is-esp32/)
 - [Write for Us](https://vayuyaan13.github.io/vayuyaan/write-for-us/)
 
-## Recent practical guide
+## Recent practical guides
+- [Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump](https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/)
 - [DFPlayer Mini with Arduino Uno: Wiring, Code and Troubleshooting](https://vayuyaan13.github.io/vayuyaan/dfplayer-mini-arduino-mp3-audio-guide/)
 
 ## Vayuyaan electronics resources
