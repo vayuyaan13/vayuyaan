@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump | Vayuyaan</title>
+<meta name="description" content="Build an Arduino automatic plant watering prototype using a digital soil moisture sensor, relay module and mini DC water pump. Wiring, code and safety checks explained.">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump">
+<meta property="og:description" content="A practical Arduino watering prototype with sensor threshold logic, relay control, pump power and troubleshooting.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Automatic Plant Watering System">
+<meta name="twitter:description" content="Soil sensor, relay and mini DC pump wiring, Arduino code and safe testing.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.article-wrap{max-width:900px;margin:0 auto;padding:48px 24px 72px;color:#202830;line-height:1.75}
+.article-wrap h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;letter-spacing:-.03em;margin:.4rem 0 1rem}
+.article-wrap h2{font-size:1.7rem;line-height:1.25;margin:2.4rem 0 .8rem}
+.article-wrap h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.article-wrap p,.article-wrap li{font-size:1.02rem}
+.article-wrap a{color:#145b91;text-decoration:underline;text-underline-offset:3px}
+.article-wrap .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#626d76}
+.article-wrap .intro{font-size:1.13rem;color:#4d5963}
+.article-wrap .note{background:#f4f6f8;border-left:4px solid #d5a900;padding:16px 18px;margin:22px 0}
+.article-wrap table{width:100%;border-collapse:collapse;margin:18px 0}
+.article-wrap th,.article-wrap td{border:1px solid #dce1e5;padding:10px;text-align:left;vertical-align:top}
+.article-wrap th{background:#f4f6f8}
+.article-wrap pre{overflow:auto;background:#121820;color:#eef3f6;padding:18px;border-radius:8px;line-height:1.55}
+.article-wrap code{font-family:ui-monospace,Consolas,monospace}
+.article-nav{max-width:900px;margin:auto;padding:18px 24px}
+.article-nav a{font-weight:700;color:inherit;text-decoration:none}
+.article-footer{border-top:1px solid #e3e7ea;margin-top:40px;padding-top:22px;color:#64707a;font-size:.92rem}
+@media(max-width:600px){.article-wrap{padding:32px 18px 56px}.article-wrap table{font-size:.9rem}.article-wrap th,.article-wrap td{padding:8px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump","description":"Build an Arduino automatic plant watering prototype using a digital soil moisture sensor, relay module and mini DC water pump.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Vayuyaan"},"publisher":{"@type":"Organization","name":"Vayuyaan","url":"https://vayuyaan.com/"},"mainEntityOfPage":"https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/"}</script>
+</head>
+<body>
+<header class="article-nav"><a href="../">← Vayuyaan Electronics &amp; Robotics Guides</a></header>
+<main class="article-wrap">
+<p class="eyebrow">ARDUINO PROJECT · SENSOR AUTOMATION</p>
+<h1>Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump</h1>
+<p class="intro">An automatic watering prototype can switch a small pump on when the soil crosses a dry threshold and turn it off once the condition changes. The core idea is simple: read a soil moisture sensor, apply a little decision logic in Arduino code, and control the pump through a relay module. This guide covers the circuit, starter code, calibration and the checks that help prevent unreliable switching.</p>
+
+<h2>How the automatic watering circuit works</h2>
+<p>A digital soil moisture module provides a HIGH or LOW output when the probe reading crosses its adjustable comparator threshold. Arduino reads that signal and decides whether watering should be requested. A relay module acts as an electrically controlled switch in the pump's separate power circuit.</p>
+<p>The sensor's digital output is a threshold signal, not a calibrated moisture percentage. The switching polarity also varies between module versions and settings, so test your module before relying on the control logic.</p>
+<div class="note"><strong>Important:</strong> This is a low-voltage learning prototype. Keep water away from the Arduino, relay electronics and exposed connections. Use a suitable DC supply for the pump; do not try to power a motor directly from an Arduino GPIO pin.</div>
+
+<h2>Components required</h2>
+<ul>
+<li>Arduino Uno or compatible board</li>
+<li><a href="https://vayuyaan.com/shop/sensor/soil-moisture-sensor-with-digital-output-soil-hygrometer/">Digital-output soil moisture sensor module</a> and probe</li>
+<li>DC-rated relay module compatible with the Arduino output voltage</li>
+<li><a href="https://vayuyaan.com/shop/electronic-modules/dc-water-pump-micro-dc-3-6v-submersible-mini-water-pump/">3–6V mini submersible DC water pump</a></li>
+<li>Separate, correctly rated DC supply for the pump</li>
+<li>Jumper wires, tubing, a water container and a small plant pot</li>
+</ul>
+<p>Check the voltage and current requirements printed on the pump and relay module before connecting the supply. The supply must be appropriate for the actual pump load, including its start-up current.</p>
+
+<h2>Arduino and sensor wiring</h2>
+<table>
+<thead><tr><th>Module connection</th><th>Arduino connection</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Sensor VCC</td><td>5V (only if supported by the sensor board)</td><td>Sensor power</td></tr>
+<tr><td>Sensor GND</td><td>GND</td><td>Common logic ground</td></tr>
+<tr><td>Sensor D0</td><td>D2</td><td>Digital threshold input</td></tr>
+<tr><td>Relay IN</td><td>D8</td><td>Relay control signal</td></tr>
+<tr><td>Relay VCC / GND</td><td>According to relay module specification</td><td>Relay module power</td></tr>
+</tbody>
+</table>
+<p>Connect the pump through the relay's correctly rated contact terminals and its separate DC supply. Follow the relay module's COM, NO and NC labels and its manufacturer's wiring instructions. For a pump that should be off by default, the normally-open (NO) contact is commonly used so the circuit is open when the relay is not energised. Do not assume every relay board has the same trigger polarity or input requirements.</p>
+<p>Before connecting a pump, test the relay output with a multimeter or a safe low-voltage test load. Never route mains voltage through a beginner breadboard or exposed project wiring.</p>
+
+<h2>Arduino code for threshold-based watering</h2>
+<p>The sketch below assumes the sensor output is LOW when the soil is classified as dry and the relay is active LOW. These are common configurations, not universal defaults. Change the two constants after testing your own modules.</p>
+<pre><code>const byte soilPin = 2;
+const byte relayPin = 8;
+
+// Change these after checking your own modules.
+const int DRY_STATE = LOW;
+const int RELAY_ON = LOW;
+const int RELAY_OFF = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(soilPin, INPUT);
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, RELAY_OFF); // Keep pump off at startup
+}
+
+void loop() {
+  int soilState = digitalRead(soilPin);
+
+  Serial.print("Soil sensor state: ");
+  Serial.println(soilState);
+
+  if (soilState == DRY_STATE) {
+    Serial.println("Dry threshold detected - pump ON");
+    digitalWrite(relayPin, RELAY_ON);
+  } else {
+    Serial.println("Moisture threshold reached - pump OFF");
+    digitalWrite(relayPin, RELAY_OFF);
+  }
+
+  delay(1000);
+}</code></pre>
+<p>Upload the code with the pump power disconnected first. Open the Serial Monitor at 9600 baud and observe the sensor output in dry and moist soil. Confirm that the relay's inactive state keeps the pump off. Only connect the pump circuit after the logic and relay behaviour are correct.</p>
+
+<h2>Calibrate the moisture threshold</h2>
+<ol>
+<li>Place the probe at the depth where you want to monitor the soil.</li>
+<li>Power the sensor and Arduino, leaving the pump disconnected.</li>
+<li>Observe the digital reading in dry soil and then in moist soil.</li>
+<li>Turn the comparator potentiometer gradually until the output changes at the desired condition.</li>
+<li>Repeat the test after repositioning the probe to check consistency.</li>
+</ol>
+<p>Different soil mixes have different electrical properties. Calibrate in the actual potting mix instead of copying a potentiometer position from another project. Avoid leaving a resistive probe continuously powered in wet soil because this can accelerate corrosion.</p>
+
+<h2>Test the pump safely</h2>
+<p>Use a small container of water and keep the pump fully submerged only to the extent specified by its manufacturer. Secure the tubing so water cannot splash onto the electronics. Test the pump separately with its correctly rated supply, then test relay switching without water, and finally combine the two while supervising the setup.</p>
+<p>A basic threshold loop can switch repeatedly if the soil reading sits near the boundary. For a more dependable build, add hysteresis using an analogue sensor, a minimum off-time, a maximum pump run-time and a manual stop. Do not leave a prototype running unattended or allow a pump to run dry.</p>
+
+<h2>Common issues and fixes</h2>
+<h3>The pump stays on continuously</h3>
+<p>Check whether the sensor's dry-state polarity is opposite to the assumed LOW value. Confirm the relay's active level as well. Print both readings to Serial Monitor and update <code>DRY_STATE</code>, <code>RELAY_ON</code> and <code>RELAY_OFF</code> to match your hardware.</p>
+<h3>The relay clicks but the pump does not run</h3>
+<p>Check the pump's separate supply, contact-terminal wiring, polarity and current rating. A relay indicator LED only confirms its control input; it does not prove that the pump has power or that the contact path is correct.</p>
+<h3>The sensor output flickers</h3>
+<p>Recheck wiring and supply stability, move the threshold away from the borderline point and test in representative soil. Add a short confirmation period in software before changing the relay state.</p>
+<h3>The Arduino resets when the pump starts</h3>
+<p>The motor may be causing a supply dip or electrical interference. Use an appropriately rated separate pump supply, keep motor wiring away from sensor signal wires and follow the pump and relay manufacturer's recommendations for suppression and grounding. Do not draw pump current from the Arduino 5V pin.</p>
+
+<h2>Useful related guides</h2>
+<p>For a deeper look at the sensor itself, read the <a href="https://vayuyaan.wordpress.com/2026/12/15/soil-moisture-sensor-arduino-wiring-code-calibration/">soil moisture sensor wiring and calibration guide on WordPress</a>. The <a href="https://vayuyaan.medium.com/three-way-soil-moisture-sensor-for-moisture-light-and-ph-testing-b33c609d549c">Medium article on three-way soil moisture, light and pH sensing</a> covers a related multi-function sensor.</p>
+<p>For pump selection and basic operating concepts, see Vayuyaan's <a href="https://vayuyaan.com/blog/dc-water-pump-ultimate-guide-for-beginners/">DC water pump guide</a>. You can also browse the <a href="https://vayuyaan.webflow.io/sensors">Vayuyaan sensor learning hub on Webflow</a> and the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/pir-motion-sensor-hc-sr501-arduino">Wix guide to the PIR motion sensor HC-SR501</a> for another Arduino sensor example.</p>
+
+<h2>Final checklist</h2>
+<ul>
+<li>Verify sensor and relay voltage requirements before wiring.</li>
+<li>Identify the sensor's dry-state output and relay trigger polarity.</li>
+<li>Keep the pump on a separate, suitable DC supply.</li>
+<li>Test the sensor and relay before connecting the pump.</li>
+<li>Protect all electronics from water and secure the tubing.</li>
+<li>Add run-time limits and supervision before extending the prototype.</li>
+</ul>
+<p>A soil-sensor watering project is a useful way to practise digital inputs, decision logic and relay control. Start with the sensor and relay tests, confirm the pump's electrical requirements, and only then combine the modules into a supervised prototype.</p>
+<div class="article-footer">Vayuyaan Electronics &amp; Robotics Guides · Practical Arduino, sensor and maker tutorials.</div>
+</main>
+</body>
+</html>
