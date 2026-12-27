@@ -46,7 +46,7 @@
 <aside class="toc" aria-label="Article contents"><b>In this guide</b><a href="#relay-basics">How a relay works</a><a href="#pins">Module pins and terminals</a><a href="#wiring">Arduino wiring</a><a href="#code">Example code</a><a href="#active-low">Active-low inputs</a><a href="#troubleshooting">Troubleshooting</a><a href="#safety">Electrical safety</a><a href="#related">Related guides</a></aside>
 <article class="article-content">
 <p>A relay lets a low-voltage control circuit switch a separate electrical circuit. For a beginner Arduino project, a <a href="https://vayuyaan.com/shop/electronic-modules/5v-single-channel-one-channel-relay-module-for-arduino/">5V single-channel relay module for Arduino</a> combines the relay with a driver circuit and usually exposes simple control and screw-terminal connections. The exact layout varies by board, so identify the printed labels before wiring.</p>
-<p>The Arduino does not power the external load through its I/O pin. It sends a logic signal to the relay module; the module's driver energises the relay coil. The relay's contacts then change state, connecting COM to either NO or NC.</p>
+<p>For a practical build, start with a <a href="https://vayuyaan.com/shop/electronic-modules/5v-single-channel-one-channel-relay-module-for-arduino/">single-channel 5V relay module</a> that matches the control voltage and coil current required by your project. The Arduino does not power the external load through its I/O pin. It sends a logic signal to the relay module; the module's driver energises the relay coil. The relay's contacts then change state, connecting COM to either NO or NC.</p>
 <div class="note"><strong>Scope:</strong> The example below is for learning with a low-voltage DC test load. It does not provide instructions for wiring household mains. Keep mains wiring out of beginner breadboard projects.</div>
 <h2 id="relay-basics">1. How a relay module works</h2>
 <p>A mechanical relay contains a coil and a set of movable contacts. When the coil is energised, a magnetic field moves the armature and changes which contacts are connected. When the coil is de-energised, a spring returns the contacts to their normal state.</p>
@@ -70,7 +70,7 @@
 <tr><td>IN</td><td>D7</td><td>Relay control signal</td></tr>
 </tbody></table></div>
 <ol><li>Disconnect USB power before changing any connections.</li><li>Read the input labels and confirm the module's supply voltage.</li><li>Connect VCC, GND and IN to the matching Arduino pins.</li><li>Leave COM, NO and NC disconnected for the first test.</li><li>Upload the sketch below and observe the module indicator LED and relay click.</li></ol>
-<p>For the first test, use the module only as a control demonstration. A click confirms that the coil is switching; it does not prove that the contact wiring or the external load is correct.</p>
+<p>Before wiring the relay, review the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 pinout and beginner guide</a> if you need a refresher on digital output pins and board power connections. For the first test, use the module only as a control demonstration. A click confirms that the coil is switching; it does not prove that the contact wiring or the external load is correct.</p>
 <h2 id="code">4. Arduino code for relay ON and OFF</h2>
 <p>This sketch uses a common active-LOW module. The relay is commanded ON by writing LOW to IN and OFF by writing HIGH. If your board is active-HIGH, reverse the two constants after confirming its documentation.</p>
 <pre class="codebox"><code>const byte RELAY_PIN = 7;
@@ -91,7 +91,7 @@ void loop() {
   digitalWrite(RELAY_PIN, RELAY_OFF);
   delay(2000);
 }</code></pre>
-<p>Setting the output latch to the OFF level before switching the pin to OUTPUT can reduce an unwanted activation during startup on common active-LOW modules. The exact startup behaviour still depends on the module's input circuit and power-up state. Test the behaviour with the load disconnected.</p>
+<p>Upload the sketch using the Arduino IDE after connecting the board with a suitable <a href="https://vayuyaan.com/shop/wires-cables/usb-cable-for-arduino-uno-and-mega-usb-a-to-b/">USB cable for Arduino Uno and Mega</a>. Setting the output latch to the OFF level before switching the pin to OUTPUT can reduce an unwanted activation during startup on common active-LOW modules. The exact startup behaviour still depends on the module's input circuit and power-up state. Test the behaviour with the load disconnected.</p>
 <h2 id="active-low">5. Why does a relay module use an active-LOW input?</h2>
 <p>An active-LOW input is asserted when the control pin is at LOW, rather than HIGH. Many low-cost relay boards use a transistor stage arranged so that pulling IN low allows coil current to flow. Other boards use active-HIGH logic, and some have different trigger options.</p>
 <p>Do not identify the trigger type only by the board colour or appearance. Check its documentation, then test it with the load terminals unused. If the relay turns on as soon as the Arduino boots, check the input's idle level, startup sequence, pull-up behaviour and whether the module expects active-LOW control.</p>
