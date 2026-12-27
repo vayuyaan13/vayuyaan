@@ -56,7 +56,7 @@
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"BlogPosting","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"},"headline":"IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?","description":"A practical Arduino comparison of reflective IR modules and HC-SR04 ultrasonic sensors, including detection behaviour, limitations and project selection.","image":"https://vayuyaan13.github.io/vayuyaan/assets/obstacle-detection-social.svg","datePublished":"2026-11-18","dateModified":"2026-11-18","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN"},
+    {"@type":"BlogPosting","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"},"headline":"IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?","description":"A practical Arduino comparison of reflective IR modules and HC-SR04 ultrasonic sensors, including detection behaviour, limitations and project selection.","image":"https://vayuyaan13.github.io/vayuyaan/assets/obstacle-detection-social.svg","datePublished":"2026-11-24","dateModified":"2026-11-24","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN"},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"IR vs Ultrasonic Obstacle Detection","item":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"}]}
   ]
 }
@@ -89,7 +89,7 @@
 <article class="article">
 <header><div class="kicker">ARDUINO SENSOR SELECTION</div><h1>IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?</h1>
 <p class="dek">An IR obstacle sensor and an HC-SR04 ultrasonic sensor can both help an Arduino react to nearby objects, but they do not measure the same thing. The right choice depends on whether your project needs a simple detection signal, an estimated distance, or reliable behaviour across different surfaces and environments.</p>
-<div class="byline">By Vayuyaan Editorial Team · Published 18 November 2026 · Practical guide</div></header>
+<div class="byline">By Vayuyaan Editorial Team · Published 24 November 2026 · Practical guide</div></header>
 <div class="body">
 <p>If you are choosing between an IR sensor and an ultrasonic sensor for a robot, parking aid or automatic mechanism, start with the output you need. A common reflective IR module detects changes in reflected infrared light and usually gives a digital HIGH/LOW output after its onboard comparator reaches a set threshold. An HC-SR04 sends an ultrasonic burst and estimates distance from the time taken for the echo to return.</p>
 <p>For a broad introduction to the infrared sensing method, first <a href="https://vayuyaan.com/blog/ir-sensor-working/">understand how an IR sensor works</a>. For the ultrasonic side, the <a href="https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/">HC-SR04 ultrasonic sensor working principle and Arduino guide</a> explains the module fundamentals. This page focuses on choosing between the two for a practical build.</p>
@@ -236,6 +236,21 @@ void loop() {
 <li>Have you tested several real targets under the conditions where the project will run?</li>
 </ol>
 <p>If you need a distance value, start with an ultrasonic module and validate its echo behaviour. If you need to detect a line or a nearby object in a controlled setup, start with a reflective IR module. If the project is safety-critical, neither low-cost module should be treated as a certified protective sensor.</p>
+
+
+<h2 id="further-reading">Further reading: Arduino, sensors and robotics</h2>
+<p>Use these guides when you move from choosing a sensor to wiring and testing a complete project.</p>
+<ul>
+<li>For board setup, pin functions and beginner programming, see the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 complete guide for beginners</a>. Search Console data shows this guide is receiving strong visibility for Arduino and Uno R3 queries.</li>
+<li>For the ultrasonic module's pins, timing and distance calculation, use the <a href="https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/">HC-SR04 ultrasonic sensor guide</a>.</li>
+<li>For a practical motor-control example with an H-bridge, read the <a href="https://vayuyaan.com/blog/arduino-uno-r3-with-l293d-motor-driver/">Arduino Uno R3 and L293D motor driver guide</a>.</li>
+<li>For a real-world distance-triggered application, follow the <a href="https://vayuyaan.com/blog/smart-dustbin-using-arduino-and-ultrasonic-sensor/">Arduino smart dustbin project using an ultrasonic sensor</a>.</li>
+<li>To understand how a dual H-bridge controls motor direction and speed, see the <a href="https://vayuyaan.com/blog/everything-you-want-to-know-about-l298n/">L298N motor driver working and wiring guide</a>.</li>
+<li>Compare the sensor choice with the practical <a href="https://vayuyaan.webflow.io/articles/ir-vs-ultrasonic-sensor-obstacle-detection">IR vs ultrasonic sensor obstacle-detection guide on Webflow</a>, then browse the <a href="https://vayuyaan.webflow.io/robotics">Webflow robotics learning collection</a>.</li>
+<li>For a focused IR calibration example, see the <a href="https://vayuyaan13.github.io/vayuyaan/arduino-line-follower-ir-sensor-calibration/">Arduino line-follower IR sensor calibration tutorial</a> on GitHub Pages.</li>
+<li>For a worked example using distance sensing with an actuator, read the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/smart-dustbin-arduino-ultrasonic-sensor">Wix smart dustbin build guide</a>.</li>
+<li>For related sensor and robotics notes, see the <a href="https://vayuyaan.wordpress.com/2026/11/17/how-h-bridge-motor-drivers-work/">WordPress H-bridge motor driver explanation</a> and the <a href="https://dev.to/vayuyaan/how-to-build-a-line-follower-robot-using-arduino-a-quick-guide-399b">DEV.to Arduino line-follower robot guide</a>.</li>
+</ul>
 
 <h2 id="faq">Frequently asked questions</h2>
 <h3>Is an IR sensor more accurate than an ultrasonic sensor?</h3>
