@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IR vs Ultrasonic Sensor for Arduino: Differences &amp; Uses</title>
-<meta name="description" content="Compare reflective IR modules and HC-SR04 ultrasonic sensors for Arduino. See how they work, their limits, wiring, code and which suits your project.">
+<title>IR vs Ultrasonic Sensor for Arduino: Differences, Uses &amp; Wiring | Vayuyaan</title>
+<meta name="description" content="Compare reflective IR and HC-SR04 ultrasonic sensors for Arduino. Understand detection, distance, range limits, wiring, code and practical sensor selection.">
+<meta name="excerpt" content="A practical Arduino comparison of reflective IR and HC-SR04 ultrasonic sensors, covering how they work, real-world limits, wiring, example code and repeatable bench testing.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/ir-sensor-vs-ultrasonic-sensor/">
 <meta name="theme-color" content="#ffc928">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Vayuyaan Electronics & Robotics Guides">
 <meta property="og:type" content="article">
-<meta property="og:title" content="IR vs Ultrasonic Sensor for Arduino: Differences &amp; Uses">
-<meta property="og:description" content="Compare reflective IR modules and HC-SR04 ultrasonic sensors, including their working methods, limitations, wiring and project uses.">
+<meta property="og:title" content="IR vs Ultrasonic Sensor for Arduino: Differences, Uses &amp; Wiring | Vayuyaan">
+<meta property="og:description" content="Compare reflective IR and HC-SR04 ultrasonic sensors for Arduino, with practical guidance on sensing methods, range limits, wiring and project selection.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/ir-sensor-vs-ultrasonic-sensor/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ir-sensor-vs-ultrasonic-sensor.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/ir-ultrasonic-arduino-featured.svg">
+<meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="IR vs Ultrasonic Sensor for Arduino: Differences &amp; Uses">
+<meta property="og:image:alt" content="Original illustration comparing a reflective IR module and HC-SR04 ultrasonic sensor connected to Arduino">
 
 
 
@@ -45,10 +46,10 @@
 
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IR vs Ultrasonic Sensor for Arduino: Differences &amp; Uses">
-<meta name="twitter:description" content="Compare reflective IR modules and HC-SR04 ultrasonic sensors for Arduino projects.">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ir-sensor-vs-ultrasonic-sensor.jpg">
-<meta name="twitter:image:alt" content="Comparison of reflective IR and ultrasonic sensors for line following, distance measurement and object detection">
+<meta name="twitter:title" content="IR vs Ultrasonic Sensor for Arduino: Differences, Uses &amp; Wiring | Vayuyaan">
+<meta name="twitter:description" content="Compare IR and HC-SR04 sensors for Arduino: working methods, range limits, wiring and project selection.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/ir-ultrasonic-arduino-featured.svg">
+<meta name="twitter:image:alt" content="Original Arduino guide illustration showing IR reflected-light sensing and ultrasonic echo distance measurement">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
 <style>
 .article-shell{max-width:1160px;margin:0 auto;padding:28px 28px 88px}.article-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#77818a;font-size:.82rem;margin:8px 0 38px}.article-breadcrumb a{color:#64717d;text-decoration:none}.blog-article{max-width:1040px;margin:0 auto}.article-header{max-width:850px;margin:0 auto 38px;padding:0 0 30px;border-bottom:1px solid #e5e9ed}.article-category{font-size:.72rem;letter-spacing:.15em;font-weight:800;color:#977000;margin:0 0 16px}.article-header h1{font-size:clamp(2.35rem,5vw,4.1rem);letter-spacing:-.055em;line-height:1.06;margin:0 0 22px;max-width:850px}.article-deck{font-size:1.15rem;line-height:1.8;color:#52606b;max-width:790px;margin:0}.article-byline{display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin-top:22px;color:#7d8790;font-size:.8rem}.article-byline span:first-child{font-weight:700;color:#26313a}.article-layout{display:grid;grid-template-columns:205px minmax(0,740px);gap:50px;justify-content:center;align-items:start}.article-toc{position:sticky;top:112px;border-left:2px solid #e5e9ed;padding:4px 0 5px 17px;display:flex;flex-direction:column;gap:10px}.article-toc p{font-size:.66rem;letter-spacing:.14em;font-weight:800;color:#8a949d;margin:0 0 5px}.article-toc a{font-size:.82rem;line-height:1.45;text-decoration:none;color:#65717b}.article-content{min-width:0;color:#303b44;font-size:1.02rem;line-height:1.85}.article-content p{margin:0 0 20px}.article-content a{color:#805d00;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.article-content .article-lead{font-size:1.15rem;line-height:1.8;color:#202b33}.article-content h2{font-size:clamp(1.65rem,3vw,2.15rem);letter-spacing:-.035em;line-height:1.2;margin:48px 0 16px;scroll-margin-top:110px}.article-content h3{font-size:1.18rem;line-height:1.4;margin:28px 0 9px;letter-spacing:-.02em}.article-content ul,.article-content ol{padding-left:25px;margin:0 0 24px}.article-content li{padding-left:4px;margin:0 0 9px}.article-note{margin:26px 0 34px;padding:22px 25px;background:#fff9e6;border-left:4px solid #ffc928;border-radius:0 9px 9px 0}.article-note p{margin:8px 0 0}.note-label{font-size:.68rem!important;letter-spacing:.14em;font-weight:800;color:#8d6a00;margin:0!important}.article-table-wrap{overflow-x:auto;margin:22px 0 28px}.article-table{width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.55;min-width:590px}.article-table th,.article-table td{padding:12px 13px;text-align:left;vertical-align:top;border:1px solid #e3e7ea}.article-table th{background:#f5f7f8;color:#18232b;font-weight:700}.article-content pre{overflow:auto;padding:18px;background:#101820;color:#f6f7f8;border-radius:9px;font: .86rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:16px 0 23px}.article-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}.article-content pre code{font-size:1em}.article-end-cta{margin:44px 0 28px;padding:28px;background:#111820;color:#fff;border-radius:12px}.article-end-cta h2{font-size:1.7rem;margin:9px 0 12px;color:#fff}.article-end-cta p:not(.note-label){color:#c4cbd0}.article-button{display:inline-flex;align-items:center;gap:12px;background:#ffd23f;color:#111820!important;padding:12px 16px;border-radius:7px;text-decoration:none!important;font-weight:800;font-size:.9rem}.article-faq{border-top:1px solid #e5e9ed;padding-top:12px;margin-top:18px}.article-faq h3{margin-top:22px}.article-sources{font-size:.82rem;color:#77818a;border-top:1px solid #e5e9ed;padding-top:20px;margin-top:34px!important}.article-figure{margin:28px 0 34px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:12px;background:#f5f7f8}.article-figure figcaption{font-size:.82rem;line-height:1.6;color:#77818a;margin:10px 3px 0}
@@ -65,8 +66,13 @@
       "mainEntityOfPage": {"@type": "WebPage", "@id": "https://vayuyaan13.github.io/vayuyaan/ir-sensor-vs-ultrasonic-sensor/"},
       "headline": "IR Sensor vs Ultrasonic Sensor: Which One Should You Use?",
       "description": "Compare reflective IR modules and HC-SR04 ultrasonic sensors for Arduino. See how they work, their limits, wiring, code and which suits your project.",
-      "image": "https://vayuyaan13.github.io/vayuyaan/assets/ir-vs-ultrasonic-comparison.svg",
-      "dateModified": "2026-10-26",
+      "image": [
+        {"@type": "ImageObject", "url": "https://vayuyaan13.github.io/vayuyaan/assets/ir-ultrasonic-arduino-featured.svg", "width": 1200, "height": 630, "caption": "IR sensor vs ultrasonic sensor for Arduino"},
+        {"@type": "ImageObject", "url": "https://vayuyaan13.github.io/vayuyaan/assets/ir-vs-ultrasonic-principle.svg", "width": 1200, "height": 560},
+        {"@type": "ImageObject", "url": "https://vayuyaan13.github.io/vayuyaan/assets/ir-vs-ultrasonic-comparison.svg", "width": 1200, "height": 620},
+        {"@type": "ImageObject", "url": "https://vayuyaan13.github.io/vayuyaan/assets/arduino-ir-ultrasonic-wiring.svg", "width": 1200, "height": 600}
+      ],
+      "dateModified": "2026-12-28",
       "author": {"@type": "Organization", "name": "Vayuyaan Editorial Team"},
       "publisher": {"@type": "Organization", "name": "Vayuyaan", "logo": {"@type": "ImageObject", "url": "https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},
       "inLanguage": "en-IN",
@@ -120,6 +126,7 @@
 <nav class="article-toc" aria-label="Table of contents"><p>IN THIS GUIDE</p><a href="#quick-answer">Quick answer</a><a href="#how-they-work">How they work</a><a href="#comparison">Comparison table</a><a href="#range">Range and accuracy</a><a href="#choose">Which should you choose?</a><a href="#wiring">Arduino wiring</a><a href="#code">Example code</a><a href="#bench-test">Bench test</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQs</a></nav>
 <div class="article-content">
 <p class="article-lead">Before comparing the two modules, start with the <a href="https://vayuyaan.com/blog/ir-sensor-working-principle-and-applications/">IR sensor working principle and applications</a>. An IR sensor detects reflected infrared light, while an ultrasonic sensor estimates distance from a returning sound echo. Knowing this difference helps you choose the right sensor for line following, object detection or distance measurement.</p>
+<figure class="article-figure article-hero"><img src="../assets/ir-ultrasonic-arduino-featured.svg" alt="Original illustration comparing a reflective infrared sensor and an HC-SR04 ultrasonic sensor connected to an Arduino Uno" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"><figcaption>Reflective IR detects returned light; the HC-SR04 estimates distance from the time taken by an ultrasonic echo.</figcaption></figure>
 <p>This comparison focuses on common low-cost modules used with an Arduino Uno: a reflective digital IR sensor module and the HC-SR04 ultrasonic distance sensor. Other IR sensors—including break-beam, remote-control receivers and thermal sensors—work differently, so their specifications should not be treated as interchangeable.</p>
 <figure class="article-figure"><img src="../assets/ir-vs-ultrasonic-principle.svg" alt="Diagram comparing reflected infrared light detection with ultrasonic echo distance measurement" width="1200" height="560" loading="eager" decoding="async"><figcaption>IR modules detect reflected light; ultrasonic modules estimate distance from the returning sound echo.</figcaption></figure>
 
@@ -163,10 +170,12 @@
 <h2 id="range">Range and accuracy: what to expect</h2>
 <p>People often ask which sensor has the longer range. The answer depends on the exact model and what it must detect. A basic reflective IR board is typically best treated as a short-range detector. Its sensitivity setting may make an object trigger farther away, but that does not turn it into a calibrated distance sensor.</p>
 <p>The HC-SR04 is designed to estimate distance. Its published nominal range is commonly around 2–400 cm, but the useful range in a real build may be narrower. A small object, soft fabric or a target turned at an angle may reflect too little sound back to the receiver. Readings can also become unstable when another object is close to the target.</p>
+<figure class="article-figure"><img src="../assets/ir-ultrasonic-range-limitations.svg" alt="Diagram showing how surface reflectivity, angle and ambient infrared affect IR sensing, while target area, angle and sound absorption affect ultrasonic echoes" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Advertised range is not a guarantee: surface properties, target geometry and surrounding conditions affect real readings.</figcaption></figure>
 <p>For a fair test, keep the target, its angle, the mounting and the surrounding conditions consistent. Take several readings at known distances and check how often each sensor detects the target correctly. For distance measurement, compare the ultrasonic result against a ruler or another suitable reference. For line following, test across the actual track and floor, not only a white desk.</p>
 <div class="article-note"><p class="note-label">GOOD TESTING PRACTICE</p><p>Do not compare the maximum advertised range of one module with the detection threshold of another as if they were the same measurement. First decide whether your project needs a yes/no detection signal or an estimated distance.</p></div>
 
 <h2 id="choose">Which sensor is better for your Arduino project?</h2>
+<figure class="article-figure"><img src="../assets/ir-ultrasonic-selection-flow.svg" alt="Decision flowchart for choosing a reflective IR sensor for surface detection or an HC-SR04 for approximate distance measurement" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Start with the measurement your project needs, then validate the sensor against the real target and environment.</figcaption></figure>
 <h3>Line-following robot</h3>
 <p>Reflective IR sensors are usually the natural starting point. They can detect the contrast between a track and its background when mounted at a suitable height. Their output still depends on track material, sensor spacing and module polarity. Test each sensor over both surfaces before tuning the motor logic.</p>
 <p>For a complete build example, use this tutorial on a <a href="https://vayuyaan.com/blog/line-follower-robot-using-arduino/">line follower robot using Arduino</a>. It complements this comparison by showing how sensing becomes part of a moving robot.</p>
@@ -259,6 +268,7 @@ void loop() {
 <li><strong>Test difficult cases.</strong> Repeat with the target angled and with the actual material. For a robot, test with motors stopped first, then running, at low speed.</li>
 <li><strong>Set a pass rule.</strong> Decide what error or missed-detection rate your project can tolerate. If the sensor fails that rule, change the mounting or choose a different sensing method.</li>
 </ol>
+<figure class="article-figure"><img src="../assets/ir-ultrasonic-bench-test-workflow.svg" alt="Five-step repeatable bench test workflow for Arduino sensors: secure, position, repeat, test conditions and compare results" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Record repeatability and missed detections before deciding whether a sensor meets the project requirements.</figcaption></figure>
 <div class="article-table-wrap"><table class="article-table">
 <thead><tr><th>Test condition</th><th>IR module: result</th><th>HC-SR04: result</th></tr></thead>
 <tbody>
