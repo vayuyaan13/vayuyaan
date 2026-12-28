@@ -14,6 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 SITE = "https://vayuyaan13.github.io/vayuyaan/"
+# Keep local metadata assets under the same validation as visible page images.
 ROOT = Path(__file__).resolve().parents[1]
 
 
