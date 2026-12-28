@@ -287,3 +287,18 @@ New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
 - Five original repository-hosted SVG illustrations: one 1200×630 featured image and four 1200×675 diagrams covering terminal groups, power rails, a simple LED circuit and multimeter continuity testing. SVG title/description metadata and HTML alt/title/dimensions/captions are included.
 - SEO metadata: canonical, meta description, excerpt, keywords, Open Graph, Twitter Card and TechArticle structured data. Publication date is 28 December 2026; the requested 8 September 2026 backdate was not applied because the page was created on 28 December.
 - The new canonical URL is included in the GitHub Pages sitemap. No edits were made to the main website.
+
+
+## DHT11 and humidity sensing
+
+Planning signal from the connected Windsor.ai Search Console property for `https://vayuyaan.com/`, last 28 days retrieved 28 December 2026:
+
+| Query | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| humidity sensor | 1 | 423 | 0.24% | 19.64 |
+| temp and humidity sensor | 0 | 112 | 0% | 25.67 |
+| temperature and humidity sensor | 0 | 269 | 0% | 47.74 |
+
+These figures belong to the main-site Search Console property, not GitHub Pages. The matching main-site landing page in the report was the DHT11 temperature and humidity sensor product URL. The GitHub page `dht11-humidity-sensor-arduino-wiring-code/` adds a distinct implementation tutorial: module and bare-package wiring, pull-up resistor guidance, library setup, a tested reading pattern, sampling interval and troubleshooting. Do not publish another generic DHT11 introduction in this repository; link to this practical guide from the sensor hub and keep future additions focused on a distinct application.
+
+The workbook also lists a Medium DHT11 overview and a WordPress Arduino weather-station troubleshooting article. They are used as optional supporting references, not as duplicate content. GA4 was not available as a connected Windsor.ai account during this planning pass, so no GA4 engagement figures are claimed.

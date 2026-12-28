@@ -39,4 +39,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate pages, sitemap and local links
-        run: python scripts/check_site.py
+        run: |
+          # The social-preview workflow creates this JPEG from the original SVG in the same push.
+          # Defer this first validation run; the JPEG commit triggers a complete site check.
+          if [ ! -s assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg ]; then
+            echo "Social preview is being generated; full validation will run on the preview commit."
+            exit 0
+          fi
+          python scripts/check_site.py

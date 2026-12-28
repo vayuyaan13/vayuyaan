@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<title>DHT11 three-pin module wiring to Arduino Uno</title>
+<desc>Wiring diagram showing DHT11 module DATA or S connected to Arduino digital pin 2, VCC or plus to 5V, and GND or minus to ground. Verify the labels on the actual module.</desc>
+<rect width="1200" height="675" rx="20" fill="#f7f8fb"/><rect x="0" y="0" width="1200" height="14" fill="#fb9320"/>
+<text x="60" y="72" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#1d143e">DHT11 module → Arduino Uno</text><text x="62" y="112" font-family="Arial,sans-serif" font-size="19" fill="#56616e">Typical 3-pin breakout module · check its printed labels and pin order</text>
+<rect x="85" y="180" width="330" height="355" rx="24" fill="#fff" stroke="#d8dee7" stroke-width="4"/>
+<rect x="157" y="226" width="190" height="220" rx="18" fill="#2879a7" stroke="#1d143e" stroke-width="5"/>
+<rect x="183" y="254" width="138" height="150" rx="12" fill="#dceaf1"/>
+<g fill="#7897a8"><circle cx="208" cy="284" r="10"/><circle cx="251" cy="284" r="10"/><circle cx="294" cy="284" r="10"/><circle cx="208" cy="328" r="10"/><circle cx="251" cy="328" r="10"/><circle cx="294" cy="328" r="10"/><circle cx="208" cy="372" r="10"/><circle cx="251" cy="372" r="10"/><circle cx="294" cy="372" r="10"/></g>
+<text x="252" y="474" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d143e">DHT11</text>
+<g stroke="#aab4c0" stroke-width="7"><path d="M190 535 V570"/><path d="M252 535 V570"/><path d="M314 535 V570"/></g>
+<text x="190" y="610" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#34404b">S / DATA</text><text x="252" y="638" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#34404b">+ / VCC</text><text x="314" y="610" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#34404b">- / GND</text>
+<rect x="820" y="160" width="285" height="390" rx="25" fill="#20385f" stroke="#122447" stroke-width="5"/>
+<rect x="860" y="210" width="205" height="110" rx="12" fill="#dcefdc"/><text x="962" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#244c3c">ARDUINO</text><text x="962" y="288" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#244c3c">UNO R3</text>
+<g fill="#dbe1ea"><rect x="846" y="365" width="80" height="34" rx="6"/><rect x="846" y="426" width="80" height="34" rx="6"/><rect x="846" y="487" width="80" height="34" rx="6"/></g>
+<text x="886" y="389" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#1d143e">D2</text><text x="886" y="450" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#1d143e">5V</text><text x="886" y="511" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#1d143e">GND</text>
+<path d="M190 570 C500 570 500 382 846 382" fill="none" stroke="#fb9320" stroke-width="9" stroke-linecap="round"/><path d="M252 570 C520 570 550 443 846 443" fill="none" stroke="#2d9877" stroke-width="9" stroke-linecap="round"/><path d="M314 570 C570 570 610 504 846 504" fill="none" stroke="#39465b" stroke-width="9" stroke-linecap="round"/>
+<rect x="470" y="200" width="285" height="100" rx="16" fill="#fff" stroke="#d9dfe7" stroke-width="2"/><text x="495" y="242" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1d143e">Three connections</text><text x="495" y="273" font-family="Arial,sans-serif" font-size="17" fill="#56616e">DATA → D2 · VCC → 5V · GND → GND</text>
+<text x="84" y="660" font-family="Arial,sans-serif" font-size="17" fill="#68727d">Module pin order varies. Follow the S / + / - markings on your own breakout board.</text>
+</svg>

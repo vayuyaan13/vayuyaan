@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+<title>Bare four-pin DHT11 sensor pinout and pull-up resistor</title>
+<desc>Front view of a bare DHT11 sensor with pins VDD, DATA, NC and GND from left to right. A 10 kilo-ohm pull-up resistor connects DATA to VDD.</desc>
+<rect width="1200" height="675" rx="20" fill="#f8f8fb"/><rect x="0" y="0" width="1200" height="14" fill="#fb9320"/>
+<text x="60" y="72" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#1d143e">Bare DHT11: four-pin package</text><text x="62" y="112" font-family="Arial,sans-serif" font-size="19" fill="#56616e">Front view · confirm the pin numbering against the exact datasheet</text>
+<rect x="350" y="200" width="500" height="260" rx="40" fill="#2b83ae" stroke="#1d143e" stroke-width="6"/>
+<rect x="420" y="248" width="360" height="155" rx="28" fill="#d7e7ed"/>
+<g fill="#7595a6"><circle cx="470" cy="295" r="14"/><circle cx="540" cy="295" r="14"/><circle cx="610" cy="295" r="14"/><circle cx="680" cy="295" r="14"/><circle cx="470" cy="355" r="14"/><circle cx="540" cy="355" r="14"/><circle cx="610" cy="355" r="14"/><circle cx="680" cy="355" r="14/></g>
+<g stroke="#a7b0ba" stroke-width="12" stroke-linecap="round"><path d="M430 460 V535"/><path d="M560 460 V535"/><path d="M690 460 V535"/><path d="M820 460 V535"/></g>
+<g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d143e" text-anchor="middle"><text x="430" y="578">1 · VDD</text><text x="560" y="578">2 · DATA</text><text x="690" y="578">3 · NC</text><text x="820" y="578">4 · GND</text></g>
+<path d="M430 535 V160 H560 V205" fill="none" stroke="#2d9877" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="485" y="137" width="150" height="52" rx="10" fill="#fff" stroke="#fb9320" stroke-width="3"/><text x="560" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1d143e">10 kΩ</text>
+<path d="M560 535 V189" stroke="#fb9320" stroke-width="7" stroke-linecap="round"/>
+<rect x="885" y="220" width="240" height="170" rx="18" fill="#fff" stroke="#dce1e8" stroke-width="3"/><text x="915" y="267" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#1d143e">Pull-up</text><text x="915" y="306" font-family="Arial,sans-serif" font-size="18" fill="#56616e">Connect a 4.7–10 kΩ</text><text x="915" y="338" font-family="Arial,sans-serif" font-size="18" fill="#56616e">resistor between DATA</text><text x="915" y="370" font-family="Arial,sans-serif" font-size="18" fill="#56616e">and VDD if needed.</text>
+<text x="62" y="635" font-family="Arial,sans-serif" font-size="17" fill="#68727d">Pin 3 is not connected. Many breakout modules already include the pull-up resistor.</text>
+</svg>

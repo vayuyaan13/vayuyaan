@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHT11 with Arduino: Wiring, Code &amp; Troubleshooting | Vayuyaan</title>
+<meta name="description" content="Connect a DHT11 humidity sensor to Arduino Uno, install the library, upload working code and fix missing or unstable temperature and humidity readings.">
+<meta name="excerpt" content="A practical DHT11 with Arduino guide covering module and bare-sensor wiring, library setup, example code, sampling intervals and common reading faults.">
+<meta name="keywords" content="DHT11 with Arduino, DHT11 humidity sensor, DHT11 wiring, Arduino temperature and humidity sensor, DHT11 code, DHT11 troubleshooting">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/dht11-humidity-sensor-arduino-wiring-code/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DHT11 with Arduino: Wiring, Code &amp; Troubleshooting">
+<meta property="og:description" content="Connect a DHT11 to Arduino Uno, read temperature and humidity, and diagnose unreliable sensor output.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/dht11-humidity-sensor-arduino-wiring-code/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DHT11 humidity and temperature sensor connected to Arduino Uno with example readings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DHT11 with Arduino: Wiring, Code &amp; Troubleshooting">
+<meta name="twitter:description" content="A practical DHT11 wiring, Arduino code and troubleshooting guide.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg">
+<meta name="twitter:image:alt" content="DHT11 humidity and temperature sensor connected to Arduino Uno with example readings.">
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-shell{max-width:1160px;margin:auto;padding:28px 28px 80px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 32px}.crumb a{color:#66727c}.article-head{max-width:900px;margin:0 auto 34px;border-bottom:1px solid #e4e8eb;padding-bottom:28px}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 18px}.deck{font-size:1.15rem;line-height:1.75;color:#56636e;max-width:820px}.byline{font-size:.82rem;color:#7c8790;margin-top:18px}.layout{display:grid;grid-template-columns:205px minmax(0,760px);gap:48px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}.toc strong{font-size:.68rem;letter-spacing:.12em;color:#818b94}.toc a{font-size:.82rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1.02rem;line-height:1.78;color:#303b44}.body p{margin:0 0 18px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:42px 0 14px;scroll-margin-top:100px}.body h3{font-size:1.15rem;margin:24px 0 8px}.body ul,.body ol{padding-left:24px;margin:0 0 22px}.body li{margin:0 0 8px}.lead{font-size:1.13rem;color:#202b33}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.figure{margin:25px 0 30px}.figure img{display:block;width:100%;height:auto;border:1px solid #e1e6ea;border-radius:12px;background:#f8fafb}.figure figcaption{font-size:.8rem;color:#77828b;text-align:center;margin-top:8px}.table-wrap{overflow-x:auto;margin:20px 0 26px}.body table{border-collapse:collapse;width:100%;min-width:540px;font-size:.88rem;line-height:1.55}.body th,.body td{border:1px solid #e1e6e9;padding:11px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{overflow-x:auto;white-space:pre;padding:17px;background:#111a22;color:#f5f7f8;border-radius:9px;font:.84rem/1.65 ui-monospace,Consolas,monospace;margin:15px 0 23px}.body code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.body pre code{font-size:1em}.sources{border-top:1px solid #e3e8eb;padding-top:18px;margin-top:34px;font-size:.82rem;color:#66727c;line-height:1.65}.callout{padding:20px 22px;border:1px solid #e4e8ed;border-radius:10px;background:#fbfcfd;margin:24px 0}.callout strong{color:#1d143e}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:22px}.toc{position:static;border:1px solid #e2e7ea;border-radius:9px;padding:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toc strong{grid-column:1/-1}}
+@media(max-width:560px){.article-shell{padding:20px 19px 58px}.article-head h1{font-size:2.35rem}.deck{font-size:1.02rem}.body{font-size:.96rem}.body pre{font-size:.76rem}.body table{font-size:.78rem}.body th,.body td{padding:8px}}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"TechArticle",
+ "@id":"https://vayuyaan13.github.io/vayuyaan/dht11-humidity-sensor-arduino-wiring-code/#article",
+ "mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/dht11-humidity-sensor-arduino-wiring-code/"},
+ "headline":"DHT11 with Arduino: Wiring, Code & Troubleshooting",
+ "description":"Connect a DHT11 humidity and temperature sensor to Arduino Uno, install the library, upload example code and troubleshoot unreliable readings.",
+ "image":[
+  "https://vayuyaan13.github.io/vayuyaan/assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg",
+  "https://vayuyaan13.github.io/vayuyaan/assets/dht11-arduino-wiring.svg",
+  "https://vayuyaan13.github.io/vayuyaan/assets/dht11-bare-sensor-pinout.svg"
+ ],
+ "datePublished":"2026-08-02T11:15:00+05:30",
+ "dateModified":"2026-12-28",
+ "author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},
+ "publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},
+ "inLanguage":"en-IN",
+ "articleSection":["Sensors","Arduino","Practical Wiring"],
+ "keywords":["DHT11 with Arduino","DHT11 humidity sensor","DHT11 wiring","Arduino temperature and humidity sensor","DHT11 code","DHT11 troubleshooting"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation">
+<a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a>
+</div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content" class="article-shell">
+<div class="crumb"><a href="../">Home</a> / <a href="../sensors/">Sensors</a> / DHT11 with Arduino</div>
+<header class="article-head">
+<span class="eyebrow">SENSORS · ARDUINO PRACTICAL GUIDE</span>
+<h1>DHT11 with Arduino: Wiring, Code and Troubleshooting</h1>
+<p class="deck">Connect a DHT11 temperature and humidity sensor to an Arduino Uno, read its digital output and fix common problems such as failed readings, incorrect sensor type and unstable values.</p>
+<figure class="figure"><img src="../assets/dht11-humidity-sensor-featured.svg" alt="DHT11 digital temperature and humidity sensor connected to Arduino Uno with example serial readings" title="DHT11 with Arduino: wiring, code and readings" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Original Vayuyaan illustration: a DHT11 module sends temperature and relative-humidity readings to an Arduino Uno.</figcaption></figure>
+<p class="byline">By Vayuyaan Editorial Team · <time datetime="2026-08-02T11:15:00+05:30">2 August 2026, 11:15 AM IST</time> · Practical reference guide</p>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents"><strong>IN THIS GUIDE</strong>
+<a href="#what-it-measures">What it measures</a><a href="#specifications">DHT11 limits</a><a href="#wiring">Module wiring</a><a href="#bare-sensor">Bare sensor pinout</a><a href="#library">Install the library</a><a href="#code">Arduino code</a><a href="#troubleshooting">Troubleshooting</a><a href="#placement">Improve readings</a><a href="#faqs">FAQs</a>
+</nav>
+<article class="body">
+<p class="lead">The DHT11 is a low-cost digital sensor that reports relative humidity and temperature over a single data line. It is useful for learning, simple indoor monitoring and basic Arduino projects, but its limited range and accuracy matter. A good result starts with the correct pinout, the right library setting and a measurement interval the sensor can handle.</p>
+<p>If you are choosing the module, the <a href="https://vayuyaan.com/shop/sensor/dht11-sensor-temperature-and-humidity-sensor/">DHT11 temperature and humidity sensor listing</a> provides the product reference. This guide focuses on connecting it to an Arduino Uno and checking the readings rather than repeating a general product description.</p>
+<figure class="figure"><img src="../assets/dht11-arduino-wiring.svg" alt="DHT11 three-pin module wiring: DATA to Arduino Uno D2, VCC to 5V and GND to GND" title="DHT11 module wiring to Arduino Uno" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Typical three-pin breakout wiring. The printed S, + and - labels are more reliable than assuming every board uses the same physical pin order.</figcaption></figure>
+
+<h2 id="what-it-measures">What does the DHT11 measure?</h2>
+<p>The DHT11 combines a humidity-sensitive element, a temperature sensor and a small controller that sends a calibrated digital signal. The Arduino does not measure a changing analogue voltage from the sensor. It reads a timed digital data sequence and the library converts that sequence into temperature and relative humidity values.</p>
+<p>Relative humidity (RH) describes how much water vapour is in the air compared with the maximum amount the air can hold at the same temperature. A reading of 60% RH is not a measure of water content by mass and should not be confused with soil moisture.</p>
+
+<h2 id="specifications">DHT11 operating limits to know</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Parameter</th><th>Typical DHT11 specification</th><th>Practical meaning</th></tr></thead>
+<tbody>
+<tr><td>Temperature range</td><td>0 to 50 °C</td><td>Designed for ordinary indoor conditions, not extreme environments.</td></tr>
+<tr><td>Temperature accuracy</td><td>About ±2 °C</td><td>Do not treat small differences as precise measurements.</td></tr>
+<tr><td>Humidity range</td><td>20 to 90% RH</td><td>Readings outside this range are not a reliable use case.</td></tr>
+<tr><td>Humidity accuracy</td><td>About ±5% RH</td><td>Suitable for basic monitoring, not precision environmental control.</td></tr>
+<tr><td>Supply voltage</td><td>Check the exact sensor/module; common DHT11 variants specify around 3.3–5.5 V</td><td>Follow the datasheet and breakout-board markings.</td></tr>
+<tr><td>Sampling interval</td><td>More than 2 seconds in the cited Aosong specification</td><td>Use a two-second or slower interval; do not poll it continuously.</td></tr>
+</tbody></table></div>
+<p>These are commonly published DHT11 values, not a guarantee for every clone or breakout. The manufacturer datasheet for the exact part takes priority. If a project needs wider operating limits or tighter accuracy, compare the DHT11 with a more capable sensor before designing around it.</p>
+<div class="note"><strong>Important:</strong> the DHT11 is relatively slow. It is not a suitable choice for fast control loops, precision laboratory measurements or applications that need dependable readings outside its specified range.</div>
+
+<h2 id="wiring">How to connect a DHT11 module to Arduino Uno</h2>
+<p>Many beginner kits include a small three-pin breakout board. It usually has a sensor, a pull-up resistor and three labelled connections. The exact labels and physical order can differ, so read the silk-screen text on the board before connecting power.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>DHT11 module label</th><th>Arduino Uno connection</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>S, OUT or DATA</td><td>Digital pin 2</td><td>Digital communication line.</td></tr>
+<tr><td>+ or VCC</td><td>5V (if permitted by the module)</td><td>Sensor supply.</td></tr>
+<tr><td>- or GND</td><td>GND</td><td>Common ground reference.</td></tr>
+</tbody></table></div>
+<ol>
+<li>Disconnect USB power from the Arduino while wiring.</li>
+<li>Connect the module's DATA or S pin to digital pin 2.</li>
+<li>Connect VCC or + to the supply voltage specified for your module. A typical Uno breakout accepts 5V, but confirm its markings.</li>
+<li>Connect GND or - to an Arduino GND pin.</li>
+<li>Check for a short between power and ground before reconnecting USB.</li>
+</ol>
+<p>The sensor's digital output is not a motor or relay output. Connect it only to a suitable microcontroller input. Do not power a separate high-current load from the sensor pin or an Arduino I/O pin.</p>
+
+<h2 id="bare-sensor">Wiring the bare four-pin DHT11</h2>
+<p>A bare DHT11 package is different from a three-pin module. Viewed from the front grille with the pins pointing down, the commonly documented four-pin order is VDD, DATA, NC and GND. The third pin is not connected. Confirm orientation against the manufacturer's drawing because looking at the package from the back reverses the apparent order.</p>
+<figure class="figure"><img src="../assets/dht11-bare-sensor-pinout.svg" alt="Bare DHT11 four-pin sensor pinout showing VDD, DATA, NC and GND with a pull-up resistor between DATA and VDD" title="Bare DHT11 four-pin pinout and pull-up resistor" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Four-pin package reference. A bare sensor normally needs an external pull-up on the data line; a breakout module may already include one.</figcaption></figure>
+<p>For a bare sensor, add a pull-up resistor between DATA and VDD. A value around 4.7 kΩ to 10 kΩ is commonly used. Do not automatically add a second resistor to a breakout board that already has one fitted. Keep leads short and use a common ground.</p>
+
+<h2 id="library">Install the Arduino DHT library</h2>
+<p>Use the maintained DHT Sensor Library by Adafruit rather than trying to decode the pulse sequence manually for a first project.</p>
+<ol>
+<li>Open Arduino IDE and choose <strong>Sketch → Include Library → Manage Libraries</strong>.</li>
+<li>Search for <strong>DHT sensor library</strong> and install the Adafruit library.</li>
+<li>Install <strong>Adafruit Unified Sensor</strong> as its dependency if the Library Manager does not install it automatically.</li>
+<li>Select the correct Arduino Uno board and COM port.</li>
+</ol>
+<p>The library supports multiple DHT-family sensors. The type in the code must match the physical sensor. Selecting DHT22 for a DHT11 can produce incorrect or failed readings.</p>
+
+<h2 id="code">DHT11 Arduino code example</h2>
+<p>This sketch reads humidity and temperature every two seconds. It checks for a failed read before printing values, so a communication error is not displayed as a real temperature.</p>
+<pre><code>#include &lt;DHT.h&gt;
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);
+
+  float humidity = dht.readHumidity();
+  float temperatureC = dht.readTemperature();
+
+  if (isnan(humidity) || isnan(temperatureC)) {
+    Serial.println("DHT11 read failed. Check wiring and sensor type.");
+    return;
+  }
+
+  Serial.print("Humidity: ");
+  Serial.print(humidity, 1);
+  Serial.print(" %  Temperature: ");
+  Serial.print(temperatureC, 1);
+  Serial.println(" C");
+}</code></pre>
+<p>Upload the sketch, then open Serial Monitor at <strong>9600 baud</strong>. You should see one humidity and temperature line approximately every two seconds. The values in the featured illustration are examples only; they are not a measurement from your room.</p>
+
+<h2 id="troubleshooting">DHT11 troubleshooting: common reading problems</h2>
+<h3>Serial Monitor shows “DHT11 read failed” or NaN</h3>
+<ul>
+<li>Check that DATA is connected to the same pin defined by <code>DHTPIN</code>.</li>
+<li>Confirm <code>DHTTYPE</code> is set to <code>DHT11</code>, not DHT22 or another model.</li>
+<li>Check VCC and GND polarity, then inspect for loose jumper wires.</li>
+<li>If using the bare sensor, confirm the pull-up resistor is fitted between DATA and VDD.</li>
+<li>Wait at least two seconds between reads and avoid repeated calls in a tight loop.</li>
+</ul>
+<h3>Readings stay fixed or barely change</h3>
+<p>First allow the sensor time to respond; humidity and temperature do not change instantly at the sensing element. Check that the sensor is not pressed against a warm voltage regulator, a laptop exhaust, a lamp or another heat source. Test it in a different location and compare it with a reference instrument, keeping in mind the DHT11's stated accuracy.</p>
+<h3>Humidity or temperature looks unrealistic</h3>
+<p>Verify the sensor model and operating range. Condensation, direct water contact, strong airflow, chemical vapours, poor wiring and a hot enclosure can all affect readings. A DHT11 is intended for non-condensing environments. Do not use it as a safety-critical alarm or as the only measurement in a process where an inaccurate reading could cause harm.</p>
+<h3>Readings work on a breadboard but fail with a longer cable</h3>
+<p>Longer wires add capacitance and can make a single-wire digital signal less reliable. Shorten the cable, route it away from switching loads and motor wires, check the pull-up arrangement, and make sure the sensor and Arduino share ground. If the installation needs a long cable, select a sensor and interface designed for that environment instead of assuming a hobby DHT11 breakout will be reliable.</p>
+
+<h2 id="placement">How to get more consistent readings</h2>
+<ul>
+<li><strong>Use a stable supply:</strong> avoid powering the sensor from a noisy rail shared with motors or relays.</li>
+<li><strong>Keep it away from heat sources:</strong> the Arduino regulator, display backlight and nearby power components can warm the sensor.</li>
+<li><strong>Allow airflow:</strong> do not seal the sensor inside a case with no ventilation if you want it to represent room air.</li>
+<li><strong>Respect the sampling interval:</strong> use a two-second or slower reading interval.</li>
+<li><strong>Compare over time:</strong> log several readings and look for a consistent trend instead of reacting to one sample.</li>
+<li><strong>Know the accuracy:</strong> a few percentage points of humidity difference can be within the sensor's tolerance.</li>
+</ul>
+<p>For a broader Arduino sensor connection refresher, see the <a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing guide</a>. If you are building a room-monitoring project, the existing <a href="https://vayuyaan.wordpress.com/2026/11/18/arduino-weather-station-troubleshooting/">Arduino weather-station troubleshooting guide</a> covers a wider sensor setup. The <a href="https://vayuyaan.medium.com/dht11-sensor-temperature-and-humidity-sensor-e46c2ee013a6">DHT11 temperature and humidity sensor overview</a> is another background reference; this page adds the focused Uno wiring and code workflow.</p>
+
+<h2 id="faqs">Frequently asked questions</h2>
+<h3>Can I connect a DHT11 directly to Arduino Uno?</h3>
+<p>Yes. A typical DHT11 module can connect to an Arduino Uno using DATA, VCC and GND. Use a digital input pin for DATA, confirm the module's voltage rating and check whether the board already includes a pull-up resistor.</p>
+<h3>Which Arduino pin should I use for DHT11?</h3>
+<p>This example uses digital pin 2. You can choose another suitable digital pin, but update <code>DHTPIN</code> to match the physical connection.</p>
+<h3>Why does the DHT11 need a delay?</h3>
+<p>The DHT11 has a slow measurement cycle. Its datasheet specifies a sampling period longer than two seconds, so the sketch waits two seconds before taking another reading.</p>
+<h3>Is DHT11 accurate enough for weather monitoring?</h3>
+<p>It can demonstrate basic indoor temperature and humidity logging, but its limited range and approximate ±2 °C and ±5% RH accuracy are not suitable for precision weather measurement. Choose a sensor with specifications that match the required accuracy and environment.</p>
+<h3>Do I need a pull-up resistor?</h3>
+<p>A bare four-pin DHT11 normally needs a pull-up resistor between DATA and VDD. Many three-pin breakout boards already include one. Check the board before adding another.</p>
+
+<div class="callout"><strong>Next step:</strong> once the sensor produces stable readings, add a display or log the values over serial. Keep the sensor test independent before combining it with relays, motors or other noisy loads.</div>
+<div class="sources">
+<strong>Technical references</strong>
+<ul>
+<li><a href="https://learn.adafruit.com/dht/using-a-dhtxx-sensor-with-arduino">Adafruit: Using a DHTxx sensor with Arduino</a> — library installation and wiring guidance.</li>
+<li><a href="https://docs.arduino.cc/libraries/dht-sensor-library">Arduino documentation: DHT Sensor Library</a> — library details and compatibility.</li>
+<li><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/854/DHT11_ProdManual.pdf">Aosong DHT11 product manual</a> — operating limits, electrical characteristics and sampling interval.</li>
+</ul>
+<p>Always use the datasheet for the exact sensor revision or breakout board you have. Module labels, included components and electrical limits can vary between suppliers.</p>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer mobile-reference-footer">
+<div class="footer-about"><a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan — Let's fly together" width="394" height="109"></a><p>Practical electronics tutorials, Arduino and ESP32 projects, sensor guides and robotics ideas for makers and students.</p></div>
+<div class="footer-accordion-grid">
+<section class="footer-group"><h2 class="footer-group-title">Sensor guides</h2><div class="footer-group-links"><a href="../sensors/">Sensor learning hub</a><a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing</a><a href="../hc-sr04-ultrasonic-sensor-guide/">HC-SR04 guide</a></div></section>
+<section class="footer-group"><h2 class="footer-group-title">Explore</h2><div class="footer-group-links"><a href="../arduino/">Arduino projects</a><a href="../robotics/">Robotics</a><a href="../motor-drivers/">Motor drivers</a><a href="../what-is-esp32/">ESP32</a></div></section>
+</div>
+</footer>
+<script>
+const menuButton=document.querySelector(".menu");
+const navigation=document.querySelector(".navlinks");
+if(menuButton&&navigation){
+  const closeMenu=()=>{
+    navigation.classList.remove("mobile-open");
+    menuButton.setAttribute("aria-expanded","false");
+    menuButton.setAttribute("aria-label","Open navigation menu");
+  };
+  menuButton.addEventListener("click",()=>{
+    const opened=navigation.classList.toggle("mobile-open");
+    menuButton.setAttribute("aria-expanded",String(opened));
+    menuButton.setAttribute("aria-label",opened?"Close navigation menu":"Open navigation menu");
+  });
+  navigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&navigation.classList.contains("mobile-open")){
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+}
+</script>
+</body>
+</html>
