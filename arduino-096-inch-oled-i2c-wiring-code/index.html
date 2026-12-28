@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.96-Inch OLED Display with Arduino: I2C Wiring &amp; Code | Vayuyaan</title>
+<meta name="description" content="Connect a 0.96-inch I2C OLED to Arduino Uno. Learn SDA and SCL wiring, find the display address, install SSD1306 libraries, upload example code and fix a blank screen.">
+<meta name="excerpt" content="A practical 0.96-inch OLED with Arduino guide covering I2C wiring, module voltage, 0x3C and 0x3D addresses, SSD1306 code, screen resolution and troubleshooting.">
+<meta name="keywords" content="0.96 inch OLED display with Arduino, 0.96 inch OLED display, Arduino OLED display, I2C OLED display, SSD1306 Arduino, OLED wiring, Arduino OLED code, 128x64 OLED, I2C address 0x3C">
+<meta name="author" content="Vayuyaan Editorial Team"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="0.96-Inch OLED Display with Arduino: I2C Wiring &amp; Code">
+<meta property="og:description" content="Wire a four-pin I2C OLED to Arduino Uno, scan its address, install the SSD1306 library and display text with a working sketch.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/"><meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Original Vayuyaan illustration of a 0.96-inch OLED display connected to an Arduino Uno over I2C.">
+<meta property="article:published_time" content="2026-08-21T11:15:00+05:30"><meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="0.96-Inch OLED Display with Arduino: I2C Wiring &amp; Code">
+<meta name="twitter:description" content="Arduino Uno OLED wiring, I2C address scanning, SSD1306 example code, display dimensions and troubleshooting.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg">
+<meta name="twitter:image:alt" content="Arduino Uno connected to a small monochrome OLED display.">
+<link rel="stylesheet" href="../style.css?v=20261228">
+<style>
+.article-shell{max-width:1120px;margin:auto;padding:22px 28px 76px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 28px}.crumb a{color:#66727c}.article-head{max-width:870px;margin:0 auto 28px;border-bottom:1px solid #e4e8eb;padding-bottom:25px}.eyebrow{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.25rem,5vw,3.9rem);line-height:1.07;letter-spacing:-.05em;margin:13px 0 16px}.deck{font-size:1.12rem;line-height:1.7;color:#56636e;max-width:830px}.byline{font-size:.8rem;color:#7c8790;margin-top:15px}.layout{display:grid;grid-template-columns:190px minmax(0,760px);gap:42px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 15px;display:flex;flex-direction:column;gap:9px}.toc strong{font-size:.68rem;letter-spacing:.1em;color:#818b94}.toc a{font-size:.81rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1rem;line-height:1.75;color:#303b44}.body p{margin:0 0 16px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.2;letter-spacing:-.03em;margin:38px 0 12px;scroll-margin-top:100px}.body h3{font-size:1.12rem;margin:23px 0 7px}.body ul,.body ol{padding-left:23px;margin:0 0 20px}.body li{margin:0 0 7px}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:16px 19px;margin:20px 0;border-radius:0 8px 8px 0}.warning{background:#fff4ef;border:1px solid #f0d0c4;padding:16px 19px;margin:20px 0;border-radius:9px}.figure{margin:22px 0 27px;padding:9px;border:1px solid #e1e6e9;border-radius:12px;background:#f8fafb}.figure img{display:block;width:100%;height:auto;border-radius:8px}.figure figcaption{font-size:.81rem;color:#71808a;text-align:center;margin-top:8px;line-height:1.5}.table-wrap{overflow-x:auto;margin:18px 0 23px}.body table{border-collapse:collapse;width:100%;min-width:540px;font-size:.88rem;line-height:1.5}.body th,.body td{border:1px solid #e1e6e9;padding:10px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{overflow-x:auto;white-space:pre;background:#111a22;color:#f5f7f8;padding:16px;border-radius:9px;font:.8rem/1.6 ui-monospace,Consolas,monospace;margin:14px 0 22px}.body code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.body pre code{font-size:1em}.cta{background:#111820;color:#fff;padding:23px;border-radius:10px;margin:32px 0 24px}.cta h2{color:#fff;margin:5px 0 8px}.cta p{color:#c8d0d5}.cta a{display:inline-block;background:#fb9320;color:#1d143e;padding:10px 14px;border-radius:6px;font-weight:800;text-decoration:none}.sources{border-top:1px solid #e3e8eb;padding-top:16px;margin-top:30px;font-size:.83rem;color:#66727c;line-height:1.65}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:18px}.toc{position:static;border:1px solid #e2e7ea;border-radius:9px;padding:13px 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;background:#fbfcfc}.toc strong{grid-column:1/-1}}
+@media(max-width:560px){.article-shell{padding:18px 18px 50px}.crumb{margin:5px 0 20px}.article-head h1{font-size:clamp(2rem,8vw,2.35rem);line-height:1.1}.deck{font-size:.98rem;line-height:1.58}.body{font-size:.94rem;line-height:1.66}.body h2{font-size:1.42rem;margin:29px 0 9px}.body h3{font-size:1.03rem}.body pre{font-size:.72rem;line-height:1.5;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}.body table{font-size:.78rem}.body th,.body td{padding:8px}.figure{padding:6px}.note,.warning{padding:13px 14px}.body .cta{padding:19px 16px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BlogPosting","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/"},"headline":"0.96-Inch OLED Display with Arduino: I2C Wiring, Code & Troubleshooting","description":"A practical guide to connecting a four-pin 0.96-inch I2C OLED to Arduino Uno, scanning its address, installing the SSD1306 library, displaying text and troubleshooting common faults.","image":["https://vayuyaan13.github.io/vayuyaan/assets/arduino-096-oled-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/arduino-096-oled-wiring.svg","https://vayuyaan13.github.io/vayuyaan/assets/arduino-096-oled-address-resolution.svg"],"datePublished":"2026-08-21T11:15:00+05:30","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","url":"https://vayuyaan.com/"},"inLanguage":"en-IN","articleSection":["Arduino","Displays","I2C"],"keywords":["0.96 inch OLED display with Arduino","0.96 inch OLED display","SSD1306 Arduino","I2C OLED display","OLED display wiring","OLED display code","128x64 OLED","I2C address 0x3C"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Arduino Guides","item":"https://vayuyaan13.github.io/vayuyaan/arduino/"},{"@type":"ListItem","position":3,"name":"0.96-Inch OLED Display with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav"><a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a><div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/" aria-current="page">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog &amp; tutorials</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button></nav></header>
+<main id="main-content" class="article-shell">
+<div class="crumb"><a href="../">Home</a> / <a href="../arduino/">Arduino</a> / OLED display</div>
+<header class="article-head"><span class="eyebrow">ARDUINO · I2C DISPLAY GUIDE</span><h1>0.96-Inch OLED Display with Arduino: I2C Wiring, Code &amp; Troubleshooting</h1><p class="deck">Connect a four-pin monochrome OLED to an Arduino Uno, identify its I2C address, install the right display libraries and show text on screen. This guide also explains resolution, module voltage and the checks that help when the display stays blank.</p>
+<figure class="figure"><img src="../assets/arduino-096-oled-featured.svg" alt="Original illustration of a 0.96-inch monochrome OLED display connected to an Arduino Uno using SDA and SCL I2C wires." title="0.96-inch OLED display with Arduino Uno – featured illustration" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>A four-wire I2C OLED can display text, icons and simple graphics from an Arduino sketch. Original Vayuyaan illustration.</figcaption></figure>
+<p class="byline">Vayuyaan Editorial Team · 21 August 2026, 11:15 AM IST · Updated 28 December 2026</p></header>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents"><strong>IN THIS GUIDE</strong><a href="#identify">Identify the module</a><a href="#wiring">Pinout and wiring</a><a href="#power">Voltage and power</a><a href="#libraries">Install libraries</a><a href="#address">Find the I2C address</a><a href="#code">Display text with Arduino</a><a href="#resolution">Size and resolution</a><a href="#troubleshoot">Troubleshooting</a><a href="#faq">FAQs</a></nav>
+<article class="body">
+<p>A small OLED is useful when a project needs a compact readout for sensor values, menus, status messages or measurements. A common maker module is the four-pin 0.96-inch I2C display, which uses two signal wires instead of the larger group of connections required by a parallel display.</p>
+<p>If you are selecting a module for a build, the <a href="https://vayuyaan.com/shop/lcd-display/0-96-inch-oled-display-module-4-pin-i2c-iic-interface-for-arduino/">0.96-inch OLED I2C display module</a> is the relevant hardware category. Check the exact board description and pin labels before ordering or wiring: modules that look alike can use different controllers, resolutions and voltage arrangements.</p>
+<div class="note"><strong>Quick answer:</strong> On a classic Arduino Uno R3, connect the OLED's SDA line to A4 (SDA), SCL to A5 (SCL), and connect GND and the module's correctly rated VCC. Confirm the module's I2C address and pixel resolution before running the display sketch.</div>
+<h2 id="identify">Identify the OLED module before wiring</h2>
+<p>The term 0.96 inch describes the approximate diagonal size of the visible display area. It does not specify the full circuit-board dimensions. Many small monochrome modules use an SSD1306 controller and a 128 × 64 pixel panel, but 128 × 32 variants and other controller or interface combinations also exist.</p>
+<p>This guide focuses on the common four-pin I2C breakout marked GND, VCC, SCL and SDA. If your board has more pins such as CS, DC and RES, it may be an SPI model. Do not use the four-wire connection table for an SPI display.</p>
+<p>Look for the controller name, resolution, interface and voltage information in the seller's documentation or module markings. A 0.96-inch label alone is not enough to choose the correct library constructor.</p>
+<h2 id="wiring">0.96-inch OLED pinout and Arduino Uno wiring</h2>
+<figure class="figure"><img src="../assets/arduino-096-oled-wiring.svg" alt="Original wiring diagram showing a four-pin OLED connected to Arduino Uno: SDA to A4, SCL to A5, GND to GND and VCC to the module-rated 3.3V or 5V supply." title="Four-pin I2C OLED to Arduino Uno wiring diagram" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Use the A4 and A5 I2C pins on a classic Uno R3. The module's supply voltage must match its own breakout-board specification.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>OLED pin</th><th>Arduino Uno R3</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>GND</td><td>GND</td><td>Common electrical reference.</td></tr>
+<tr><td>VCC</td><td>3.3V or 5V only if supported by the module</td><td>Power input. Follow the exact board's rated supply range.</td></tr>
+<tr><td>SCL</td><td>A5 / SCL</td><td>I2C clock line.</td></tr>
+<tr><td>SDA</td><td>A4 / SDA</td><td>I2C data line.</td></tr>
+</tbody></table></div>
+<p>The Uno R3 also exposes the I2C signals on the dedicated SDA and SCL header pins beside AREF. These are the same bus signals as A4 and A5, not a second independent I2C bus. If you use another Arduino board, check its pinout rather than copying the Uno pin numbers.</p>
+<p>For a labelled view of the Uno's digital, analogue, PWM and communication pins, see the <a href="https://vayuyaan.wordpress.com/2026/11/20/arduino-uno-r3-pinout-explained/">Arduino Uno R3 pinout guide</a>. It is useful when a project combines the OLED with sensors or other I2C devices.</p>
+<h2 id="power">Check voltage before connecting VCC</h2>
+<p>Do not assume every four-pin OLED board accepts 5V. The SSD1306 controller IC itself has a lower logic-supply range; some breakout boards add a regulator and supporting components, while others expect a 3.3V supply. A regulator on the board does not automatically mean that its SDA and SCL pull-ups are safe for 5V logic.</p>
+<ul><li>Read the voltage range for the complete breakout board, not just the controller chip.</li><li>If the board is rated for 3.3V only, power it from a suitable regulated 3.3V source.</li><li>Check whether the module includes I2C level shifting or pulls SDA and SCL up to its own supply rail.</li><li>If the module's input-voltage tolerance is unclear, do not connect it directly to the Uno's 5V logic bus until you have confirmed compatibility. Use a suitable bidirectional I2C level shifter when required.</li><li>Keep jumper wires short while testing. Long or loose wires can make I2C communication unreliable.</li></ul>
+<div class="warning"><strong>Important:</strong> The wiring illustration shows the signal connections, not permission to apply 5V to every OLED. Use the module maker's voltage specification. A wrong supply or logic level can damage the display.</div>
+<h2 id="libraries">Install the Arduino OLED libraries</h2>
+<p>For an SSD1306-based display, a common Arduino setup uses the Adafruit SSD1306 library together with Adafruit GFX. GFX provides drawing and text functions; SSD1306 handles the display controller and communication. Install both from the Arduino IDE Library Manager and accept any dependency prompts.</p>
+<ol><li>Open Arduino IDE and select Sketch → Include Library → Manage Libraries.</li><li>Search for <strong>Adafruit SSD1306</strong> and install it.</li><li>Search for <strong>Adafruit GFX Library</strong> and install it if the IDE has not installed it as a dependency.</li><li>Confirm that the display is an SSD1306-compatible model and note its pixel width and height.</li><li>Choose Arduino Uno R3 and the correct serial port before uploading the sketch.</li></ol>
+<p>Library installation does not identify the physical I2C address automatically. Find that address with a scanner, then use the result in the display code.</p>
+<h2 id="address">Find the OLED I2C address</h2>
+<p>Many SSD1306 I2C modules respond at the 7-bit address 0x3C or 0x3D. Do not assume one address from the display size. Run a scanner with the actual module connected and use the address reported by the scanner.</p>
+<pre><code>#include &lt;Wire.h&gt;
+
+void setup() {
+  Serial.begin(9600);
+  Wire.begin();
+  Serial.println("I2C scan starting");
+
+  for (byte address = 1; address &lt; 127; address++) {
+    Wire.beginTransmission(address);
+    byte error = Wire.endTransmission();
+
+    if (error == 0) {
+      Serial.print("I2C device found at 0x");
+      if (address &lt; 16) Serial.print("0");
+      Serial.println(address, HEX);
+    }
+  }
+
+  Serial.println("Scan complete");
+}
+
+void loop() {
+}</code></pre>
+<p>Upload the scanner, open Serial Monitor at 9600 baud and note the address. If it reports 0x3C, set the display address to 0x3C. If it reports 0x3D, use 0x3D instead. These are 7-bit addresses; do not enter an 8-bit shifted value such as 0x78 into the Adafruit display constructor.</p>
+<figure class="figure"><img src="../assets/arduino-096-oled-address-resolution.svg" alt="Original OLED setup reference showing common 128 by 64 and 128 by 32 pixel resolutions, plus the I2C scanner step to identify address 0x3C or 0x3D." title="OLED resolution and I2C address reference" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Set both the screen dimensions and the address to match the module you actually have.</figcaption></figure>
+<h2 id="code">Arduino code to display text on a 128 × 64 OLED</h2>
+<p>The following example assumes an SSD1306-compatible 128 × 64 display and an I2C address of 0x3C. Change the address if your scanner reports 0x3D. If your module is 128 × 32, change SCREEN_HEIGHT to 32 and use the correct library example for that resolution.</p>
+<pre><code>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(
+  SCREEN_WIDTH, SCREEN_HEIGHT, &amp;Wire, OLED_RESET
+);
+
+void setup() {
+  Serial.begin(9600);
+
+  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    while (true) {
+      delay(100);
+    }
+  }
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println(F("Vayuyaan OLED"));
+  display.println(F("I2C connection OK"));
+  display.println(F("Arduino Uno R3"));
+  display.display();
+}
+
+void loop() {
+}</code></pre>
+<p>After uploading, the display should show three lines of text. The drawing commands update a memory buffer first. The final <code>display.display()</code> call transfers that buffer to the OLED; without it, your sketch can run while the visible screen remains unchanged.</p>
+<p>If you use a different controller, a different interface or a different resolution, select a compatible library and constructor rather than repeatedly changing random values in this example.</p>
+<h2 id="resolution">What does 0.96 inch mean? Size and resolution explained</h2>
+<p>Physical size and pixel resolution are two separate specifications. The 0.96-inch label refers to the approximate diagonal of the active display area. Resolution describes how many individual pixels the controller can address. A 128 × 64 panel has 8,192 pixels; a 128 × 32 panel has 4,096.</p>
+<div class="table-wrap"><table><thead><tr><th>Specification</th><th>What it tells you</th><th>What to verify</th></tr></thead><tbody>
+<tr><td>Diagonal size</td><td>Approximate visible screen size.</td><td>Do not treat it as the PCB's outside dimensions.</td></tr>
+<tr><td>Resolution</td><td>Pixel columns × rows, often 128 × 64 or 128 × 32.</td><td>Use matching SCREEN_WIDTH and SCREEN_HEIGHT values.</td></tr>
+<tr><td>Controller</td><td>The chip and command set used to drive the panel.</td><td>Confirm SSD1306 or another supported controller.</td></tr>
+<tr><td>Interface</td><td>I2C or SPI communication.</td><td>Four-pin GND/VCC/SCL/SDA boards are commonly I2C; check the labels.</td></tr>
+<tr><td>Module voltage</td><td>Supply and signal-level requirements of the complete breakout.</td><td>Check regulator and level-shifter support, not only the display controller.</td></tr>
+</tbody></table></div>
+<p>A 128 × 64 monochrome framebuffer needs 1,024 bytes because each pixel uses one bit. The classic Uno R3 has limited SRAM, so large fonts, several buffers or memory-heavy libraries can cause problems. Start with a small text example before adding bitmaps and complex graphics.</p>
+<h2 id="troubleshoot">Troubleshooting a blank or unstable OLED</h2>
+<h3>1. The I2C scanner finds no device</h3>
+<ul><li>Check that SDA goes to A4 and SCL goes to A5 on the Uno R3.</li><li>Confirm GND and the module-rated VCC connection.</li><li>Inspect the pin labels; some modules reverse the order of their header pins.</li><li>Try shorter jumper wires and check for loose breadboard contacts.</li><li>Confirm that the board is an I2C model, not an SPI display.</li></ul>
+<h3>2. The scanner finds the device but the screen stays blank</h3>
+<ul><li>Use the exact address reported by the scanner.</li><li>Set the correct screen width and height.</li><li>Confirm that the controller matches the library.</li><li>Check the reset-pin configuration required by your breakout board.</li><li>Make sure your sketch calls <code>display.display()</code> after drawing.</li></ul>
+<h3>3. Text is clipped or appears in the wrong place</h3>
+<p>Check the display resolution and cursor coordinates. A 128 × 32 display has fewer rows than a 128 × 64 panel. Keep the text size small and confirm that the chosen library example matches your panel.</p>
+<h3>4. The display works sometimes and then disappears</h3>
+<p>Recheck the supply under load, the ground connection and the I2C signal wiring. A marginal supply, poor breadboard contact or excessive wire length can cause intermittent communication. If the module is being powered from a separate supply, follow the board's grounding and logic-level requirements.</p>
+<h3>5. The sketch reports low memory or behaves unpredictably</h3>
+<p>Start with the basic text example, remove unused global arrays and large bitmaps, and avoid creating multiple full-screen buffers on an Uno. A 128 × 64 one-bit framebuffer alone uses 1 KB of SRAM.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Can I connect a 0.96-inch OLED directly to Arduino Uno?</h3><p>You can connect a compatible four-pin I2C module directly when its power and logic-level requirements are suitable for the Uno. Verify the complete breakout board's voltage tolerance first. Some boards need 3.3V power or level shifting.</p>
+<h3>Is every 0.96-inch OLED an SSD1306?</h3><p>No. SSD1306 is common, but the size label does not identify the controller. Check the module specification and use a library that supports the actual controller.</p>
+<h3>Is the OLED address always 0x3C?</h3><p>No. Many modules use 0x3C or 0x3D. Run an I2C scanner and use the address it finds.</p>
+<h3>What is the difference between 128 × 64 and 128 × 32?</h3><p>These numbers describe the pixel columns and rows. The 128 × 64 panel has twice as many rows as a 128 × 32 panel. Set the dimensions in your sketch to match the display.</p>
+<h3>Can I use the OLED and another I2C device together?</h3><p>Usually, yes, if each device has a unique I2C address and the bus voltage, pull-ups and wiring are compatible. Keep the total bus wiring practical and check for address conflicts.</p>
+<div class="cta"><span class="eyebrow">NEXT STEP</span><h2>Build a display into your Arduino project</h2><p>Once the OLED works on its own, add sensor values or status messages one feature at a time.</p><p><a href="https://vayuyaan.com/shop/lcd-display/0-96-inch-oled-display-module-4-pin-i2c-iic-interface-for-arduino/">View the 0.96-inch OLED I2C module</a></p></div>
+<h2>Related Arduino guides</h2>
+<ul><li><a href="../arduino-16x2-i2c-lcd-wiring-code/">16×2 I2C LCD with Arduino Uno: wiring and code</a> — for character displays with rows and columns.</li><li><a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing</a> — understand analogue, digital and communication pins.</li><li><a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno R3 power supply guide</a> — review safe power inputs and supply planning.</li></ul>
+<div class="sources"><strong>Technical references</strong><br><a href="https://learn.adafruit.com/monochrome-oled-breakouts">Adafruit monochrome OLED breakout guide</a> · <a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306 Arduino library</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/begin/">Arduino Wire.begin() reference</a> · <a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf">Arduino Uno R3 pinout PDF</a> · <a href="https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf">SSD1306 controller datasheet</a>.</div>
+</article></div></main>
+<footer class="site-footer mobile-reference-footer"><div class="footer-about"><a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a><p>Practical electronics tutorials, Arduino and ESP32 projects, sensor guides and robotics ideas for makers and students.</p></div><div class="footer-accordion-grid"><section class="footer-group"><h2 class="footer-group-title">Learning hubs</h2><div class="footer-group-links"><a href="../arduino/">Arduino guides</a><a href="../sensors/">Sensor guides</a><a href="../robotics/">Robotics projects</a><a href="../motor-drivers/">Motor drivers</a></div></section><section class="footer-group"><h2 class="footer-group-title">Related guides</h2><div class="footer-group-links"><a href="../arduino-16x2-i2c-lcd-wiring-code/">16×2 I2C LCD</a><a href="../arduino-uno-sensor-interfacing/">Sensor interfacing</a><a href="../arduino-uno-r3-power-supply-guide/">Arduino power supply</a></div></section></div></footer>
+<div class="footer-bottom mobile-reference-footer-bottom"><span>VAYUYAAN © 2026 ALL RIGHTS RESERVED</span></div>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(b&&n){const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus()}})}})();</script>
+</body></html>
