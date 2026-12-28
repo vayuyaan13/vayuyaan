@@ -274,3 +274,16 @@ New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
 - SEO metadata: canonical, meta description, excerpt, Open Graph, Twitter Card, BlogPosting/TechArticle and BreadcrumbList structured data. The social preview workflow generates a 1200×630 JPEG and embeds creator/description metadata.
 - The page is linked from the Arduino learning hub and included in the GitHub Pages sitemap. Publication date is 28 December 2026; no backdating was applied.
 - Technical references include Arduino's LCD documentation and the LiquidCrystal_PCF8574 library documentation and example. The article distinguishes parallel LCD wiring from PCF8574 I2C backpack support and tells readers to scan the actual address rather than assume a default.
+
+
+## Breadboard wiring mistakes and testing guide (28 December 2026)
+
+- New GitHub Pages URL: `breadboard-wiring-mistakes-and-testing/`.
+- Search intent: diagnose breadboard wiring errors, split power rails, misplaced component leads, short circuits and continuity problems in beginner Arduino circuits.
+- Content boundary: troubleshooting companion to `how-breadboard-works-internal-connections-explained/`. The existing page explains the internal contact layout; this new page focuses on finding and fixing faults using a repeatable, power-off inspection and multimeter workflow.
+- Main-site contextual link: early link to the existing Vayuyaan article `https://vayuyaan.com/blog/what-is-bread-board/` for the broad breadboard introduction. This URL came from the user's cleaned link workbook. The main website was not opened or edited.
+- Cross-platform links selected from the cleaned workbook: WordPress Uno R3 pinout guide, Webflow Arduino pin guide, Wix Arduino Uno project examples, Weebly Arduino beginner guide and Medium LDR circuit guide. Each supports a distinct part of the circuit-learning path; links are contextual rather than placed as a bulk directory.
+- Internal links: existing breadboard fundamentals page, Arduino Uno sensor interfacing guide, Arduino power-supply guide and Arduino learning hub. The Arduino hub now links to this troubleshooting companion.
+- Five original repository-hosted SVG illustrations: one 1200×630 featured image and four 1200×675 diagrams covering terminal groups, power rails, a simple LED circuit and multimeter continuity testing. SVG title/description metadata and HTML alt/title/dimensions/captions are included.
+- SEO metadata: canonical, meta description, excerpt, keywords, Open Graph, Twitter Card and TechArticle structured data. Publication date is 28 December 2026; the requested 8 September 2026 backdate was not applied because the page was created on 28 December.
+- The new canonical URL is included in the GitHub Pages sitemap. No edits were made to the main website.
