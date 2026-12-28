@@ -17,6 +17,8 @@ https://vayuyaan13.github.io/vayuyaan/
 
 - [Raspberry Pi 4 GPIO Pinout: Pins, Power and Safe Wiring](https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/)
 
+- [MQ-3 Alcohol Sensor with Arduino: Wiring, Code and Calibration](https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/)
+
 ## Vayuyaan electronics resources
 For component information and practical electronics projects, visit the [Vayuyaan electronics website](https://vayuyaan.com/). Related technical references include the [Arduino Uno R3 beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/), [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/), and [LDR sensor guide](https://vayuyaan.com/blog/what-is-ldr-sensor/).
 
