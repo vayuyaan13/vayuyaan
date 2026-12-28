@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LDR Voltage Divider: Arduino Circuit &amp; Calibration | Vayuyaan</title>
-<meta name="description" content="Build an LDR voltage divider for Arduino. Learn resistor selection, wiring, analog readings and calibration with a practical circuit guide.">
+<meta name="description" content="Learn how an LDR changes resistance, why it needs a voltage divider, how to connect it to Arduino analog input A0 and how to calibrate readings.">
+<meta name="excerpt" content="Understand LDR behaviour, resistor selection, voltage-divider wiring, analog readings and practical calibration.">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="article"><meta property="og:title" content="LDR Voltage Divider: Arduino Wiring &amp; Calibration Guide | Vayuyaan"><meta property="og:description" content="Build an LDR voltage divider for Arduino. Learn resistor selection, wiring, analog readings and calibration with a practical circuit guide."><meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/"><meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ldr-sensor-working-principle.jpg">
+<meta property="og:type" content="article"><meta property="og:title" content="LDR Voltage Divider: Arduino Wiring &amp; Calibration Guide | Vayuyaan"><meta property="og:description" content="Build an LDR voltage divider for Arduino. Learn resistor selection, wiring, analog readings and calibration with a practical circuit guide."><meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/"><meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/ldr-featured.svg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LDR Voltage Divider: Arduino Wiring &amp; Calibration Guide | Vayuyaan">
+<meta property="og:image:alt" content="LDR Voltage Divider: Arduino Circuit and Calibration">
 
 
 
@@ -35,13 +36,15 @@
 
 
 
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LDR Voltage Divider: Arduino Circuit & Calibration | Vayuyaan"><meta name="twitter:description" content="Build an LDR voltage divider for Arduino. Learn resistor selection, wiring, analog readings and calibration with a practical circuit guide."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ldr-sensor-working-principle.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LDR Voltage Divider: Arduino Circuit & Calibration | Vayuyaan"><meta name="twitter:description" content="Build an LDR voltage divider for Arduino. Learn resistor selection, wiring, analog readings and calibration with a practical circuit guide."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/ldr-featured.svg">
+<meta name="twitter:image:alt" content="LDR Voltage Divider: Arduino Circuit and Calibration">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LDR Voltage Divider Circuit: Arduino Wiring, Readings and Calibration","description":"A practical guide to building an LDR voltage-divider circuit, reading it with Arduino and calibrating the result.","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/"},"author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","datePublished":"2026-11-13","dateModified":"2026-11-13"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"LDR Voltage Divider Circuit","item":"https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/"}]}</script>
 <style>
 .article-shell{max-width:1160px;margin:0 auto;padding:28px 28px 84px}.article-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;color:#77818a;font-size:.84rem;margin:8px 0 30px}.article-breadcrumb a{color:#64717d;text-decoration:none}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:34px;align-items:start}.article-content{min-width:0;background:#fff;border:1px solid #e3e8ec;border-radius:14px;padding:clamp(22px,4vw,48px);box-shadow:0 8px 30px rgba(20,30,40,.035)}.article-content h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.12;letter-spacing:-.035em;color:#101820;margin:0 0 20px}.article-content h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;margin:38px 0 14px;color:#17212a}.article-content h3{font-size:1.17rem;margin:25px 0 10px;color:#202b34}.article-content p,.article-content li{color:#45525d;line-height:1.8;font-size:1rem}.article-content p{margin:0 0 17px}.article-content ul,.article-content ol{padding-left:24px}.article-content a{color:#705300;text-decoration:underline;text-underline-offset:3px}.article-content strong{color:#202830}.article-content code{background:#f1f4f6;padding:2px 5px;border-radius:4px}.article-figure{margin:24px 0 30px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:12px;background:#fff}.article-figure figcaption{margin-top:9px;color:#687580;font-size:.88rem;line-height:1.6}.table-wrap{overflow-x:auto;margin:20px 0 28px}.article-content table{width:100%;border-collapse:collapse;min-width:520px;font-size:.93rem}.article-content th,.article-content td{padding:12px 14px;border:1px solid #e2e7eb;text-align:left;vertical-align:top;line-height:1.55}.article-content th{background:#fff5cc;color:#202830}.article-aside{position:sticky;top:20px;background:#f7f8f9;border:1px solid #e3e8ec;border-radius:12px;padding:21px}.article-aside h2{font-size:1rem;margin:0 0 12px}.article-aside p{font-size:.9rem;line-height:1.65;color:#596672}.article-aside a{color:#493900;font-weight:700}.article-callout{margin-top:26px;background:#fff8df;border-left:4px solid #ffd23f;padding:18px 20px;border-radius:0 10px 10px 0}.article-callout p{margin:0}.article-content h2{scroll-margin-top:20px}.article-meta{font-size:.86rem!important;color:#71808b!important;border-bottom:1px solid #e7ebee;padding-bottom:14px;margin-bottom:22px!important}
 @media(max-width:820px){.article-layout{grid-template-columns:1fr}.article-aside{position:static;order:-1}.article-shell{padding:22px 18px 60px}.article-content{padding:24px 20px}}
+.content-figure{margin:26px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:14px;background:#f8fafb}.content-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:8px}.content-figure figcaption{font-size:.84rem;color:#65717b;padding:9px 4px 2px;line-height:1.5}
 </style>
 <style id="vayuyaan-site-footer">
 .site-footer{display:grid;grid-template-columns:minmax(220px,1.35fr) repeat(3,minmax(130px,1fr));gap:38px;padding:54px max(5vw,24px) 42px;background:#0b0d10;color:#d9e0e5;border-top:1px solid #26313a}
@@ -72,6 +75,8 @@
 <article class="article-content">
 <h1>LDR Voltage Divider Circuit: Arduino Wiring, Readings and Calibration</h1>
 <p class="article-meta"><strong>By Vayuyaan Editorial Team</strong> · Published 13 November 2026 · Technical guide</p>
+<figure class="content-figure"><img src="../assets/ldr-featured.svg" alt="LDR Voltage Divider: Arduino Circuit and Calibration" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>LDR Voltage Divider: Arduino Circuit and Calibration — original Vayuyaan illustration.</figcaption></figure>
+
 <p>An automatic night lamp, a light-sensitive alarm and a simple brightness detector all need a way to respond to changing light. One low-cost component used in these circuits is the light-dependent resistor, usually called an LDR or photoresistor.</p>
 <p>An LDR does not measure light as a ready-made digital value. Its resistance changes with the light falling on its surface. A suitable circuit converts that resistance change into a voltage that a microcontroller can read.</p>
 <figure class="article-figure"><img src="../assets/ldr-resistance-light-response.svg" alt="Conceptual graph showing that an LDR's resistance generally decreases as light intensity increases" width="1200" height="650" fetchpriority="high" decoding="async"><figcaption>Conceptual relationship only: common LDRs have higher resistance in darkness and lower resistance in brighter conditions. The exact curve varies by part.</figcaption></figure>
@@ -92,6 +97,8 @@
 <p>These are relative behaviours, not resistance specifications. Actual values depend on the LDR model, light spectrum, illumination, temperature, age and measurement method. Check the datasheet for the part you have.</p>
 
 <h2 id="voltage-divider">Why an LDR needs a voltage divider</h2>
+<figure class="content-figure"><img src="../assets/ldr-voltage-divider-annotated.svg" alt="Conceptual LDR voltage-divider path from 5V through the photoresistor to A0 and a fixed resistor to ground. Check the divider orientation in your own circuit." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual LDR voltage-divider path from 5V through the photoresistor to A0 and a fixed resistor to ground. Check the divider orientation in your own circuit.</figcaption></figure>
+
 <p>An Arduino analog input measures voltage, not resistance directly. To read an LDR, connect it in series with a fixed resistor between the supply and ground. The junction between the two components becomes the measurement point.</p>
 <figure class="article-figure"><img src="../assets/ldr-voltage-divider-principle.svg" alt="LDR and fixed resistor connected in series between VCC and ground, with the midpoint voltage sent to an Arduino analog input" width="1200" height="650" loading="lazy" decoding="async"><figcaption>A voltage divider converts the LDR's changing resistance into a changing output voltage. This drawing shows the LDR on the supply side.</figcaption></figure>
 <p>For the arrangement shown, with the LDR connected to the supply and the fixed resistor connected to ground, the output voltage is:</p>
