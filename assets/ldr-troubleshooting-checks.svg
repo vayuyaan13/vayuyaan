@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">LDR Voltage Divider Troubleshooting Checks</title><desc id="desc">Original diagnostic diagram connecting common LDR faults with wiring, divider orientation, noise and outdoor calibration checks.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f2efff"/></linearGradient><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1d143e}.eyebrow{font-size:19px;font-weight:700;letter-spacing:2px;fill:#9a5b00}.heading{font-size:38px;font-weight:700}.sub{font-size:21px;fill:#4d5361}.label{font-size:22px;font-weight:700}.body{font-size:19px;fill:#414957}.small{font-size:16px;fill:#535d69}.panel{fill:#fff;stroke:#d8d3e5;stroke-width:2}.orange{fill:#fb9320}.purple{fill:#1d143e}.wire{fill:none;stroke:#1d143e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.muted{fill:#f4f1fa;stroke:#d8d3e5;stroke-width:2}
+</style></defs><rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="64" y="58" class="eyebrow">VAYUYAAN • PRACTICAL SENSOR GUIDE</text>
+
+<text x="64" y="125" class="heading">Troubleshoot the LDR circuit systematically</text><text x="64" y="164" class="sub">Start with wiring and measurement before changing code thresholds</text>
+<rect x="90" y="220" width="1020" height="330" rx="22" class="panel"/>
+<rect x="125" y="255" width="450" height="110" rx="15" fill="#fff0e0"/><text x="155" y="295" class="label">Reading never changes</text><text x="155" y="332" class="body">Check A0 junction, breadboard row and common GND.</text>
+<rect x="625" y="255" width="450" height="110" rx="15" class="muted"/><text x="655" y="295" class="label">Reading moves opposite way</text><text x="655" y="332" class="body">Verify which divider component is connected to 5 V.</text>
+<rect x="125" y="395" width="450" height="110" rx="15" class="muted"/><text x="155" y="435" class="label">Output flickers</text><text x="155" y="472" class="body">Check noise, sensor placement and hysteresis.</text>
+<rect x="625" y="395" width="450" height="110" rx="15" fill="#fff0e0"/><text x="655" y="435" class="label">Outdoor readings vary</text><text x="655" y="472" class="body">Recalibrate on-site; shield from weather and glare.</text>
+
+<text x="64" y="638" class="small">LET’S FLY TOGETHER  •  Original Vayuyaan illustration</text>
+</svg>
