@@ -29,6 +29,7 @@ class PageParser(HTMLParser):
         self.og_image_widths: list[str] = []
         self.og_image_heights: list[str] = []
         self.og_image_alts: list[str] = []
+        self.no_social_preview = False
         self.canonicals: list[str] = []
         self.robots: list[str] = []
         self.h1_count = 0
@@ -69,6 +70,8 @@ class PageParser(HTMLParser):
         if tag == "a" and a.get("name"):
             self.ids.add(a["name"])
         if tag == "meta":
+            if a.get("name", "").lower() == "vayuyaan:no-social-preview" and a.get("content", "").lower() == "true":
+                self.no_social_preview = True
             if a.get("name", "").lower() == "description" and a.get("content"):
                 self.description.append(a["content"].strip())
             if a.get("name", "").lower() == "robots" and a.get("content"):
@@ -237,22 +240,23 @@ def main() -> int:
                 errors.append(f"{rel}: {parser.images_missing_alt} image(s) are missing an alt attribute")
             if parser.images_missing_dimensions:
                 errors.append(f"{rel}: {parser.images_missing_dimensions} image(s) are missing explicit width/height attributes")
-            if len(parser.og_images) != 1:
-                errors.append(f"{rel}: expected exactly one Open Graph image, found {len(parser.og_images)}")
-            if len(parser.twitter_images) != 1:
-                errors.append(f"{rel}: expected exactly one X/Twitter image, found {len(parser.twitter_images)}")
-            if len(parser.og_images) == 1:
-                image_url = parser.og_images[0]
-                if not image_url.lower().endswith((".jpg", ".jpeg")):
-                    errors.append(f"{rel}: social preview must use a JPEG raster image")
-                if parser.twitter_images != parser.og_images:
-                    errors.append(f"{rel}: Open Graph and X/Twitter images must match")
-            if parser.og_image_types != ["image/jpeg"]:
-                errors.append(f"{rel}: expected og:image:type image/jpeg")
-            if parser.og_image_widths != ["1200"] or parser.og_image_heights != ["630"]:
-                errors.append(f"{rel}: expected social image dimensions 1200x630")
-            if len(parser.og_image_alts) != 1 or not parser.og_image_alts[0]:
-                errors.append(f"{rel}: expected one descriptive og:image:alt")
+            if not parser.no_social_preview:
+                if len(parser.og_images) != 1:
+                    errors.append(f"{rel}: expected exactly one Open Graph image, found {len(parser.og_images)}")
+                if len(parser.twitter_images) != 1:
+                    errors.append(f"{rel}: expected exactly one X/Twitter image, found {len(parser.twitter_images)}")
+                if len(parser.og_images) == 1:
+                    image_url = parser.og_images[0]
+                    if not image_url.lower().endswith((".jpg", ".jpeg")):
+                        errors.append(f"{rel}: social preview must use a JPEG raster image")
+                    if parser.twitter_images != parser.og_images:
+                        errors.append(f"{rel}: Open Graph and X/Twitter images must match")
+                if parser.og_image_types != ["image/jpeg"]:
+                    errors.append(f"{rel}: expected og:image:type image/jpeg")
+                if parser.og_image_widths != ["1200"] or parser.og_image_heights != ["630"]:
+                    errors.append(f"{rel}: expected social image dimensions 1200x630")
+                if len(parser.og_image_alts) != 1 or not parser.og_image_alts[0]:
+                    errors.append(f"{rel}: expected one descriptive og:image:alt")
             if path not in sitemap_paths:
                 errors.append(f"{rel}: indexable page is missing from sitemap")
 
