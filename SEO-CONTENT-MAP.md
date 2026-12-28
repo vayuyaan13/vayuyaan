@@ -261,3 +261,16 @@ New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
 - Supporting cross-platform references: Webflow Arduino Uno pinout guide, DEV Community L298N driver overview, and WordPress H-bridge and 28BYJ-48 guides. These offer adjacent context rather than duplicate A4988 instructions.
 - Five original SVG visuals: one 1200×630 featured illustration and four 1200×675 in-article diagrams. A dedicated workflow generates a 1200×630 JPEG social preview with embedded description and creator metadata.
 - The page is included in the Arduino and motor-driver learning hubs and sitemap. Publication date is 28 December 2026; no backdating was applied.
+
+
+## 16×2 I2C LCD with Arduino Uno (28 December 2026)
+
+- New GitHub Pages URL: `arduino-16x2-i2c-lcd-wiring-code/`.
+- Search intent: connect a 16×2 character LCD through a PCF8574 I2C backpack, identify the module address, install a compatible library, print text and troubleshoot common display symptoms.
+- Content boundary: focused I2C character-display implementation. It does not repeat the MAX7219 LED matrix guide or the broad Arduino Uno board introduction.
+- Main-site contextual links selected from the supplied cleaned workbook: the 16×2 LCD display with I2C serial adapter product page and the I2C adapter module product page. A contextual Arduino Uno R3 beginner guide link supports the pin-reference section. The main website was not opened or edited.
+- Supporting cross-platform references: WordPress Uno R3 pinout guide, Webflow Arduino digital/analog pinout article. These explain the Uno pin labels rather than duplicating the I2C LCD implementation.
+- Five original SVG visuals: one 1200×630 featured illustration and four 1200×675 in-article diagrams for wiring, I2C address scan output, code workflow and troubleshooting. Each SVG has a title and description; each HTML image has descriptive alt text, title, dimensions and caption.
+- SEO metadata: canonical, meta description, excerpt, Open Graph, Twitter Card, BlogPosting/TechArticle and BreadcrumbList structured data. The social preview workflow generates a 1200×630 JPEG and embeds creator/description metadata.
+- The page is linked from the Arduino learning hub and included in the GitHub Pages sitemap. Publication date is 28 December 2026; no backdating was applied.
+- Technical references include Arduino's LCD documentation and the LiquidCrystal_PCF8574 library documentation and example. The article distinguishes parallel LCD wiring from PCF8574 I2C backpack support and tells readers to scan the actual address rather than assume a default.
