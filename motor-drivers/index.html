@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L293D vs L298N: Arduino Motor Driver Guide | Vayuyaan</title>
-<meta name="description" content="Compare L293D and L298N motor drivers for Arduino. Learn motor wiring, direction control, PWM speed control, power requirements and troubleshooting.">
-<meta name="excerpt" content="Choose and use an Arduino motor driver with a practical L293D and L298N comparison, wiring guidance, direction logic and PWM speed control.">
+<meta name="description" content="Compare L293D and L298N motor drivers for Arduino. Learn motor wiring, direction control, PWM speed control, separate motor power requirements and troubleshooting.">
+<meta name="excerpt" content="Choose and connect an Arduino motor driver with guidance on L293D and L298N, direction control, PWM speed and power separation.">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/motor-drivers/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="Arduino Motor Driver Guide: L293D, L298N, Wiring & Code | Vayuyaan">
 <meta property="og:description" content="Learn how Arduino motor drivers work, compare L293D and L298N modules, wire a DC motor, control direction and speed with PWM, and troubleshoot common issues.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/motor-drivers/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-motor-driver-featured.svg">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/motor-driver-featured.svg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arduino motor driver control overview for L293D and L298N with a separate DC motor supply">
+<meta property="og:image:alt" content="Arduino controlling a DC motor through an L293D or L298N motor driver with a separate motor supply.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 
 
@@ -43,8 +45,8 @@
 
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-motor-driver-featured.svg">
-<meta name="twitter:image:alt" content="Arduino motor driver control overview for L293D and L298N with a separate DC motor supply">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/motor-driver-featured.svg">
+<meta name="twitter:image:alt" content="Arduino controlling a DC motor through an L293D or L298N motor driver with a separate motor supply.">
 <meta name="twitter:title" content="Arduino Motor Driver Guide: L293D, L298N, Wiring &amp; Code | Vayuyaan">
 <meta name="twitter:description" content="Compare L293D and L298N motor drivers, wire DC motors to Arduino, control direction and PWM speed, and troubleshoot common issues.">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
@@ -144,6 +146,8 @@
 <p>Learn how to control a DC motor with Arduino using a motor-driver IC or module. This guide covers driver basics, L293D and L298N differences, wiring, direction control, PWM speed control and practical troubleshooting.</p>
 <div class="hero-actions"><a class="primary" href="#wiring">Jump to wiring <b>↓</b></a><a class="secondary" href="#code">See example code</a></div>
 </section>
+<figure class="content-figure"><img src="../assets/motor-driver-featured.svg" alt="Arduino controlling a DC motor through an L293D or L298N motor driver with a separate motor supply." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino controlling a DC motor through an L293D or L298N motor driver with a separate motor supply. Original Vayuyaan illustration.</figcaption></figure>
+
 <div class="article-layout">
 <article class="article-content">
 <div class="note"><strong>Before you start:</strong> A motor can draw far more current than an Arduino I/O pin can safely provide. Use a driver rated for your motor and an appropriate motor supply. Disconnect power while changing wires.</div>
@@ -171,6 +175,8 @@
 </ul>
 <p>If you are new to the board, start with the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 guide for beginners</a> to identify power, digital and PWM pins before connecting the driver. For the L293D-specific connection sequence, see the <a href="https://vayuyaan.com/blog/arduino-uno-r3-with-l293d-motor-driver/">Arduino Uno and L293D motor-driver guide</a>.</p>
 <h2 id="wiring">Basic Arduino-to-driver wiring</h2>
+<figure class="content-figure"><img src="../assets/motor-driver-power-separation.svg" alt="Conceptual separation of Arduino logic, motor-driver switching and the motor's rated power supply." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Keep motor power within the driver's ratings; do not power a motor from Arduino I/O pins. Original Vayuyaan illustration.</figcaption></figure>
+
 <figure class="content-figure"><img src="../assets/arduino-motor-driver-wiring-flow.svg" alt="Conceptual control and power flow between Arduino, a motor driver and a DC motor" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual control and power flow between Arduino, a motor driver and a DC motor. Original Vayuyaan conceptual illustration.</figcaption></figure>
 
 <p>The following is a conceptual wiring checklist for one DC motor on a driver channel. Always match the labels and pinout of your exact driver board; L293D breakout boards and L298N modules do not all use identical labels.</p>
