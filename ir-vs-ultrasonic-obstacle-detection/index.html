@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IR vs Ultrasonic Sensors for Robot Obstacle Detection | Vayuyaan</title>
-<meta name="description" content="Compare reflective IR and HC-SR04 ultrasonic sensors for Arduino robot obstacle detection. Evaluate target angle, surface, repeatability, sensing method and stopping distance.">
-<meta name="excerpt" content="Compare IR and ultrasonic obstacle sensors with practical guidance on target surfaces, angle, repeatability and robot stopping distance.">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<title>IR vs Ultrasonic Sensor for Robot Obstacle Detection | Vayuyaan</title>
+<meta name="description" content="Compare IR and HC-SR04 sensors for robot obstacle detection. See how target surface, angle, wiring, repeatability and stopping distance affect your choice.">
+<meta name="excerpt" content="Choose between reflective IR and HC-SR04 ultrasonic sensors for an Arduino robot. Compare sensing methods, target surfaces, wiring, repeatable field tests and stopping distance before building.">
+<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="author" content="Vayuyaan Editorial Team">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/">
 <meta name="theme-color" content="#ffc928">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vayuyaan Electronics & Robotics Guides">
-<meta property="og:title" content="IR vs Ultrasonic Sensors for Robot Obstacle Detection | Vayuyaan">
-<meta property="og:description" content="Compare reflective IR and HC-SR04 sensors for Arduino robot obstacle detection. Test target angle, surface, repeatability and stopping distance.">
+<meta property="og:title" content="IR vs Ultrasonic Sensor for Robot Obstacle Detection | Vayuyaan">
+<meta property="og:description" content="Compare reflective IR and HC-SR04 sensors for robot obstacle detection, including target behaviour, wiring, field tests and stopping distance.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/">
 <meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ir-vs-ultrasonic-obstacle-detection.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Reflective IR and HC-SR04 ultrasonic sensors compared for robot obstacle detection.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IR vs Ultrasonic Sensors for Robot Obstacle Detection | Vayuyaan">
-<meta name="twitter:description" content="Compare reflective IR and HC-SR04 sensors for Arduino robot obstacle detection. Test target angle, surface, repeatability and stopping distance.">
+<meta name="twitter:title" content="IR vs Ultrasonic Sensor for Robot Obstacle Detection | Vayuyaan">
+<meta name="twitter:description" content="Compare reflective IR and HC-SR04 sensors for robot obstacle detection, including target behaviour, wiring, field tests and stopping distance.">
 <meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ir-vs-ultrasonic-obstacle-detection.jpg">
 <meta name="twitter:image:alt" content="Reflective IR and HC-SR04 ultrasonic sensors compared for robot obstacle detection.">
 
@@ -34,7 +34,7 @@
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"BlogPosting","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"},"headline":"IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?","description":"A practical Arduino comparison of reflective IR modules and HC-SR04 ultrasonic sensors, including detection behaviour, limitations and project selection.","image":"https://vayuyaan13.github.io/vayuyaan/assets/obstacle-detection-social.svg","datePublished":"2026-11-24","dateModified":"2026-11-24","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN"},
+    {"@type":"BlogPosting","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"},"headline":"IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?","description":"A practical Arduino comparison of reflective IR modules and HC-SR04 ultrasonic sensors, including detection behaviour, limitations and project selection.","image":["https://vayuyaan13.github.io/vayuyaan/assets/ir-ultrasonic-obstacle-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/ir-reflective-sensing-principle.svg","https://vayuyaan13.github.io/vayuyaan/assets/hc-sr04-echo-distance-principle.svg","https://vayuyaan13.github.io/vayuyaan/assets/obstacle-target-angle-surface-test.svg","https://vayuyaan13.github.io/vayuyaan/assets/ir-ultrasonic-arduino-wiring-overview.svg","https://vayuyaan13.github.io/vayuyaan/assets/obstacle-detection-repeatable-test-workflow.svg","https://vayuyaan13.github.io/vayuyaan/assets/robot-obstacle-stopping-distance.svg"],"datePublished":"2026-11-24","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN"},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"IR vs Ultrasonic Obstacle Detection","item":"https://vayuyaan13.github.io/vayuyaan/ir-vs-ultrasonic-obstacle-detection/"}]}
   ]
 }
@@ -68,12 +68,12 @@
 <header><div class="kicker">ARDUINO SENSOR SELECTION</div><h1>IR Sensor vs Ultrasonic Sensor: Which Is Better for Obstacle Detection?</h1>
 <p class="dek">An IR obstacle sensor and an HC-SR04 ultrasonic sensor can both help an Arduino react to nearby objects, but they do not measure the same thing. The right choice depends on whether your project needs a simple detection signal, an estimated distance, or reliable behaviour across different surfaces and environments.</p>
 <div class="byline">By Vayuyaan Editorial Team · Published 24 November 2026 · Practical guide</div></header>
-<figure class="content-figure"><img src="../assets/ir-ultrasonic-featured.svg" alt="Reflective IR and HC-SR04 ultrasonic sensors compared for Arduino robot obstacle detection." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Reflective IR and HC-SR04 ultrasonic sensors compared for Arduino robot obstacle detection. Original Vayuyaan illustration.</figcaption></figure>
+<figure class="content-figure"><img src="../assets/ir-ultrasonic-obstacle-featured.svg" alt="Original comparison illustration of a reflective IR sensor and an HC-SR04 ultrasonic sensor detecting an obstacle in front of an Arduino robot." title="IR vs ultrasonic sensors for robot obstacle detection" width="1200" height="675" fetchpriority="high" decoding="async"><figcaption>Original Vayuyaan comparison artwork: reflective IR detection versus ultrasonic distance measurement. 1200 × 675 px.</figcaption></figure>
 
 <div class="body">
 <p>If you are choosing between an IR sensor and an ultrasonic sensor for a robot, parking aid or automatic mechanism, start with the output you need. A common reflective IR module detects changes in reflected infrared light and usually gives a digital HIGH/LOW output after its onboard comparator reaches a set threshold. An HC-SR04 sends an ultrasonic burst and estimates distance from the time taken for the echo to return.</p>
 <p>For a broad introduction to the infrared sensing method, first <a href="https://vayuyaan.com/blog/ir-sensor-working/">understand how an IR sensor works</a>. For the ultrasonic side, the <a href="https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/">HC-SR04 ultrasonic sensor working principle and Arduino guide</a> explains the module fundamentals. This page focuses on choosing between the two for a practical build.</p>
-<figure class="diagram"><img src="../assets/obstacle-detection-social.svg" alt="Reflective IR sensor and HC-SR04 ultrasonic sensor compared by sensing method and typical project use" width="1200" height="630" loading="lazy" decoding="async"><figcaption>These modules detect objects in different ways. Their useful range and reliability depend on the target and the exact module.</figcaption></figure>
+
 
 <h2 id="quick-answer">Quick answer: which sensor should you choose?</h2>
 <p>Choose a reflective IR module when you need a low-cost, close-range detection signal and can control the surface, angle and mounting position. It is often a practical option for line-following robots, edge detection and simple object-presence checks.</p>
@@ -91,14 +91,14 @@
 <li><strong>Module adjustment:</strong> A threshold that works on a white tabletop may not work on a dark floor.</li>
 <li><strong>Mounting:</strong> The emitter and receiver need a clear view of the area being monitored.</li>
 </ul>
-<p>These factors explain why an IR module can detect one object reliably and miss another even when both are placed at a similar distance. Test it with the actual surfaces and lighting expected in the project.</p>
+<figure class="content-figure"><img src="../assets/ir-reflective-sensing-principle.svg" alt="IR emitter sends infrared light toward a target and the receiver detects reflected light before the comparator changes its output." title="Reflective infrared sensor detection principle" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan diagram of the emitter, reflected signal, receiver and comparator threshold.</figcaption></figure>\n<p>These factors explain why an IR module can detect one object reliably and miss another even when both are placed at a similar distance. Test it with the actual surfaces and lighting expected in the project.</p>
 
 <h2 id="how-ultrasonic-works">How an HC-SR04 ultrasonic sensor works</h2>
 <p>The HC-SR04 has separate ultrasonic transmitter and receiver elements. The Arduino sends a short trigger pulse to the TRIG pin. The module emits an ultrasonic burst and raises the ECHO output while it waits for the reflected sound wave. The pulse duration represents the round-trip travel time.</p>
 <p>For a basic estimate, the familiar calculation is:</p>
 <p><strong>Distance (cm) = echo time (microseconds) × 0.0343 ÷ 2</strong></p>
 <p>The division by two accounts for the sound travelling to the target and back. The speed-of-sound value is an approximation and changes with air temperature. The result is therefore an estimate, not a precision measurement.</p>
-<figure class="diagram"><img src="../assets/ir-ultrasonic-sensing-principle.svg" alt="Original diagram showing reflective IR light returning from an object and an HC-SR04 ultrasonic burst returning as an echo" width="1200" height="650" loading="lazy" decoding="async"><figcaption>Reflective IR modules respond to returned infrared light; the HC-SR04 estimates distance from the time taken for an ultrasonic echo to return.</figcaption></figure>
+<figure class="content-figure"><img src="../assets/hc-sr04-echo-distance-principle.svg" alt="HC-SR04 timing diagram showing the trigger pulse, outgoing ultrasonic burst, returning echo and echo pulse width used to estimate distance." title="HC-SR04 trigger and echo timing diagram" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan timing diagram. The echo pulse width represents round-trip sound travel time.</figcaption></figure>
 <h3>What affects ultrasonic readings?</h3>
 <ul>
 <li><strong>Target angle:</strong> A flat surface facing the sensor usually returns a stronger echo than a surface angled away.</li>
@@ -120,9 +120,9 @@
 <tr><td>Sunlit environment</td><td>Ambient infrared can affect some modules and thresholds</td><td>Not affected by optical brightness, but still subject to acoustic and environmental limits</td><td>Compare shaded and sunlit trials without changing other setup variables</td></tr>
 <tr><td>Robot moving toward an obstacle</td><td>Usually gives a threshold event, not a distance-to-stop value</td><td>Provides an estimated distance that can be compared with a stop threshold</td><td>Measure detection repeatability and available stopping distance</td></tr>
 </tbody></table></div>
-<p>This is a practical guide to common hobby modules, not a universal performance specification. Module design, mounting, supply voltage and the exact obstacle all matter. For a broader explanation of sensor principles, wiring and general project selection, use the <a href="../ir-sensor-vs-ultrasonic-sensor/">IR sensor vs ultrasonic sensor comparison guide</a>.</p>
+<p>This is a practical guide to common hobby modules, not a universal performance specification. Module design, mounting, supply voltage and the exact obstacle all matter. For a broader explanation of sensor principles, wiring and general project selection, use the <a href="../ir-sensor-vs-ultrasonic-sensor/">IR sensor vs ultrasonic sensor comparison guide</a>.</p>\n<figure class="content-figure"><img src="../assets/obstacle-target-angle-surface-test.svg" alt="Four obstacle test conditions: light flat, dark flat, angled reflective and narrow irregular targets, illustrating why sensor response changes with target properties." title="Obstacle target surface and angle test matrix" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan target matrix for controlled comparison. Change one target condition at a time.</figcaption></figure>
 <h2 id="field-test">A repeatable obstacle-detection test</h2>
-<figure class="content-figure"><img src="../assets/ir-ultrasonic-field-test.svg" alt="Repeatable comparison workflow using the same target, range, repeated trials and recorded results." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Repeatable comparison workflow using the same target, range, repeated trials and recorded results. Original Vayuyaan illustration.</figcaption></figure>
+<figure class="content-figure"><img src="../assets/obstacle-detection-repeatable-test-workflow.svg" alt="Six-step repeatable obstacle-detection test: fix sensor geometry, choose real targets, repeat trials, vary one condition, test the moving robot and log failures." title="Repeatable obstacle-detection field test workflow" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan field-test workflow. Record misses and false triggers as well as successful readings.</figcaption></figure>
 
 <p>Use the same test procedure for both modules. The goal is to compare repeatability under the conditions the robot will encounter, not to claim a laboratory accuracy figure.</p>
 <ol>
@@ -134,7 +134,7 @@
 <li><strong>Record failures:</strong> note missed detections, false triggers, invalid echoes and readings that jump unexpectedly. Do not discard failed readings from the comparison.</li>
 </ol>
 <div class="note"><strong>Simple result sheet:</strong> Record target type, distance, angle, lighting, successful detections, false triggers, invalid echoes and stopping distance. The better sensor is the one that meets the project's requirements consistently—not the one with the best single reading.</div>
-<h2 id="arduino-wiring">Basic connections for a controlled bench test</h2>
+<h2 id="arduino-wiring">Basic connections for a controlled bench test</h2>\n<figure class="content-figure"><img src="../assets/ir-ultrasonic-arduino-wiring-overview.svg" alt="Conceptual Arduino Uno wiring map for an IR module on digital pin D2 and an HC-SR04 using TRIG D9, ECHO D10, supply and common ground." title="Arduino IR and HC-SR04 sensor wiring overview" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan connection overview for a compatible 5 V Arduino Uno setup. Verify the exact module pin labels and voltage requirements before wiring.</figcaption></figure>
 <h3>Typical reflective IR module connection</h3>
 <ul><li>VCC: connect to the supply voltage supported by your module.</li><li>GND: connect to Arduino GND.</li><li>OUT: connect to a digital input, such as D2.</li></ul>
 <p>Module pin labels and voltage requirements vary. Check the board documentation before connecting it. Some modules provide both analogue and digital outputs; use the output that matches the experiment.</p>
@@ -196,7 +196,7 @@ void loop() {
 <h3>Use ultrasonic when the response depends on distance</h3>
 <p>The HC-SR04 is useful when the robot should slow down or stop at a distance threshold. Its reading is still an estimate: a missing echo must not be interpreted as a clear path. Define a safe response for invalid readings, filter implausible jumps and allow enough time between measurements.</p>
 <h3>Decide using the robot's stopping distance</h3>
-<p>A sensor can detect an obstacle and still be unsuitable if the robot cannot stop in time. Measure the distance travelled after the stop command at the intended speed, on the actual floor and with the actual load. Set the trigger threshold beyond that measured stopping distance, with a margin for variation. Do not treat a hobby sensor and a basic sketch as a certified safety system.</p>
+<p>A sensor can detect an obstacle and still be unsuitable if the robot cannot stop in time. Measure the distance travelled after the stop command at the intended speed, on the actual floor and with the actual load. Set the trigger threshold beyond that measured stopping distance, with a margin for variation. Do not treat a hobby sensor and a basic sketch as a certified safety system.</p>\n<figure class="content-figure"><img src="../assets/robot-obstacle-stopping-distance.svg" alt="Side-view diagram of a robot approaching an obstacle, showing the sensor trigger point, braking travel and safety margin before impact." title="Robot obstacle detection and stopping distance" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Original Vayuyaan stopping-distance illustration. Measure braking travel on the actual robot, floor and load.</figcaption></figure>
 <h3>When neither module is a reliable fit</h3>
 <p>If the robot must detect a wide range of materials, thin objects, transparent surfaces or obstacles in changing outdoor conditions, test alternatives designed for the application. A single forward-facing module also leaves blind areas; sensor placement and field of view matter as much as the module choice.</p>
 <h2 id="troubleshooting">Troubleshooting: when detection does not work</h2>
