@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NodeMCU ESP8266 CP2102 Troubleshooting: COM Port & Upload Fixes | Vayuyaan</title>
-<meta name="description" content="Diagnose NodeMCU ESP8266 USB and upload problems: identify CP2102 or CH340, check the COM port, Arduino IDE settings, boot mode and power safely.">
+<meta name="description" content="Fix NodeMCU ESP8266 connection problems by checking the USB cable, identifying CP2102 or CH340, matching drivers, finding the Windows COM port and testing Arduino IDE uploads.">
+<meta name="excerpt" content="A diagnostic guide for NodeMCU USB detection, CP2102 or CH340 drivers, Windows COM ports and Arduino IDE upload errors.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/nodemcu-esp8266-cp2102-upload-troubleshooting/">
 <meta property="og:locale" content="en_IN">
@@ -16,16 +17,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NodeMCU ESP8266 CP2102 Troubleshooting | Vayuyaan">
 <meta name="twitter:description" content="Check USB chip, COM port, Arduino IDE settings, upload mode and power when a NodeMCU ESP8266 will not upload.">
-<meta property="og:image" content="https://vayuyaan.wordpress.com/wp-content/uploads/2026/12/nodemcu-esp8266-cp2102-development-board.jpg">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/nodemcu-featured.svg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Microcontroller development board guide illustration for NodeMCU USB serial troubleshooting">
-<meta name="twitter:image" content="https://vayuyaan.wordpress.com/wp-content/uploads/2026/12/nodemcu-esp8266-cp2102-development-board.jpg">
-<meta name="twitter:image:alt" content="Microcontroller development board guide illustration for NodeMCU USB serial troubleshooting">
+<meta property="og:image:alt" content="NodeMCU ESP8266 CP2102 Troubleshooting: COM Port and Upload Fixes">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/nodemcu-featured.svg">
+<meta name="twitter:image:alt" content="NodeMCU ESP8266 CP2102 Troubleshooting: COM Port and Upload Fixes">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
 <style>
 .article-shell{max-width:1160px;margin:0 auto;padding:28px 28px 84px}.crumb{font-size:.84rem;color:#74808a;margin:8px 0 34px}.crumb a{color:#68737d;text-decoration:none}.article{max-width:920px;margin:auto}.article-head{max-width:850px;margin:0 auto 34px;padding-bottom:28px;border-bottom:1px solid #e4e9ed}.kicker{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#977000}.article h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 18px}.deck{font-size:1.12rem;line-height:1.75;color:#53616b}.article-body{max-width:780px;margin:auto;color:#303b44;font-size:1rem;line-height:1.85}.article-body h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;letter-spacing:-.025em;margin:44px 0 14px;scroll-margin-top:90px}.article-body h3{font-size:1.12rem;margin:25px 0 8px}.article-body p{margin:0 0 18px}.article-body li{margin:0 0 9px}.article-body a{color:#805d00;text-decoration:underline;text-underline-offset:3px}.article-body pre{overflow:auto;background:#101820;color:#f5f7f8;border-radius:9px;padding:18px;font: .86rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.article-body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.note{margin:24px 0;padding:19px 22px;background:#fff9e6;border-left:4px solid #ffd23f;border-radius:0 8px 8px 0}.note strong{display:block;margin-bottom:5px}.diagram{margin:25px 0 30px}.diagram img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:12px}.diagram figcaption{font-size:.82rem;color:#74808a;margin-top:9px}.table-wrap{overflow-x:auto;margin:20px 0}.article-body table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}.article-body th,.article-body td{border:1px solid #e1e6ea;padding:11px 13px;text-align:left;vertical-align:top}.article-body th{background:#f4f6f7}.sources{font-size:.85rem;color:#6d7881;border-top:1px solid #e4e9ed;padding-top:20px;margin-top:35px}.cta{margin-top:38px;padding:24px;background:#111820;color:white;border-radius:10px}.cta p{color:#c7cdd2}.cta a{display:inline-block;background:#ffd23f;color:#111820;padding:11px 15px;border-radius:6px;font-weight:750;text-decoration:none}@media(max-width:600px){.article-shell{padding:18px 19px 58px}.deck{font-size:1rem}}
+.content-figure{margin:26px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:14px;background:#f8fafb}.content-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:8px}.content-figure figcaption{font-size:.84rem;color:#65717b;padding:9px 4px 2px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -38,7 +40,9 @@
 <main id="main-content" class="article-shell">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../what-is-esp32/">Wireless development boards</a> / NodeMCU ESP8266 troubleshooting</nav>
 <article class="article">
-<header class="article-head"><span class="kicker">ESP8266 · USB SERIAL · TROUBLESHOOTING</span><h1>NodeMCU ESP8266 CP2102: COM Port and Upload Troubleshooting</h1><p class="deck">Use this checklist when a NodeMCU board is not detected by Windows, its serial port is missing, or Arduino IDE cannot upload a sketch. Start with the USB connection and identify the USB-to-serial chip before changing drivers.</p></header>
+<header class="article-head"><span class="kicker">ESP8266 · USB SERIAL · TROUBLESHOOTING</span><h1>NodeMCU ESP8266 CP2102: COM Port and Upload Troubleshooting</h1><p class="deck">Use this checklist when a NodeMCU board is not detected by Windows, its serial port is missing, or Arduino IDE cannot upload a sketch. Start with the USB connection and identify the USB-to-serial chip before changing drivers.</p>
+<figure class="content-figure"><img src="../assets/nodemcu-featured.svg" alt="NodeMCU ESP8266 CP2102 Troubleshooting: COM Port and Upload Fixes" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>NodeMCU ESP8266 CP2102 Troubleshooting: COM Port and Upload Fixes — original Vayuyaan illustration.</figcaption></figure>
+</header>
 <div class="article-body">
 <p>This page focuses on diagnosing connection and upload faults after the basic board setup. It is a companion to the <a href="https://vayuyaan.wordpress.com/2026/12/26/nodemcu-esp8266-cp2102-driver-setup-arduino-ide/">NodeMCU ESP8266 CP2102 driver and Arduino IDE setup walkthrough</a>, not a replacement for it.</p>
 <div class="note"><strong>First, identify the USB-to-serial chip.</strong> Not every NodeMCU-style board uses CP2102. Some use CH340/CH341. Check the chip marking or the board seller's specification, then install the matching driver. Installing a CP210x driver will not fix a board that uses CH340.</div>
@@ -46,6 +50,8 @@
 <h2 id="usb-check">1. Check the USB cable and connection</h2>
 <ul><li>Use a known data-capable USB cable. Some USB cables provide power only and cannot transfer serial data.</li><li>Try another USB port directly on the computer rather than a passive hub.</li><li>Disconnect and reconnect the board, then check whether Windows makes a device connection sound or refreshes Device Manager.</li><li>Inspect the USB connector for looseness or visible damage. Do not force the plug.</li></ul>
 <h2 id="identify-chip">2. Identify CP2102 or CH340</h2>
+<figure class="content-figure"><img src="../assets/nodemcu-com-port-flow.svg" alt="Troubleshooting sequence from data cable and USB-to-serial chip identification to the Windows COM port." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Troubleshooting sequence from data cable and USB-to-serial chip identification to the Windows COM port.</figcaption></figure>
+
 <p>Look near the USB connector for the small USB-to-UART bridge chip. The board may be advertised as NodeMCU ESP8266 but use a different bridge chip depending on its revision.</p>
 <div class="table-wrap"><table><thead><tr><th>Chip family</th><th>Driver reference</th><th>What to check</th></tr></thead><tbody><tr><td>CP2102 / CP210x</td><td><a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x VCP drivers</a></td><td>Confirm the device appears as a Silicon Labs USB-to-UART bridge.</td></tr><tr><td>CH340 / CH341</td><td><a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">WCH CH341SER driver</a></td><td>Confirm the bridge chip marking and use the matching WCH driver package.</td></tr></tbody></table></div>
 <p>Download drivers from the chip manufacturer's site. Avoid driver-download aggregators and do not install multiple unrelated driver packages as a guess.</p>
