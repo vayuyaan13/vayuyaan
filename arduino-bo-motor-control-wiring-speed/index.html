@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BO Motor with Arduino: Wiring, Speed Control and Code | Vayuyaan</title>
+<meta name="description" content="Learn how to connect a BO geared DC motor to Arduino using an L293D driver. Follow the wiring table, direction and PWM speed-control code, power checks and troubleshooting steps.">
+<meta name="excerpt" content="A practical guide to controlling a BO geared motor with Arduino: L293D connections, separate motor power, direction control, PWM speed and common fixes.">
+<meta name="keywords" content="BO motor with Arduino, BO motor wiring, Arduino robot car motor control, BO motor speed control, L293D motor driver, BO motor direction control">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-bo-motor-control-wiring-speed/">
+<meta name="theme-color" content="#1d143e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="BO Motor with Arduino: Wiring, Speed Control and Code">
+<meta property="og:description" content="Connect a BO geared DC motor to Arduino through an L293D driver, control direction and PWM speed, and troubleshoot common robot-car motor problems.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-bo-motor-control-wiring-speed/">
+<meta name="twitter:card" content="summary">
+<meta name="vayuyaan:no-social-preview" content="true">
+<link rel="stylesheet" href="../style.css?v=20261228">
+<style>
+.article-wrap{max-width:920px;margin:0 auto;padding:46px 24px 76px;color:#26313a;line-height:1.78}
+.article-wrap h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.12;letter-spacing:-.035em;margin:12px 0 18px;color:#171d23}
+.article-wrap h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.22;margin:40px 0 13px;color:#1d143e}
+.article-wrap h3{font-size:1.14rem;margin:24px 0 8px;color:#1d143e}
+.article-wrap p,.article-wrap li{font-size:1rem}
+.article-wrap a{color:#765500;text-underline-offset:3px}
+.article-wrap .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;color:#8a6800}
+.article-wrap .intro{font-size:1.12rem;color:#52606b}
+.article-wrap .note{background:#fff8e2;border-left:4px solid #fb9320;padding:16px 19px;margin:22px 0;border-radius:0 8px 8px 0}
+.article-wrap .warning{background:#fff1ec;border:1px solid #edc9bc;padding:16px 19px;margin:22px 0;border-radius:8px}
+.article-wrap table{width:100%;border-collapse:collapse;margin:18px 0 24px}
+.article-wrap th,.article-wrap td{border:1px solid #dce2e6;padding:10px 12px;text-align:left;vertical-align:top}
+.article-wrap th{background:#f3f6f7}
+.article-wrap pre{overflow-x:auto;background:#121a20;color:#f1f5f7;padding:18px;border-radius:9px;line-height:1.6;font-size:.88rem}
+.article-wrap code{font-family:ui-monospace,Consolas,monospace}
+.article-nav{max-width:920px;margin:auto;padding:18px 24px;border-bottom:1px solid #e5e9ec}
+.article-nav a{color:#1d143e;text-decoration:none;font-weight:700}
+.article-footer{border-top:1px solid #e3e8eb;margin-top:40px;padding-top:22px;color:#66727c}
+.article-meta{font-size:.9rem;color:#65717a}
+.toc{background:#f5f7f8;border:1px solid #e2e7ea;border-radius:10px;padding:18px;margin:24px 0}
+.toc b{display:block;margin-bottom:8px;color:#1d143e}
+.toc a{display:inline-block;margin:4px 14px 4px 0}
+.related{display:grid;gap:12px;margin:20px 0}
+.related a{display:block;padding:14px 16px;border:1px solid #e0e5e8;border-radius:8px;text-decoration:none}
+.related strong{display:block;color:#1d143e}
+.related span{display:block;color:#5e6b75;font-size:.92rem}
+@media(max-width:680px){.article-wrap{padding:30px 17px 56px}.article-wrap table{font-size:.9rem}.article-wrap th,.article-wrap td{padding:8px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"BO Motor with Arduino: Wiring, Speed Control and Code",
+  "description":"A practical guide to wiring and controlling a BO geared DC motor with Arduino and an L293D motor driver.",
+  "datePublished":"2026-08-15T11:15:00+05:30",
+  "dateModified":"2026-12-28",
+  "inLanguage":"en-IN",
+  "author":{"@type":"Organization","name":"Vayuyaan Editorial Team","url":"https://vayuyaan.com/"},
+  "publisher":{"@type":"Organization","name":"Vayuyaan","url":"https://vayuyaan.com/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-bo-motor-control-wiring-speed/"}
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/" aria-current="page">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog &amp; tutorials</a><a href="https://vayuyaan.com/shop/">Shop electronic components</a><a class="nav-cta" href="https://vayuyaan.com/">Vayuyaan.com ↗</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content">
+<div class="article-wrap">
+<p class="eyebrow">ARDUINO · ROBOTICS · MOTOR CONTROL</p>
+<h1>BO Motor with Arduino: Wiring, Speed Control and Code</h1>
+<p class="intro">A BO geared DC motor is commonly used in small robot cars because its gearbox trades speed for usable wheel torque. To control one from an Arduino, use a motor-driver IC such as the L293D between the board and the motor. This guide explains the connections, a working direction-and-speed sketch, power requirements and checks for a robot that will not move as expected.</p>
+<p class="article-meta">Published 15 August 2026, 11:15 AM IST · Vayuyaan Editorial Team</p>
+<div class="toc" aria-label="Article contents"><b>In this guide</b><a href="#bo-motor">What a BO motor is</a><a href="#parts">Parts and driver choice</a><a href="#wiring">L293D wiring</a><a href="#code">Arduino code</a><a href="#two-motors">Two-motor robot car</a><a href="#power">Power and current</a><a href="#troubleshooting">Troubleshooting</a><a href="#related">Related guides</a></div>
+<article>
+<p>Do not connect a BO motor directly to an Arduino digital pin. A motor draws more current than an I/O pin is designed to supply, and its electrical noise can reset or damage the controller. The Arduino should provide control signals; the driver handles the motor current from a suitable external supply.</p>
+<p>If you are selecting a geared motor for a small chassis, compare the motor's rated voltage, no-load speed, gearbox ratio, shaft shape and stall current before choosing it. The <a href="https://vayuyaan.com/shop/wheel-motors/dc-bo-motor-12v-dual-shaft-straight/">12V dual-shaft BO motor listing</a> is one example of the type of geared motor used in robot-car builds; always follow the rating printed on the actual motor you have.</p>
+<div class="note"><strong>Scope:</strong> The wiring and code below are for low-voltage DC motor experiments. They are not instructions for mains-powered equipment. Keep the wheels raised during the first test so the robot cannot drive off the bench.</div>
+
+<h2 id="bo-motor">1. What is a BO motor?</h2>
+<p>“BO motor” usually refers to a small brushed DC motor supplied with a plastic reduction gearbox and a pair of output shafts or a single output shaft, depending on the model. The gearbox reduces the motor's rotational speed and increases output torque. A wheel fitted to the gearbox shaft can then drive a lightweight robot chassis.</p>
+<p>BO motors are sold in different voltage and speed variants. The familiar yellow geared motor is not a reliable specification by itself: two motors that look similar can have different windings, gear ratios and current requirements. Read the motor label or seller datasheet instead of assuming every BO motor is a 3–6V type.</p>
+
+<h2 id="parts">2. Parts needed and choosing a driver</h2>
+<ul>
+<li>Arduino Uno or a compatible 5V microcontroller board.</li>
+<li>One BO geared DC motor for the single-motor test; use two matched motors for a basic two-wheel robot car.</li>
+<li>An L293D motor-driver IC or a compatible L293D driver board.</li>
+<li>A separate DC motor supply that matches the motor's rated voltage and can provide its startup and running current.</li>
+<li>Jumper wires, a breadboard or a driver board with secure terminals, and a chassis or wheel for the final build.</li>
+</ul>
+<p>The L293D contains two H-bridge channels, so it can control the direction of two brushed DC motors. Its enable inputs can accept PWM signals for speed control. The IC is not a universal high-current driver: check its datasheet and the driver-board layout, and make sure the motor's stall current is within the driver's limits. For a motor that draws more current than the L293D can safely handle, choose a suitably rated MOSFET or H-bridge driver instead.</p>
+<p>For a broader explanation of H-bridges and driver selection, see the <a href="../motor-drivers/">Arduino motor-driver comparison guide</a> and the <a href="https://vayuyaan.wordpress.com/2026/11/17/how-h-bridge-motor-drivers-work/">H-bridge motor driver explanation</a>. The main-site <a href="https://vayuyaan.com/blog/everything-you-want-to-know-about-l298n/">L298N motor-driver guide</a> is another reference when comparing driver modules.</p>
+
+<h2 id="wiring">3. Connect one BO motor to Arduino using L293D</h2>
+<p>The table uses the standard 16-pin L293D DIP pinout. Check the notch and pin-1 mark before wiring. If you are using a pre-built shield or module, use its own terminal labels and pin map rather than assuming the IC pins are exposed in the same way.</p>
+<table>
+<thead><tr><th>L293D pin</th><th>Connect to</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>1 (1,2EN)</td><td>Arduino D5 (PWM)</td><td>Enables the first H-bridge and sets motor speed.</td></tr>
+<tr><td>2 (1A)</td><td>Arduino D8</td><td>Direction input 1.</td></tr>
+<tr><td>7 (2A)</td><td>Arduino D9</td><td>Direction input 2.</td></tr>
+<tr><td>3 (1Y) and 6 (2Y)</td><td>Two motor terminals</td><td>Driver outputs to the BO motor.</td></tr>
+<tr><td>16 (VCC1)</td><td>Regulated 5V logic supply</td><td>Logic supply for the IC.</td></tr>
+<tr><td>8 (VCC2)</td><td>Motor supply positive</td><td>Motor voltage; match the motor and driver ratings.</td></tr>
+<tr><td>4, 5, 12 and 13 (GND)</td><td>Ground</td><td>Connect to the motor-supply negative and Arduino GND for this non-isolated setup.</td></tr>
+</tbody>
+</table>
+<ol>
+<li>Disconnect USB and the motor supply before wiring.</li>
+<li>Place the L293D across the breadboard centre gap, with its notch oriented so pin numbers can be identified.</li>
+<li>Connect pins 4, 5, 12 and 13 to the common ground rail.</li>
+<li>Connect pin 16 to regulated 5V logic power and pin 8 to the correctly rated motor supply.</li>
+<li>Connect pins 1, 2 and 7 to Arduino D5, D8 and D9 as shown in the table.</li>
+<li>Connect the two motor wires to output pins 3 and 6.</li>
+<li>Connect the Arduino ground to the same ground reference as the driver and motor supply. Do not connect the motor positive rail to the Arduino 5V pin.</li>
+<li>Check every connection against the L293D datasheet before applying power.</li>
+</ol>
+<p>Reversing the two motor wires swaps the physical forward direction. If the code says forward but the wheel turns backward, either swap the motor leads with power disconnected or reverse the two direction states in the sketch.</p>
+
+<h2 id="code">4. Arduino code for direction and PWM speed</h2>
+<p>This sketch drives one motor through the first L293D H-bridge. D5 must be a PWM-capable pin on the Arduino Uno. The speed value ranges from 0 to 255; the actual wheel speed depends on the motor, load, supply voltage, gearbox and driver voltage drop.</p>
+<pre><code>const byte ENA = 5;   // L293D pin 1: enable / PWM
+const byte IN1 = 8;   // L293D pin 2
+const byte IN2 = 9;   // L293D pin 7
+
+void setup() {
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  stopMotor();
+}
+
+void loop() {
+  // Forward at a moderate PWM duty cycle
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 170);
+  delay(2000);
+
+  // Coast to a stop by disabling the bridge
+  analogWrite(ENA, 0);
+  delay(1000);
+
+  // Reverse at a lower speed
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(ENA, 120);
+  delay(2000);
+
+  analogWrite(ENA, 0);
+  delay(1500);
+}
+
+void stopMotor() {
+  analogWrite(ENA, 0);
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+}</code></pre>
+<p>Do not reverse direction while the motor is spinning at full duty cycle. Reduce the PWM value to zero first, allow the motor to slow, then change the direction inputs. This reduces abrupt mechanical and electrical stress on the gearbox, driver and supply.</p>
+
+<h2 id="two-motors">5. Using two BO motors in a robot car</h2>
+<p>A standard L293D has a second H-bridge channel. For a two-wheel robot, connect the second motor to output pins 11 and 14, use input pins 10 and 15 for direction, and use pin 9 (3,4EN) for its enable/PWM signal. Choose separate Arduino digital pins for those inputs and a PWM-capable pin for the second enable input. Keep the same logic supply, motor-supply and ground rules.</p>
+<p>To make the car turn, run the left and right motors at different speeds or briefly reverse one side, depending on the chassis design. A simple forward command sets both motors to rotate in the direction that moves the chassis forward. Because the two gearmotors may not have identical speed, the robot can drift even when both receive the same PWM value. Calibrate each side separately rather than assuming equal PWM produces equal wheel speed.</p>
+<p>For a build using an Arduino Uno and BO motor kit, the <a href="https://vayuyaan.medium.com/diy-project-kit-bo-motor-with-wheel-and-arduino-uno-r3-a1410e0dbbd7">BO motor, wheel and Arduino Uno project-kit overview</a> provides a related parts reference.</p>
+
+<h2 id="power">6. Motor power, current and heat</h2>
+<ul>
+<li><strong>Use a separate motor supply.</strong> Do not power the motor from an Arduino I/O pin or assume the board's 5V regulator can supply the motor current.</li>
+<li><strong>Check stall current.</strong> A motor can draw several times its normal running current when starting, blocked or accelerating. Compare that current with the driver’s continuous and peak ratings.</li>
+<li><strong>Account for voltage drop.</strong> Bipolar-transistor drivers such as the L293D lose some voltage internally, so the motor may receive less than the supply voltage. This can reduce torque and speed.</li>
+<li><strong>Keep grounds referenced.</strong> In the non-isolated circuit shown here, Arduino GND and motor-supply negative must be connected so the control signal has a reference.</li>
+<li><strong>Watch temperature.</strong> If the driver becomes hot, stop the test and re-check motor current, supply voltage, wiring and load. A heatsink or larger driver may be needed, but a heatsink does not make an undersized driver safe.</li>
+</ul>
+<div class="warning"><strong>Important:</strong> Never stall or mechanically block a powered motor as a routine test. Do not exceed the voltage or current limits of the motor, driver or power supply. Disconnect power before changing wires, and keep fingers, loose clothing and jumper wires away from moving wheels and shafts.</div>
+
+<h2 id="troubleshooting">7. BO motor and Arduino troubleshooting</h2>
+<table>
+<thead><tr><th>Problem</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Motor does not move</td><td>Check motor-supply voltage, common ground, L293D pin orientation, enable pin state and motor output connections.</td></tr>
+<tr><td>Motor runs only in one direction</td><td>Check both direction-input wires and confirm the sketch changes IN1 and IN2 to opposite states.</td></tr>
+<tr><td>Motor starts only at a high PWM value</td><td>Check supply voltage under load, driver voltage drop, wheel friction and gearbox condition. Brushed motors have a minimum starting duty cycle that varies by unit.</td></tr>
+<tr><td>Arduino resets when the motor starts</td><td>Use a suitable separate motor supply, check wiring and ground layout, and keep motor current out of the Arduino 5V rail.</td></tr>
+<tr><td>Driver becomes hot</td><td>Stop testing. Check stall current, motor load, supply voltage and the driver’s current rating. Select a larger driver if required.</td></tr>
+<tr><td>Robot turns unevenly</td><td>Check wheel alignment, gearbox friction, tyre grip and motor-to-motor speed variation. Calibrate left and right PWM values.</td></tr>
+<tr><td>Motor makes noise but wheel barely turns</td><td>Check for a jammed gearbox, loose wheel hub, low supply voltage or excessive mechanical load.</td></tr>
+</tbody>
+</table>
+<p>Test one motor at a time with the wheel raised. Confirm forward, stop and reverse behaviour before installing both motors on the chassis. Then test at a low PWM value on the floor, increasing it gradually while checking motor and driver temperature.</p>
+
+<h2 id="related">Related Arduino and motor-driver guides</h2>
+<div class="related">
+<a href="../motor-drivers/"><strong>L293D vs L298N: Arduino motor-driver guide</strong><span>Compare common H-bridge driver options, their wiring and motor-power considerations.</span></a>
+<a href="https://vayuyaan.wordpress.com/2026/11/17/how-h-bridge-motor-drivers-work/"><strong>How H-bridge motor drivers work</strong><span>Read the related WordPress explanation of direction control in an H-bridge.</span></a>
+<a href="https://vayuyaan.com/blog/everything-you-want-to-know-about-l298n/"><strong>L298N motor-driver guide</strong><span>Review another common dual H-bridge driver and its use in Arduino projects.</span></a>
+</div>
+<div class="article-footer"><p>A BO motor can make a useful first robot-car drive system, but reliable control depends on more than the sketch. Match the driver to the motor's real current demand, provide a suitable motor supply, share the control ground where required, and test the wheels off the ground before running the complete chassis.</p></div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan" width="260" height="72"></a><p>Practical electronics, Arduino and robotics learning resources from Vayuyaan.</p></div>
+<div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a></div>
+<div class="footer-column"><h2>Resources</h2><a href="../motor-drivers/">Motor Drivers</a><a href="https://vayuyaan.com/blog/">Vayuyaan Blog</a><a href="https://vayuyaan.com/shop/">Electronics Shop</a></div>
+<div class="footer-column"><h2>About</h2><a href="https://vayuyaan.com/">Vayuyaan.com</a><a href="../write-for-us/">Write for Us</a></div>
+</footer>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu');};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus();}});})();</script>
+</body>
+</html>
