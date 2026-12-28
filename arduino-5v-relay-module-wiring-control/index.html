@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arduino 5V Relay Module: Wiring, Code and Troubleshooting | Vayuyaan</title>
-<meta name="description" content="Connect a 5V relay module to Arduino Uno, identify COM, NO and NC, test active-low inputs and troubleshoot switching safely.">
-<meta name="excerpt" content="Understand relay module pins, Arduino control wiring, active-low behaviour and safe low-voltage testing before switching a load.">
+<meta name="description" content="Connect a 5V relay module to Arduino Uno, identify COM, NO and NC, test active-low inputs and troubleshoot switching safely using low-voltage tests.">
+<meta name="excerpt" content="A practical, illustrated guide to connect a 5V relay module to Arduino Uno, identify COM, NO and NC, test active-low inputs and troubleshoot switching safely using low-voltage tests.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-5v-relay-module-wiring-control/">
 <meta name="theme-color" content="#ffc928">
@@ -14,15 +14,15 @@
 <meta property="og:title" content="Arduino 5V Relay Module: Wiring, Code and Troubleshooting | Vayuyaan">
 <meta property="og:description" content="A practical guide to relay module pins, Arduino wiring, active-low inputs, control code and safe troubleshooting.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-5v-relay-module-wiring-control/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/relay-module-featured.svg">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/relay-featured.svg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arduino controlling a 5V relay module with COM, NO and NC terminals">
+<meta property="og:image:alt" content="Arduino Uno controlling a 5V relay module, with COM, NO and NC switch contacts shown separately.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arduino 5V Relay Module: Wiring, Code and Troubleshooting">
 <meta name="twitter:description" content="Understand relay pins, active-low control, Arduino wiring and safe testing.">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/relay-module-featured.svg">
-<meta name="twitter:image:alt" content="Arduino controlling a 5V relay module with COM, NO and NC terminals">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/relay-featured.svg">
+<meta name="twitter:image:alt" content="Arduino Uno controlling a 5V relay module, with COM, NO and NC switch contacts shown separately.">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
 <style>
 .article-hero{max-width:1000px;margin:auto;padding:62px 28px 42px}.article-hero h1{font-size:clamp(2.45rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.05em;margin:17px 0}.article-hero p{max-width:820px;font-size:1.1rem;line-height:1.8;color:var(--muted)}.article-meta{font-size:.84rem;color:#77818a;margin-top:18px}
@@ -45,6 +45,8 @@
 </nav></header>
 <main id="main-content">
 <section class="article-hero"><div class="pill"><span></span> Arduino · Relay Modules · Practical Wiring</div><h1>Arduino 5V Relay Module: Wiring, Code and Troubleshooting</h1><p>Use an Arduino Uno to control a relay module, understand the COM, NO and NC terminals, and check active-low trigger behaviour before connecting a real load. This guide focuses on the module side and safe low-voltage testing.</p><p class="article-meta">Published 27 December 2026 · Vayuyaan Editorial Team</p></section>
+<figure class="content-figure"><img src="../assets/relay-featured.svg" alt="Arduino Uno controlling a 5V relay module, with COM, NO and NC switch contacts shown separately." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino Uno controlling a 5V relay module, with COM, NO and NC switch contacts shown separately. Original Vayuyaan illustration.</figcaption></figure>
+
 <div class="article-layout">
 <aside class="toc" aria-label="Article contents"><b>In this guide</b><a href="#relay-basics">How a relay works</a><a href="#pins">Module pins and terminals</a><a href="#wiring">Arduino wiring</a><a href="#code">Example code</a><a href="#active-low">Active-low inputs</a><a href="#troubleshooting">Troubleshooting</a><a href="#safety">Electrical safety</a><a href="#related">Related guides</a></aside>
 <article class="article-content">
@@ -68,6 +70,8 @@
 </tbody></table></div>
 <p>Some boards have separate JD-VCC and VCC terminals or a jumper between them. Do not assume the wiring of a single-supply module applies to an opto-isolated board. Follow the module's schematic or documentation, especially before removing a jumper or using a separate coil supply.</p>
 <h2 id="wiring">3. Connect a 5V relay module to Arduino Uno</h2>
+<figure class="content-figure"><img src="../assets/relay-low-voltage-wiring.svg" alt="Conceptual low-voltage connections between Arduino signal, relay module supply and relay input. Verify exact board labels." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual low-voltage connections between Arduino signal, relay module supply and relay input. Verify exact board labels. Original Vayuyaan illustration.</figcaption></figure>
+
 <p>For a common single-channel module with VCC, GND and IN pins, the basic control connections are:</p>
 <div class="table-wrap"><table><thead><tr><th>Relay module</th><th>Arduino Uno</th><th>Purpose</th></tr></thead><tbody>
 <tr><td>VCC</td><td>5V (only if the module is rated for 5V)</td><td>Module supply</td></tr>
@@ -98,6 +102,8 @@ void loop() {
 }</code></pre>
 <p>Upload the sketch using the Arduino IDE after connecting the board with a suitable <a href="https://vayuyaan.com/shop/wires-cables/usb-cable-for-arduino-uno-and-mega-usb-a-to-b/">USB cable for Arduino Uno and Mega</a>. Setting the output latch to the OFF level before switching the pin to OUTPUT can reduce an unwanted activation during startup on common active-LOW modules. The exact startup behaviour still depends on the module's input circuit and power-up state. Test the behaviour with the load disconnected.</p>
 <h2 id="active-low">5. Why does a relay module use an active-LOW input?</h2>
+<figure class="content-figure"><img src="../assets/relay-active-low-logic.svg" alt="Conceptual active-low relay behaviour: LOW may energize the relay and HIGH may release it; confirm the module logic before use." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual active-low relay behaviour: LOW may energize the relay and HIGH may release it; confirm the module logic before use. Original Vayuyaan illustration.</figcaption></figure>
+
 <p>An active-LOW input is asserted when the control pin is at LOW, rather than HIGH. Many low-cost relay boards use a transistor stage arranged so that pulling IN low allows coil current to flow. Other boards use active-HIGH logic, and some have different trigger options.</p>
 <p>Do not identify the trigger type only by the board colour or appearance. Check its documentation, then test it with the load terminals unused. If the relay turns on as soon as the Arduino boots, check the input's idle level, startup sequence, pull-up behaviour and whether the module expects active-LOW control.</p>
 <h2 id="troubleshooting">6. Relay module troubleshooting</h2>
