@@ -30,7 +30,13 @@
 </script>
 </head>
 <body>
-<main class="article-shell">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content" class="article-shell">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../sensors/">Sensors</a> › BMP280 with Arduino</nav>
 <header class="article-head">
 <span class="eyebrow">SENSOR INTERFACING · ARDUINO</span>
@@ -43,7 +49,7 @@
 <a href="#what-it-measures">What the BMP280 measures</a><a href="#pins">Pins and I2C wiring</a><a href="#address">Find the I2C address</a><a href="#library">Library and Arduino code</a><a href="#altitude">Pressure and altitude</a><a href="#troubleshooting">Troubleshooting</a><a href="#limits">Limits and FAQs</a></aside>
 <article class="body">
 <p class="lead">The BMP280 is a digital barometric pressure sensor. With a suitable breakout board, it can report atmospheric pressure and the temperature measured by the sensor. Arduino projects use those readings for weather logging, pressure trends and approximate altitude calculations.</p>
-<figure class="figure"><img src="../assets/bmp280-arduino-featured.svg" alt="BMP280 barometric pressure sensor connected to an Arduino Uno, with I2C data and pressure readings illustrated." title="BMP280 with Arduino: pressure sensor overview"><figcaption>Figure 1. A BMP280 breakout communicates with Arduino over the I2C bus.</figcaption></figure>
+<figure class="figure"><img width="1200" height="630" src="../assets/bmp280-arduino-featured.svg" alt="BMP280 barometric pressure sensor connected to an Arduino Uno, with I2C data and pressure readings illustrated." title="BMP280 with Arduino: pressure sensor overview"><figcaption>Figure 1. A BMP280 breakout communicates with Arduino over the I2C bus.</figcaption></figure>
 
 <h2 id="what-it-measures">What does the BMP280 measure?</h2>
 <p>The BMP280, made by Bosch Sensortec, measures absolute air pressure and sensor temperature. It supports I2C and SPI, so it can connect to many microcontroller boards. It is useful in weather stations, data loggers and projects that track changes in elevation or pressure.</p>
@@ -52,7 +58,7 @@
 
 <h2 id="pins">BMP280 pins and I2C wiring with Arduino Uno</h2>
 <p>Most small breakout boards expose pins such as VIN, GND, SCL, SDA, SDO and CS/CSB. Labels vary by board. Some use SDI for the I2C data pin; check the markings and the seller or manufacturer documentation for your exact module.</p>
-<figure class="figure"><img src="../assets/bmp280-i2c-wiring-address.svg" alt="BMP280 breakout wiring to Arduino Uno: VIN to a module-supported supply, GND to GND, SDA to A4 and SCL to A5; SDO selects the I2C address." title="BMP280 I2C wiring and address selection"><figcaption>Figure 2. Typical I2C wiring for a BMP280 breakout and Arduino Uno R3. Confirm your breakout's voltage and pin labels before powering it.</figcaption></figure>
+<figure class="figure"><img width="1200" height="675" src="../assets/bmp280-i2c-wiring-address.svg" alt="BMP280 breakout wiring to Arduino Uno: VIN to a module-supported supply, GND to GND, SDA to A4 and SCL to A5; SDO selects the I2C address." title="BMP280 I2C wiring and address selection"><figcaption>Figure 2. Typical I2C wiring for a BMP280 breakout and Arduino Uno R3. Confirm your breakout's voltage and pin labels before powering it.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>BMP280 breakout</th><th>Arduino Uno R3</th><th>Purpose</th></tr></thead><tbody>
 <tr><td>VIN / VCC</td><td>Use the voltage supported by the breakout</td><td>Module power. Do not assume every board accepts 5 V.</td></tr>
 <tr><td>GND</td><td>GND</td><td>Common ground.</td></tr>
@@ -166,5 +172,16 @@ Serial.println(" m");</code></pre>
 </article>
 </div>
 </main>
+<footer class="site-footer mobile-reference-footer"><div class="footer-about"><a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan — Let’s fly together" width="394" height="109"></a><p>Practical electronics tutorials, Arduino and ESP32 projects, sensor guides and robotics ideas for makers and students.</p></div><div class="footer-accordion-grid"><section class="footer-group"><h2 class="footer-group-title">Sensor guides</h2><div class="footer-group-links"><a href="../sensors/">Sensor learning hub</a><a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing</a><a href="../hc-sr04-ultrasonic-sensor-guide/">HC-SR04 guide</a></div></section><section class="footer-group"><h2 class="footer-group-title">Explore</h2><div class="footer-group-links"><a href="../arduino/">Arduino projects</a><a href="../robotics/">Robotics</a><a href="../motor-drivers/">Motor drivers</a><a href="../what-is-esp32/">ESP32</a></div></section></div></footer>
+<script>
+const menuButton=document.querySelector(".menu");
+const navigation=document.querySelector(".navlinks");
+if(menuButton&&navigation){
+ const closeMenu=()=>{navigation.classList.remove("mobile-open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open navigation menu");};
+ menuButton.addEventListener("click",()=>{const opened=navigation.classList.toggle("mobile-open");menuButton.setAttribute("aria-expanded",String(opened));menuButton.setAttribute("aria-label",opened?"Close navigation menu":"Open navigation menu");});
+ navigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&navigation.classList.contains("mobile-open")){closeMenu();menuButton.focus();}});
+}
+</script>
 </body>
 </html>
