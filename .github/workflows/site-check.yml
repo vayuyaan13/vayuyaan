@@ -42,7 +42,7 @@ jobs:
         run: |
           # The social-preview workflow creates this JPEG from the original SVG in the same push.
           # Defer this first validation run; the JPEG commit triggers a complete site check.
-          if [ ! -s assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg ]; then
+          if [ ! -s assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg ] || [ ! -s assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg ]; then
             echo "Social preview is being generated; full validation will run on the preview commit."
             exit 0
           fi
