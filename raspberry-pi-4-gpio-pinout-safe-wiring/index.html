@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspberry Pi 4 GPIO Pinout: Pins, Power &amp; Safe Wiring | Vayuyaan</title>
+<meta name="description" content="Understand the Raspberry Pi 4 40-pin GPIO header, pin numbers, I2C, SPI, UART, 3.3V limits and safe wiring before connecting sensors or modules.">
+<meta name="excerpt" content="A practical Raspberry Pi 4 GPIO reference covering the 40-pin header, power and ground pins, common communication interfaces, voltage safety and first wiring checks.">
+<meta name="keywords" content="Raspberry Pi 4 GPIO pinout, Raspberry Pi 4 pins, Raspberry Pi GPIO pin diagram, Raspberry Pi 4 I2C pins, Raspberry Pi 4 SPI pins, Raspberry Pi 4 UART pins, Raspberry Pi GPIO 3.3V">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Raspberry Pi 4 GPIO Pinout: Pins, Power &amp; Safe Wiring">
+<meta property="og:description" content="A clear 40-pin Raspberry Pi 4 GPIO reference with interface pins and essential 3.3V safety guidance.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/raspberry-pi-4-gpio-featured.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi 4 board and 40-pin GPIO header overview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raspberry Pi 4 GPIO Pinout: Pins, Power &amp; Safe Wiring">
+<meta name="twitter:description" content="Understand the 40-pin header, interface pins and 3.3V GPIO safety.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/raspberry-pi-4-gpio-featured.svg">
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-shell{max-width:1160px;margin:auto;padding:28px 28px 80px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 32px}.crumb a{color:#66727c}.article-head{max-width:900px;margin:0 auto 34px;border-bottom:1px solid #e4e8eb;padding-bottom:28px}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 18px}.deck{font-size:1.15rem;line-height:1.75;color:#56636e;max-width:820px}.byline{font-size:.82rem;color:#7c8790;margin-top:18px}.layout{display:grid;grid-template-columns:205px minmax(0,760px);gap:48px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}.toc strong{font-size:.68rem;letter-spacing:.12em;color:#818b94}.toc a{font-size:.82rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1.02rem;line-height:1.78;color:#303b44}.body p{margin:0 0 18px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:42px 0 14px;scroll-margin-top:100px}.body h3{font-size:1.15rem;margin:24px 0 8px}.body ul,.body ol{padding-left:24px;margin:0 0 22px}.body li{margin:0 0 8px}.lead{font-size:1.13rem;color:#202b33}.figure{margin:25px 0 30px}.figure img{display:block;width:100%;height:auto;border:1px solid #e1e6ea;border-radius:12px;background:#f8fafb}.figure figcaption{font-size:.8rem;color:#77828b;text-align:center;margin-top:8px}.table-wrap{overflow-x:auto;margin:20px 0 26px}.body table{border-collapse:collapse;width:100%;min-width:540px;font-size:.88rem;line-height:1.55}.body th,.body td{border:1px solid #e1e6e9;padding:11px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{overflow-x:auto;white-space:pre;padding:17px;background:#111a22;color:#f5f7f8;border-radius:9px;font:.84rem/1.65 ui-monospace,Consolas,monospace;margin:15px 0 23px}.body code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.body pre code{font-size:1em}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.sources{border-top:1px solid #e3e8eb;padding-top:18px;margin-top:34px;font-size:.82rem;color:#66727c;line-height:1.65}.callout{padding:20px 22px;border:1px solid #e4e8ed;border-radius:10px;background:#fbfcfd;margin:24px 0}.callout strong{color:#1d143e}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:22px}.toc{position:static;border:1px solid #e2e7ea;border-radius:9px;padding:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toc strong{grid-column:1/-1}}
+@media(max-width:560px){.article-shell{padding:20px 19px 58px}.article-head h1{font-size:2.35rem}.deck{font-size:1.02rem}.body{font-size:.96rem}.body pre{font-size:.76rem}.body table{font-size:.78rem}.body th,.body td{padding:8px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/"},"headline":"Raspberry Pi 4 GPIO Pinout: Pins, Power and Safe Wiring","description":"Understand the Raspberry Pi 4 40-pin GPIO header, power and ground pins, I2C, SPI, UART and 3.3V wiring limits.","image":["https://vayuyaan13.github.io/vayuyaan/assets/raspberry-pi-4-gpio-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/raspberry-pi-4-gpio-pinout.svg"],"datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},"inLanguage":"en-IN","articleSection":["Single-board computers","GPIO","Electronics"],"keywords":["Raspberry Pi 4 GPIO pinout","Raspberry Pi 4 pins","Raspberry Pi GPIO pin diagram","Raspberry Pi 4 I2C pins","Raspberry Pi 4 SPI pins","Raspberry Pi 4 UART pins","Raspberry Pi GPIO 3.3V"]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content" class="article-shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> › Raspberry Pi 4 GPIO pinout</nav>
+<header class="article-head">
+<span class="eyebrow">SINGLE-BOARD COMPUTERS · GPIO</span>
+<h1>Raspberry Pi 4 GPIO Pinout: Pins, Power and Safe Wiring</h1>
+<p class="deck">A practical reference to the 40-pin header on Raspberry Pi 4 Model B: identify power, ground and GPIO pins, find the I2C, SPI and UART connections, and avoid common voltage mistakes.</p>
+<p class="byline">Vayuyaan Editorial Team · Published 28 December 2026 · 7–9 min read</p>
+</header>
+<div class="layout">
+<aside class="toc" aria-label="Table of contents"><strong>ON THIS PAGE</strong>
+<a href="#header-basics">40-pin header basics</a><a href="#pinout">Pinout reference</a><a href="#interfaces">I2C, SPI and UART</a><a href="#voltage">Voltage and current safety</a><a href="#wiring">Before connecting a module</a><a href="#power">Power requirements</a><a href="#troubleshooting">Troubleshooting and FAQs</a></aside>
+<article class="body">
+<p class="lead">The Raspberry Pi 4 Model B has a 40-pin header that exposes digital input/output pins, power rails and several communication interfaces. The connector looks simple, but a wrong connection can damage the board. The most important rule is that Raspberry Pi GPIO uses 3.3V logic and is not 5V tolerant.</p>
+<figure class="figure"><img width="1200" height="630" src="../assets/raspberry-pi-4-gpio-featured.svg" alt="Raspberry Pi 4 Model B board illustration beside a labelled 40-pin GPIO header, highlighting power, ground and 3.3V logic." title="Raspberry Pi 4 GPIO header overview"><figcaption>Figure 1. Raspberry Pi 4 Model B and its standard 40-pin GPIO header.</figcaption></figure>
+
+<h2 id="header-basics">Raspberry Pi 4 40-pin header basics</h2>
+<p>The Raspberry Pi 4 Model B exposes 40 physical pins in two rows of 20. They are numbered in pairs: pin 1 is at the top of the odd-numbered column and pin 2 is opposite it. Physical pin numbers are not the same as BCM GPIO numbers. For example, physical pin 11 is BCM GPIO17.</p>
+<p>The header includes:</p>
+<ul><li><strong>Power:</strong> two 3.3V pins and two 5V pins.</li><li><strong>Ground:</strong> eight ground pins.</li><li><strong>GPIO:</strong> general-purpose digital pins, with alternate functions for interfaces such as I2C, SPI, UART and PWM.</li><li><strong>ID EEPROM:</strong> two pins reserved for identifying compatible HAT boards.</li></ul>
+<p>Use the physical pin number when following a wiring diagram, and use the BCM number when configuring a pin in software. Mixing those naming systems is a common source of wiring errors.</p>
+
+<h2 id="pinout">Raspberry Pi 4 GPIO pinout reference</h2>
+<figure class="figure"><img width="1200" height="900" src="../assets/raspberry-pi-4-gpio-pinout.svg" alt="Raspberry Pi 4 40-pin GPIO pinout diagram showing physical pin numbers, BCM GPIO names, 3.3V, 5V, ground, I2C, SPI and UART labels." title="Raspberry Pi 4 40-pin GPIO pinout diagram"><figcaption>Figure 2. Physical header numbering and common alternate functions. The same pin can have different functions depending on software configuration.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Physical pin</th><th>BCM / function</th><th>Physical pin</th><th>BCM / function</th></tr></thead><tbody>
+<tr><td>1</td><td>3V3 power</td><td>2</td><td>5V power</td></tr>
+<tr><td>3</td><td>GPIO2 · I2C1 SDA</td><td>4</td><td>5V power</td></tr>
+<tr><td>5</td><td>GPIO3 · I2C1 SCL</td><td>6</td><td>Ground</td></tr>
+<tr><td>7</td><td>GPIO4 · GPCLK0</td><td>8</td><td>GPIO14 · UART TXD</td></tr>
+<tr><td>9</td><td>Ground</td><td>10</td><td>GPIO15 · UART RXD</td></tr>
+<tr><td>11</td><td>GPIO17</td><td>12</td><td>GPIO18 · PWM0 / PCM</td></tr>
+<tr><td>13</td><td>GPIO27</td><td>14</td><td>Ground</td></tr>
+<tr><td>15</td><td>GPIO22</td><td>16</td><td>GPIO23</td></tr>
+<tr><td>17</td><td>3V3 power</td><td>18</td><td>GPIO24</td></tr>
+<tr><td>19</td><td>GPIO10 · SPI0 MOSI</td><td>20</td><td>Ground</td></tr>
+<tr><td>21</td><td>GPIO9 · SPI0 MISO</td><td>22</td><td>GPIO25</td></tr>
+<tr><td>23</td><td>GPIO11 · SPI0 SCLK</td><td>24</td><td>GPIO8 · SPI0 CE0</td></tr>
+<tr><td>25</td><td>Ground</td><td>26</td><td>GPIO7 · SPI0 CE1</td></tr>
+<tr><td>27</td><td>ID_SD · reserved</td><td>28</td><td>ID_SC · reserved</td></tr>
+<tr><td>29</td><td>GPIO5</td><td>30</td><td>Ground</td></tr>
+<tr><td>31</td><td>GPIO6</td><td>32</td><td>GPIO12 · PWM0</td></tr>
+<tr><td>33</td><td>GPIO13 · PWM1</td><td>34</td><td>Ground</td></tr>
+<tr><td>35</td><td>GPIO19 · PCM / SPI1 MISO alt.</td><td>36</td><td>GPIO16</td></tr>
+<tr><td>37</td><td>GPIO26</td><td>38</td><td>GPIO20 · PCM / SPI1 MOSI alt.</td></tr>
+<tr><td>39</td><td>Ground</td><td>40</td><td>GPIO21 · PCM / SPI1 SCLK alt.</td></tr>
+</tbody></table></div>
+<p>This table shows commonly used functions, not every possible alternate pin mode. GPIO alternate functions can vary by configuration. Pins 27 and 28 are reserved for HAT identification EEPROM and should not be treated as ordinary spare GPIO pins.</p>
+
+<h2 id="interfaces">I2C, SPI and UART pins</h2>
+<p>Several GPIO pins can be assigned to hardware communication interfaces. These allow the Pi to communicate with sensors, displays, ADCs, microcontrollers and other peripherals.</p>
+<h3>I2C</h3>
+<p>The common I2C1 bus uses physical pin 3 (GPIO2 / SDA) and physical pin 5 (GPIO3 / SCL). Connect the module's SDA to SDA, SCL to SCL, and connect grounds together. Check the module's logic voltage and pull-up resistors before connecting it.</p>
+<h3>SPI</h3>
+<p>The standard SPI0 connections are MOSI on physical pin 19 (GPIO10), MISO on pin 21 (GPIO9), SCLK on pin 23 (GPIO11), and chip-select lines CE0 on pin 24 (GPIO8) and CE1 on pin 26 (GPIO7). A peripheral may use a different chip-select arrangement if configured in software.</p>
+<h3>UART</h3>
+<p>The primary UART pins are TXD on physical pin 8 (GPIO14) and RXD on pin 10 (GPIO15). UART signals are 3.3V logic. When connecting to a computer or a 5V serial device, use a suitable USB-to-3.3V UART adapter or level shifter. Do not connect a 5V TX signal directly to a Pi RX pin.</p>
+<div class="note"><strong>Interface names can be enabled or reassigned in software.</strong> Before wiring a project, confirm that the relevant interface is enabled and that no other overlay or attached HAT is using the same pins.</div>
+
+<h2 id="voltage">GPIO voltage and current safety</h2>
+<p>Raspberry Pi 4 GPIO pins operate at 3.3V logic. They are <strong>not 5V tolerant</strong>. Applying 5V to a GPIO input can permanently damage the SoC, even if the connected module appears to work at first.</p>
+<ul><li>Never connect a 5V logic output directly to a GPIO pin.</li><li>Use a bidirectional level shifter for I2C when the peripheral's pull-ups are at 5V, or choose a 3.3V-compatible module.</li><li>For UART, use a 3.3V USB-to-serial adapter or a proper level translator.</li><li>Do not power motors, relays, pumps or high-current loads directly from GPIO.</li><li>Use a transistor, MOSFET or motor-driver board for loads, with a suitable external supply and a shared ground where the circuit requires it.</li><li>Check the total current drawn from the 3.3V rail and GPIO outputs against the official hardware limits.</li></ul>
+<p>A GPIO pin is a logic signal, not a general-purpose power output. A motor that stalls can draw far more current than a GPIO pin can safely provide. A driver stage protects the Pi and supplies the load from an appropriate source.</p>
+
+<h2 id="wiring">A safe checklist before connecting a module</h2>
+<ol><li>Identify the exact board and module. Do not rely on a product photo if the pin labels or revision differ.</li><li>Find the module's supply voltage and logic-level requirements in its datasheet or documentation.</li><li>Check whether the breakout includes a regulator and logic-level shifter. A regulator alone does not necessarily make its signal pins 5V tolerant.</li><li>Match signal names, not wire colours. Connect a common ground where required.</li><li>Keep the Pi powered off while making or changing connections.</li><li>Check the wiring twice before applying power. Start with one peripheral and a simple test program.</li></ol>
+<p>For a first project, begin with a low-current 3.3V-compatible sensor or LED circuit with a suitable resistor. Add more devices only after the first connection is working and you understand each module's power requirements.</p>
+
+<h2 id="power">Raspberry Pi 4 power requirements</h2>
+<p>Raspberry Pi 4 Model B is powered through its USB-C connector. Raspberry Pi recommends a 5.1V supply and a 3A USB-C power supply for the Pi 4. Power needs increase with attached USB devices and other peripherals. An unstable or undersized supply can cause undervoltage warnings, unexpected resets or unreliable peripheral behaviour.</p>
+<p>Do not confuse the 5V pins on the GPIO header with GPIO signal pins. The 5V pins are power rails; the numbered GPIO signals remain 3.3V logic. The official product brief lists the 40-pin header and the USB-C input power requirements.</p>
+
+<h2 id="troubleshooting">Common GPIO wiring problems</h2>
+<h3>A sensor is not detected over I2C</h3>
+<p>Check SDA and SCL are on the correct physical pins, confirm the module is powered, and verify that both devices share ground. Check that I2C is enabled in Raspberry Pi configuration and use an I2C scanner to see whether the device acknowledges.</p>
+<h3>A serial device prints unreadable characters</h3>
+<p>Confirm the baud rate at both ends, swap TX and RX if they were connected TX-to-TX, and verify that the adapter uses 3.3V logic. Also check that the correct UART device is enabled.</p>
+<h3>The Pi reboots when a motor starts</h3>
+<p>The motor may be drawing power from an unsuitable rail or creating electrical noise. Use a separate motor supply and a suitable driver, keep wiring short, and follow the driver's recommendations for decoupling and flyback protection. Do not drive a motor from a GPIO pin.</p>
+
+<h2 id="faqs">Frequently asked questions</h2>
+<h3>Does Raspberry Pi 4 have 40 GPIO pins?</h3>
+<p>It has a 40-pin physical header. Not all 40 pins are general-purpose GPIO: some provide power, ground or reserved HAT identification functions.</p>
+<h3>Can Raspberry Pi 4 GPIO accept 5V?</h3>
+<p>No. GPIO signals use 3.3V logic and are not 5V tolerant. Use a level shifter when interfacing with 5V logic.</p>
+<h3>Which pins are I2C on Raspberry Pi 4?</h3>
+<p>The common I2C1 SDA and SCL pins are physical pins 3 and 5, respectively (GPIO2 and GPIO3).</p>
+<h3>Can I power Raspberry Pi 4 from the GPIO header?</h3>
+<p>The board documentation describes 5V input through the GPIO header, but this bypasses some protection available through the normal USB-C power path. For typical beginner setups, use a suitable USB-C supply and avoid injecting power through the header unless you understand the electrical requirements.</p>
+
+<div class="callout"><strong>Choosing a board for a project?</strong> Check the board's memory, connectivity and power needs against your application. The <a href="https://vayuyaan.com/shop/raspberry-pi/raspberry-pi-4-model-b-4gb-ram/">Raspberry Pi 4 Model B with 4GB RAM</a> is one of the board options listed in Vayuyaan's electronics catalogue; confirm current availability and specifications on the product page before ordering.</div>
+
+<div class="sources"><strong>Technical references</strong><br>
+1. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi documentation: computer hardware and GPIO</a> — pin functions, GPIO voltage warning and power guidance.<br>
+2. <a href="https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008341-DS-1/raspberry-pi-4-datasheet">Raspberry Pi 4 Model B datasheet</a> — header pin assignments and peripheral functions.<br>
+3. <a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi documentation: configuration</a> — UART interfaces and 3.3V serial signalling.<br>
+4. <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi documentation: getting started</a> — recommended power supply.</div>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="260" height="72"></a><p>Practical electronics, Arduino, single-board computer and robotics learning resources.</p></div><div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino</a><a href="../sensors/">Sensors</a><a href="../robotics/">Robotics</a></div><div class="footer-column"><h2>More guides</h2><a href="../what-is-esp32/">ESP32</a><a href="../motor-drivers/">Motor drivers</a><a href="../">Learning hub</a></div><div class="footer-column"><h2>Vayuyaan</h2><a href="https://vayuyaan.com/">Main website</a><a href="https://vayuyaan.com/blog/">Electronics articles</a></div></footer>
+<script>
+const menuButton=document.querySelector('.menu');const nav=document.querySelector('.navlinks');if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});}
+</script>
+</body>
+</html>
