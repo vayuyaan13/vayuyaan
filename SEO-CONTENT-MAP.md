@@ -302,3 +302,17 @@ Planning signal from the connected Windsor.ai Search Console property for `https
 These figures belong to the main-site Search Console property, not GitHub Pages. The matching main-site landing page in the report was the DHT11 temperature and humidity sensor product URL. The GitHub page `dht11-humidity-sensor-arduino-wiring-code/` adds a distinct implementation tutorial: module and bare-package wiring, pull-up resistor guidance, library setup, a tested reading pattern, sampling interval and troubleshooting. Do not publish another generic DHT11 introduction in this repository; link to this practical guide from the sensor hub and keep future additions focused on a distinct application.
 
 The workbook also lists a Medium DHT11 overview and a WordPress Arduino weather-station troubleshooting article. They are used as optional supporting references, not as duplicate content. GA4 was not available as a connected Windsor.ai account during this planning pass, so no GA4 engagement figures are claimed.
+
+
+## 0.96-inch I2C OLED with Arduino (21 August 2026)
+
+- New GitHub Pages URL: `arduino-096-inch-oled-i2c-wiring-code/`.
+- Search intent: connect a four-pin 0.96-inch I2C OLED to Arduino Uno, identify the I2C address, install an SSD1306-compatible library, display text and troubleshoot a blank or unstable screen.
+- Topic boundary: practical monochrome OLED implementation. It is distinct from the existing 16×2 character LCD guide, which covers a PCF8574 character display rather than a pixel-addressable OLED panel.
+- Search Console signal from the connected main-site property, last 28 days retrieved 28 December 2026: query `0.96 inch oled display` had 233 impressions, 0 clicks and average position 1.45; `oled display size` had 57 impressions, 1 click, 1.75% CTR and average position 1.72; `oled display dimensions` had 22 impressions, 1 click, 4.55% CTR and average position 1.64. The matching main-site OLED product landing page had 1,588 impressions, 3 clicks, 0.19% CTR and average position 3.39. These figures belong to the main-site Search Console property, not GitHub Pages.
+- Main-site contextual destination selected from the cleaned workbook: the 0.96-inch OLED I2C display module product URL. The main website was not opened or modified.
+- Supporting Web 2.0 reference: WordPress Arduino Uno R3 pinout guide for the A4/SDA and A5/SCL pin reference. No other cross-platform article was added because the workbook did not identify another sufficiently relevant OLED-specific resource.
+- Original repository-hosted SVG visuals: one featured illustration, one I2C wiring diagram, and one resolution/address reference. Each SVG has title and description metadata; each HTML image has descriptive alt text, title, dimensions and a caption. A dedicated workflow generates a 1200 × 630 JPEG social preview.
+- SEO metadata: canonical, meta description, excerpt, keywords, Open Graph, Twitter Card, BlogPosting and BreadcrumbList structured data. Visible and structured publication time set to 21 August 2026, 11:15 AM IST; actual Git commit and deployment occur on 28 December 2026.
+- Technical references include the Adafruit monochrome OLED guide, Adafruit SSD1306 library, Arduino Wire reference, Arduino Uno R3 pinout and SSD1306 controller datasheet.
+- The article is linked from the Arduino learning hub and included in the GitHub Pages sitemap. GA4 is not available as a connected Windsor.ai account, so no engagement figures are claimed.
