@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MQ-3 Alcohol Sensor with Arduino: Wiring, Code &amp; Calibration | Vayuyaan</title>
+<meta name="description" content="Connect an MQ-3 alcohol gas sensor module to Arduino. Understand AO and DO pins, 5V heater power, analog readings, warm-up, calibration and safe limitations.">
+<meta name="excerpt" content="A practical MQ-3 and Arduino guide covering module pins, wiring, analog readings, threshold testing, warm-up and common troubleshooting.">
+<meta name="keywords" content="MQ-3 sensor Arduino, MQ3 alcohol sensor wiring, MQ-3 gas sensor module, MQ-3 analog output, MQ-3 Arduino code, alcohol gas sensor calibration">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="MQ-3 Alcohol Sensor with Arduino: Wiring, Code &amp; Calibration">
+<meta property="og:description" content="Learn the MQ-3 module pins, safe Arduino wiring, analog readings, warm-up and calibration limits.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/mq3-alcohol-sensor-arduino-featured.svg">
+<meta property="og:image:alt" content="Original illustration of an MQ-3 alcohol gas sensor module connected to an Arduino Uno">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MQ-3 Alcohol Sensor with Arduino: Wiring, Code &amp; Calibration"><meta name="twitter:description" content="Module pinout, Arduino wiring, analog readings, warm-up, calibration and limitations."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/mq3-alcohol-sensor-arduino-featured.svg">
+<meta property="article:published_time" content="2026-12-28"><meta property="article:modified_time" content="2026-12-28"><meta property="article:section" content="Gas Sensors and Arduino">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/"},"headline":"MQ-3 Alcohol Sensor with Arduino: Wiring, Code and Calibration","description":"Connect an MQ-3 alcohol gas sensor module to Arduino, read its analog output, understand warm-up and calibration, and recognise its limitations.","image":["https://vayuyaan13.github.io/vayuyaan/assets/mq3-alcohol-sensor-arduino-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/mq3-alcohol-sensor-arduino-wiring.svg"],"datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","articleSection":["Arduino","Gas Sensors","Electronics"],"keywords":["MQ-3 sensor Arduino","MQ3 alcohol sensor wiring","MQ-3 gas sensor module","MQ-3 analog output","MQ-3 calibration"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"MQ-3 Alcohol Sensor with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/mq3-alcohol-sensor-arduino-wiring-code/"}]}]}
+</script>
+<style>
+.article-shell{max-width:1160px;margin:0 auto;padding:28px 26px 84px}.crumb{font-size:.84rem;color:#77818a;margin:8px 0 30px}.crumb a{color:#775b10}.article{max-width:920px;margin:auto}.head{max-width:850px;margin:0 auto 30px;border-bottom:1px solid #e5e9ed;padding-bottom:25px}.kicker{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#967000}.head h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;color:#1d143e;margin:14px 0}.deck{font-size:1.13rem;line-height:1.75;color:#56636d}.byline{font-size:.82rem;color:#7c8790;margin-top:16px}.content{max-width:790px;margin:0 auto;font-size:1.01rem;line-height:1.82;color:#303b44}.content p{margin:0 0 18px}.content h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;color:#1d143e;letter-spacing:-.025em;margin:42px 0 13px;scroll-margin-top:90px}.content h3{font-size:1.16rem;margin:25px 0 8px}.content a{color:#765600;text-decoration:underline;text-underline-offset:3px}.content ul,.content ol{padding-left:24px;margin:0 0 22px}.content li{margin-bottom:8px}.figure{margin:24px auto 30px}.figure img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:12px;background:#f8f9fb}.figure figcaption{font-size:.82rem;color:#74808a;text-align:center;margin:8px 10px;line-height:1.55}.callout{padding:18px 21px;background:#fff8e5;border-left:4px solid #fb9320;border-radius:0 9px 9px 0;margin:23px 0}.table-wrap{overflow-x:auto;margin:20px 0}.table{border-collapse:collapse;width:100%;min-width:540px;font-size:.9rem;line-height:1.55}.table th,.table td{border:1px solid #e2e7eb;padding:11px;text-align:left;vertical-align:top}.table th{background:#f4f6f8;color:#1d143e}.content pre{overflow:auto;background:#111820;color:#f4f6f8;padding:17px;border-radius:9px;font-size:.87rem;line-height:1.6}.content code{font-family:ui-monospace,Consolas,monospace}.sources{border-top:1px solid #e5e9ed;padding-top:18px;margin-top:30px;font-size:.86rem;color:#65717b}
+@media(max-width:600px){.article-shell{padding:18px 18px 58px}.head h1{font-size:2.25rem}.deck{font-size:1.02rem}.content{font-size:.97rem}.callout{padding:16px}.figure{margin:20px auto}}
+</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav"><a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a><div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics</a><a href="../what-is-esp32/">ESP32</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button></nav></header>
+<main id="main-content" class="article-shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../sensors/">Sensor Guides</a> / MQ-3 and Arduino</nav>
+<article class="article">
+<header class="head"><p class="kicker">ARDUINO · GAS SENSOR PROJECTS</p><h1>MQ-3 Alcohol Sensor with Arduino: Wiring, Code and Calibration</h1><p class="deck">The MQ-3 is a heated semiconductor sensor used in alcohol-gas detection experiments. This guide explains the common four-pin module, how to read its analog output with an Arduino, and why a raw sensor value is not a reliable alcohol-concentration measurement.</p><p class="byline">Vayuyaan Editorial Team · <time datetime="2026-12-28">28 December 2026</time> · Practical electronics guide</p></header>
+<figure class="figure"><img src="../assets/mq3-alcohol-sensor-arduino-featured.svg" alt="Original diagram showing an MQ-3 alcohol gas sensor module connected to an Arduino Uno for an analog demonstration" title="MQ-3 alcohol sensor with Arduino" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Concept illustration of an MQ-3 module connected to an Arduino analog input. It is a learning setup, not a certified breathalyser.</figcaption></figure>
+<div class="content">
+<p>If you search for an MQ-3 sensor Arduino project, most examples show a sensor module connected to an analog input and a threshold printed to the Serial Monitor. That is a useful way to learn analog sensing, but it is important to understand what the circuit actually measures. The MQ-3 responds to alcohol vapour in its environment; it does not directly identify a person's blood-alcohol level or provide a legally valid breath test.</p>
+<p>The cleaned Vayuyaan reference list includes an <a href="https://vayuyaan.com/shop/sensor/mq3-sensor-alcohol-detector-gas-sensor-module/">MQ-3 alcohol detector gas sensor module</a>. Confirm the exact board layout and specifications of the module you have before applying power, because breakout boards can differ.</p>
+<div class="callout"><strong>Important limitation:</strong> Use this project for electronics learning and controlled gas-sensing demonstrations only. Do not use an MQ-3 module, Arduino sketch or threshold value to decide whether someone can drive, operate machinery or is legally intoxicated. Consumer and DIY MQ-3 circuits are not certified breathalysers.</div>
+
+<h2 id="what-is">1. What is the MQ-3 sensor?</h2>
+<p>The MQ-3 is a metal-oxide semiconductor gas sensor designed to respond strongly to alcohol vapour. Its sensing material changes electrical resistance when exposed to the target gas. The module's circuit converts that resistance change into a voltage that can be read by an analog input.</p>
+<p>The sensor can also respond to environmental conditions and other vapours. Temperature, humidity, airflow, sensor age, heater condition and the particular module circuit all influence the output. For that reason, a change in analog reading indicates a change in sensor response; it does not automatically translate into a precise concentration.</p>
+
+<h2 id="module-pins">2. MQ-3 module pinout</h2>
+<p>Many breakout boards expose four pins. The labels are commonly VCC, GND, AO and DO, but check the silkscreen on your own board.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Pin</th><th>Typical function</th><th>How it is used</th></tr></thead><tbody>
+<tr><td>VCC</td><td>Module supply</td><td>Usually connected to the module's specified 5V supply.</td></tr>
+<tr><td>GND</td><td>Ground</td><td>Connect to Arduino GND to establish a common reference.</td></tr>
+<tr><td>AO</td><td>Analog output</td><td>Variable voltage for an Arduino analog input.</td></tr>
+<tr><td>DO</td><td>Digital comparator output</td><td>HIGH/LOW output based on the threshold set by the onboard potentiometer; polarity can vary by board.</td></tr>
+</tbody></table></div>
+<p>The bare MQ-3 sensing element has six leads and separate heater and sensing connections. The four-pin breakout board adds supporting components, often including a comparator and adjustment potentiometer. Do not wire the bare six-pin sensor as though it were the four-pin module.</p>
+
+<h2 id="wiring">3. MQ-3 Arduino wiring</h2>
+<p>For a common 5V MQ-3 breakout and an Arduino Uno, use the following connections. Keep the module away from flames, hot surfaces and flammable vapours. The sensor's heater becomes warm during operation.</p>
+<figure class="figure"><img src="../assets/mq3-alcohol-sensor-arduino-wiring.svg" alt="MQ-3 module to Arduino Uno wiring: VCC to 5V, GND to GND, AO to A0, with DO left unconnected for analog reading" title="MQ-3 Arduino analog wiring diagram" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Basic analog-reading setup. DO is optional and is not needed by the example sketch.</figcaption></figure>
+<div class="table-wrap"><table class="table"><thead><tr><th>MQ-3 module</th><th>Arduino Uno</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>VCC</td><td>5V</td><td>Module supply, if the board is rated for 5V.</td></tr>
+<tr><td>GND</td><td>GND</td><td>Shared ground.</td></tr>
+<tr><td>AO</td><td>A0</td><td>Analog voltage measurement.</td></tr>
+<tr><td>DO</td><td>Not connected</td><td>Optional threshold output; unused in this example.</td></tr>
+</tbody></table></div>
+<p>Before connecting AO to another microcontroller, check the module's maximum analog output voltage. A 5V-powered breakout may produce an output that is too high for a 3.3V-only ADC. Use a correctly calculated voltage divider or level-shifting circuit where required. Never assume a 3.3V board input is 5V tolerant.</p>
+<p>Power the module only from a supply that can handle its heater current. The MQ-3 datasheets specify a 5V heater supply and heater consumption that can approach 900mW, so avoid treating it like a low-current digital sensor.</p>
+
+<h2 id="code">4. Arduino code to read the MQ-3 analog output</h2>
+<p>The first test should simply print the raw ADC value. It helps confirm that the module is powered and that the AO signal reaches A0. It does not calculate parts per million or alcohol concentration.</p>
+<pre><code>const int mq3Pin = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sensorValue = analogRead(mq3Pin);
+
+  Serial.print("MQ-3 raw ADC value: ");
+  Serial.println(sensorValue);
+
+  delay(500);
+}</code></pre>
+<p>Upload the sketch, open Serial Monitor and select 9600 baud. On a typical 10-bit Arduino Uno ADC, the reading ranges from 0 to 1023. The exact value depends on the sensor, module circuit, supply, environment and ADC reference voltage. Do not copy another project's threshold and assume it will work on your module.</p>
+
+<h2 id="warmup">5. Warm-up and baseline readings</h2>
+<p>The MQ-3 uses an internal heater to bring the sensing material to its operating condition. A cold-start reading is not a stable baseline. Follow the warm-up and conditioning guidance for the exact sensor version you purchased. The Winsen MQ-3B documentation specifies a preheat time exceeding 48 hours under its standard test conditions; other MQ-3 documentation may state different conditioning guidance.</p>
+<ol>
+<li>Place the sensor in a clean, ventilated area away from alcohol vapour, smoke, solvents and direct airflow.</li>
+<li>Power it using the specified heater and circuit voltages.</li>
+<li>Allow the recommended initial conditioning period for the exact sensor model.</li>
+<li>Record readings over time rather than relying on a single sample.</li>
+<li>Repeat measurements under similar conditions when comparing experiments.</li>
+</ol>
+<p>A module's onboard potentiometer generally adjusts the comparator threshold for DO. It does not calibrate AO into a reliable concentration reading. If you need quantitative measurements, use the sensor manufacturer's complete calibration procedure, reference gas concentrations, a suitable measurement circuit and environmental compensation.</p>
+
+<h2 id="digital-output">6. What does the DO pin do?</h2>
+<p>The digital output is produced by a comparator on many MQ-3 breakout boards. Turning the small potentiometer changes the comparator threshold. When the analog signal crosses that threshold, DO changes state. The active state may be LOW or HIGH depending on the module's comparator wiring, so verify it rather than assuming.</p>
+<p>DO is useful for a simple threshold demonstration, such as turning on an LED when the module output crosses a chosen level. It is not a calibrated alcohol alarm. A threshold that works in one room or on one module may not work on another.</p>
+
+<h2 id="troubleshooting">7. MQ-3 troubleshooting</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Reading stays at 0 or near 0</td><td>Check VCC, GND, AO-to-A0 wiring, module supply and whether the correct pin is being read.</td></tr>
+<tr><td>Reading is always near full scale</td><td>Check for an AO short to supply, incorrect wiring, unsuitable ADC voltage or a damaged module.</td></tr>
+<tr><td>Readings drift after power-up</td><td>Allow the required warm-up, keep environmental conditions stable and log readings over time.</td></tr>
+<tr><td>DO never changes state</td><td>Adjust the comparator potentiometer slowly and verify the module's active output polarity. AO can still work when DO does not switch.</td></tr>
+<tr><td>Arduino resets when sensor starts</td><td>Check the 5V supply current capacity, wiring and ground connections. The heater draws appreciable current.</td></tr>
+<tr><td>3.3V board gives unstable or unsafe readings</td><td>Measure AO voltage and use appropriate level conversion; check the board's ADC input limit.</td></tr>
+</tbody></table></div>
+
+<h2 id="limits">8. Important limitations and safe use</h2>
+<ul>
+<li><strong>Not a breathalyser:</strong> the module cannot determine blood-alcohol concentration or legal impairment.</li>
+<li><strong>Not selective enough for a safety instrument:</strong> other vapours and environmental changes can affect the sensor response.</li>
+<li><strong>Needs conditioning and calibration:</strong> raw ADC values are not universal and cannot be converted with a generic formula.</li>
+<li><strong>Heater gets warm:</strong> keep it away from combustible material and do not expose it to concentrated flammable vapours.</li>
+<li><strong>Check the exact module:</strong> pin order, comparator polarity and output circuitry can differ among breakout boards.</li>
+</ul>
+<p>For general sensor selection and more Arduino sensor projects, continue to the <a href="../sensors/">Vayuyaan sensor learning hub</a>. For analog input fundamentals, see the <a href="../arduino-uno-r3-analog-vs-digital-sensors/">Arduino Uno analog and digital sensor guide</a>.</p>
+
+<h2 id="faq">9. Frequently asked questions</h2>
+<h3>Can I connect an MQ-3 directly to Arduino Uno?</h3>
+<p>A common 5V MQ-3 breakout can usually connect to a 5V Arduino Uno as shown, provided the module is rated for that supply and the AO voltage stays within the Uno input range. Check the board specifications and wiring labels first.</p>
+<h3>What is the difference between AO and DO?</h3>
+<p>AO provides a varying analog voltage. DO is a comparator output that switches when the signal crosses an adjustable threshold. The threshold is not a concentration calibration.</p>
+<h3>Does the MQ-3 show alcohol percentage?</h3>
+<p>No. A basic module and Arduino sketch show an analog sensor response. They do not directly measure alcohol percentage, blood-alcohol concentration or legal intoxication.</p>
+<h3>Why does the MQ-3 need warm-up?</h3>
+<p>The sensing element uses a heater. Its resistance and output change as it reaches operating conditions, so readings immediately after power-up are not a dependable baseline.</p>
+<h3>Can I use the MQ-3 with ESP32?</h3>
+<p>Only after checking the module's analog output voltage. ESP32 GPIO inputs are 3.3V-class and should not receive a 5V signal. Use a suitable divider or level-shifting arrangement and confirm the exact ESP32 board's ADC requirements.</p>
+
+<div class="sources"><strong>Technical references</strong><ul>
+<li><a href="https://www.winsen-sensor.com/product/mq-3b.html">Winsen MQ-3B product specifications</a> — heater, test conditions and conditioning guidance.</li>
+<li><a href="https://download.mikroe.com/documents/datasheets/MQ-3_datasheet.pdf">MQ-3 sensor datasheet (PDF)</a> — sensing element, standard test circuit and technical parameters.</li>
+<li><a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/">Arduino analogRead() reference</a> — analog input readings.</li>
+</ul><p>This tutorial describes a typical four-pin breakout. It does not claim laboratory testing of a particular module or provide safety-instrument calibration.</p></div>
+</div>
+</article></main>
+<footer class="site-footer"><div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan" width="260" height="72"></a><p>Practical electronics, Arduino and robotics learning resources.</p></div><div class="footer-column"><h2>Learn</h2><a href="../arduino/">Arduino guides</a><a href="../sensors/">Sensor guides</a><a href="../robotics/">Robotics</a></div><div class="footer-column"><h2>Explore</h2><a href="../what-is-esp32/">ESP32</a><a href="../">Home</a></div><div class="footer-column"><h2>Vayuyaan</h2><a href="https://vayuyaan.com/">Main website</a></div></footer>
+<script src="../script.js" defer></script>
+</body></html>
