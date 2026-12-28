@@ -235,3 +235,17 @@ New GitHub Pages URL: `nodemcu-esp8266-cp2102-upload-troubleshooting/`.
 - The legacy `/esp32/` URL remains a `noindex,follow` redirect to `/what-is-esp32/`; it is intentionally excluded from the sitemap and was not changed.
 - These checks apply only to the GitHub Pages repository. The main `vayuyaan.com` website was not accessed for editing and remains outside this change.
 
+
+
+## Arduino Uno R3 power supply guide (28 December 2026)
+
+New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
+
+- Search intent: choose a safe power source for Arduino Uno R3 and understand USB, VIN, barrel jack, 5V input and current requirements.
+- Content boundary: a practical power-management guide. It does not repeat the broad Arduino Uno introduction or the separate sensor-interfacing guide.
+- Main-site contextual link: one early link to the existing Arduino Uno R3 beginner guide, which owns the broad board overview and pin fundamentals. The GitHub page adds practical power-source selection and safety detail.
+- Cross-platform references: the existing WordPress and Webflow Uno pinout articles, the Weebly beginner guide, and related GitHub sensor-interfacing and breadboard guides.
+- Original visuals: one featured power-source illustration and four in-article diagrams covering input paths, VIN range, external-load wiring and a pre-power checklist. Each SVG includes a title and description; each HTML image has descriptive alt text, a title, dimensions and a caption.
+- Canonical remains the GitHub Pages URL. The page is included in the GitHub Pages sitemap and linked from the Arduino learning hub and homepage recent-post links.
+- Publication date is 28 December 2026. The requested 2 October 2026 backdate was not used because the article did not exist then.
+- Technical voltage and current specifications are linked to Arduino's official Uno Rev3 documentation. No changes were made to the main `vayuyaan.com` website.
