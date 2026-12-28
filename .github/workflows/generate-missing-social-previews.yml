@@ -41,8 +41,8 @@ jobs:
               ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard Wiring Mistakes", "Terminal groups • Power rails • Testing", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
               ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO Motor with Arduino", "L293D Wiring • Direction • PWM Speed", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
               ("assets/arduino-push-button-input-pullup-debounce-featured.svg", "assets/social/arduino-push-button-input-pullup-debounce.jpg", "Arduino Push Button", "INPUT_PULLUP • Wiring • Debouncing", "Arduino push button INPUT_PULLUP wiring guide. Original Vayuyaan illustration."),
-          ]
               ("assets/dht11-humidity-sensor-featured.svg", "assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg", "DHT11 with Arduino", "Humidity • Temperature • Wiring & Code", "DHT11 Arduino wiring, code and troubleshooting guide. Original Vayuyaan illustration."),
+          ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
               try:

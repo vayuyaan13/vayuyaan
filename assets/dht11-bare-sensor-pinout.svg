@@ -5,7 +5,7 @@
 <text x="60" y="72" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#1d143e">Bare DHT11: four-pin package</text><text x="62" y="112" font-family="Arial,sans-serif" font-size="19" fill="#56616e">Front view · confirm the pin numbering against the exact datasheet</text>
 <rect x="350" y="200" width="500" height="260" rx="40" fill="#2b83ae" stroke="#1d143e" stroke-width="6"/>
 <rect x="420" y="248" width="360" height="155" rx="28" fill="#d7e7ed"/>
-<g fill="#7595a6"><circle cx="470" cy="295" r="14"/><circle cx="540" cy="295" r="14"/><circle cx="610" cy="295" r="14"/><circle cx="680" cy="295" r="14"/><circle cx="470" cy="355" r="14"/><circle cx="540" cy="355" r="14"/><circle cx="610" cy="355" r="14"/><circle cx="680" cy="355" r="14/></g>
+<g fill="#7595a6"><circle cx="470" cy="295" r="14"/><circle cx="540" cy="295" r="14"/><circle cx="610" cy="295" r="14"/><circle cx="680" cy="295" r="14"/><circle cx="470" cy="355" r="14"/><circle cx="540" cy="355" r="14"/><circle cx="610" cy="355" r="14"/><circle cx="680" cy="355" r="14"/></g>
 <g stroke="#a7b0ba" stroke-width="12" stroke-linecap="round"><path d="M430 460 V535"/><path d="M560 460 V535"/><path d="M690 460 V535"/><path d="M820 460 V535"/></g>
 <g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d143e" text-anchor="middle"><text x="430" y="578">1 · VDD</text><text x="560" y="578">2 · DATA</text><text x="690" y="578">3 · NC</text><text x="820" y="578">4 · GND</text></g>
 <path d="M430 535 V160 H560 V205" fill="none" stroke="#2d9877" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
