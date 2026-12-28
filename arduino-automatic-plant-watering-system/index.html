@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump | Vayuyaan</title>
 <meta name="description" content="Build an Arduino automatic plant watering prototype with a soil moisture sensor, relay and DC pump. Follow the control flow, wiring checks, starter code and calibration steps.">
-<meta name="excerpt" content="A practical Arduino watering prototype: read a soil sensor, switch a relay-controlled pump, calibrate the threshold and test the system safely.">
+<meta name="excerpt" content="A practical, illustrated guide to build an Arduino automatic plant watering prototype with a soil moisture sensor, relay and DC pump. Follow the control flow, wiring checks, starter code and calibration steps.">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump">
 <meta property="og:description" content="A practical Arduino watering prototype with sensor threshold logic, relay control, pump power and troubleshooting.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-plant-watering-featured.svg">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Arduino automatic plant watering prototype with a soil moisture sensor, relay and DC pump">
-<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-plant-watering-featured.svg">
-<meta name="twitter:image:alt" content="Arduino automatic plant watering prototype with a soil moisture sensor, relay and DC pump">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/plant-watering-featured.svg">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Arduino automatic plant watering prototype with soil moisture sensor, relay-controlled DC pump and a plant.">
+<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/plant-watering-featured.svg">
+<meta name="twitter:image:alt" content="Arduino automatic plant watering prototype with soil moisture sensor, relay-controlled DC pump and a plant.">
 <meta name="twitter:title" content="Arduino Automatic Plant Watering System">
 <meta name="twitter:description" content="Soil sensor, relay and mini DC pump wiring, Arduino code and safe testing.">
 <link rel="stylesheet" href="../style.css">\n<style>.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px}.content-figure{margin:26px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:14px;background:#f8fafb}.content-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:8px}.content-figure figcaption{font-size:.84rem;color:#65717b;padding:9px 4px 2px;line-height:1.5}
@@ -47,6 +47,8 @@
 <p class="eyebrow">ARDUINO PROJECT · SENSOR AUTOMATION</p>
 <h1>Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump</h1>
 <p class="intro">An automatic watering prototype can switch a small pump on when the soil crosses a dry threshold and turn it off once the condition changes. The core idea is simple: read a soil moisture sensor, apply a little decision logic in Arduino code, and control the pump through a relay module. This guide covers the circuit, starter code, calibration and the checks that help prevent unreliable switching.</p>
+<figure class="content-figure"><img src="../assets/plant-watering-featured.svg" alt="Arduino automatic plant watering prototype with soil moisture sensor, relay-controlled DC pump and a plant." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino automatic plant watering prototype with soil moisture sensor, relay-controlled DC pump and a plant. Original Vayuyaan illustration.</figcaption></figure>
+
 
 <h2>How the automatic watering circuit works</h2>
 <figure class="content-figure"><img src="../assets/arduino-plant-watering-flow.svg" alt="Conceptual control flow for soil moisture threshold and relay-controlled pump" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual control flow for soil moisture threshold and relay-controlled pump. Original Vayuyaan conceptual illustration.</figcaption></figure>
@@ -67,6 +69,8 @@
 <p>Check the voltage and current requirements printed on the pump and relay module before connecting the supply. The supply must be appropriate for the actual pump load, including its start-up current.</p>
 
 <h2>Arduino and sensor wiring</h2>
+<figure class="content-figure"><img src="../assets/plant-watering-wiring.svg" alt="Conceptual separation of the soil sensor and Arduino control side from the relay-switched pump power circuit." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual separation of the soil sensor and Arduino control side from the relay-switched pump power circuit. Original Vayuyaan illustration.</figcaption></figure>
+
 <table>
 <thead><tr><th>Module connection</th><th>Arduino connection</th><th>Purpose</th></tr></thead>
 <tbody>
@@ -116,6 +120,8 @@ void loop() {
 <p>Upload the code with the pump power disconnected first. Open the Serial Monitor at 9600 baud and observe the sensor output in dry and moist soil. Confirm that the relay's inactive state keeps the pump off. Only connect the pump circuit after the logic and relay behaviour are correct.</p>
 
 <h2>Calibrate the moisture threshold</h2>
+<figure class="content-figure"><img src="../assets/plant-moisture-calibration.svg" alt="Calibration workflow comparing dry and watered soil readings before selecting a threshold for the specific sensor and soil." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Calibration workflow comparing dry and watered soil readings before selecting a threshold for the specific sensor and soil. Original Vayuyaan illustration.</figcaption></figure>
+
 <ol>
 <li>Place the probe at the depth where you want to monitor the soil.</li>
 <li>Power the sensor and Arduino, leaving the pump disconnected.</li>
