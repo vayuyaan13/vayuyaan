@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting | Vayuyaan</title>
 <meta name="description" content="Connect a MAX7219 8×8 LED matrix to Arduino Uno. Follow pin mapping, LedControl setup, example code, display tests and troubleshooting.">
-<meta name="excerpt" content="A hands-on MAX7219 guide covering Arduino Uno wiring, the LedControl library, an 8×8 matrix test sketch, display orientation and common faults.">
+<meta name="excerpt" content="A practical MAX7219 guide covering Arduino wiring, LedControl setup, test patterns, display orientation and common faults.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/max7219-arduino-led-matrix/">
 <meta name="theme-color" content="#ffc928">
@@ -14,9 +14,11 @@
 <meta property="og:title" content="MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting | Vayuyaan">
 <meta property="og:description" content="Connect a MAX7219 8×8 LED matrix to Arduino Uno with clear wiring, a LedControl sketch and practical troubleshooting.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/max7219-arduino-led-matrix/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-matrix-featured.svg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arduino Uno connected to a MAX7219 8 by 8 LED matrix module">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-matrix-featured.svg"><meta name="twitter:image:alt" content="Arduino Uno connected to a MAX7219 8 by 8 LED matrix module">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-featured.svg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arduino Uno sending DIN, CLK and CS control signals to a MAX7219 driver and an 8 by 8 LED matrix.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-featured.svg"><meta name="twitter:image:alt" content="Arduino Uno sending DIN, CLK and CS control signals to a MAX7219 driver and an 8 by 8 LED matrix.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting">
 <meta name="twitter:description" content="MAX7219 8×8 LED matrix wiring, Arduino code and troubleshooting.">
@@ -34,6 +36,8 @@
 <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><a href="../arduino/">Arduino Guides</a><span>›</span><span>MAX7219 LED Matrix</span></nav>
 <main id="main-content" class="blog-article">
 <header class="article-header"><p class="article-category">ARDUINO · LED MATRIX · DISPLAY MODULES</p><h1>MAX7219 with Arduino: 8×8 LED Matrix Wiring, Code and Troubleshooting</h1><p class="article-deck">Connect an 8×8 LED matrix module, send characters and simple patterns, and diagnose blank, rotated or flickering displays without using eight separate Arduino pins for the LEDs.</p><div class="article-byline"><span>Vayuyaan Editorial Team</span><span>·</span><span>Updated 27 December 2026</span><span>·</span><span>8–10 minute read</span></div></header>
+<figure class="content-figure"><img src="../assets/max7219-featured.svg" alt="Arduino Uno sending DIN, CLK and CS control signals to a MAX7219 driver and an 8 by 8 LED matrix." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino Uno sending DIN, CLK and CS control signals to a MAX7219 driver and an 8 by 8 LED matrix. Original Vayuyaan illustration.</figcaption></figure>
+
 <div class="article-layout">
 <aside class="article-toc" aria-label="On this page"><p>ON THIS PAGE</p><a href="#how-it-works">How the MAX7219 works</a><a href="#parts">Parts and pinout</a><a href="#wiring">Arduino Uno wiring</a><a href="#library">Install the library</a><a href="#code">Arduino example</a><a href="#patterns">Change the display</a><a href="#troubleshooting">Troubleshooting</a><a href="#power">Power and chaining</a><a href="#faq">FAQs</a><a href="#references">References</a></aside>
 <article class="article-content">
@@ -117,6 +121,8 @@ void loop() {
 <ul><li><code>shutdown(0, false)</code> takes device zero out of shutdown mode.</li><li><code>setIntensity(0, 4)</code> sets the display intensity from 0 through 15. Start low and increase only as needed.</li><li><code>clearDisplay(0)</code> turns off the stored display pattern.</li><li><code>setRow(0, row, value)</code> writes one row of LED data to device zero.</li></ul>
 
 <h2 id="patterns">6. Display text and connect multiple modules</h2>
+<figure class="content-figure"><img src="../assets/max7219-display-test.svg" alt="Original 8 by 8 LED matrix test pattern; display orientation depends on module and library configuration." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Use a simple pattern to check pixel mapping and orientation. Original Vayuyaan illustration.</figcaption></figure>
+
 <p>The LedControl library also provides digit-writing functions intended for seven-segment displays. For an 8×8 matrix, use row or column data, or use a font/animation routine designed for the exact matrix orientation. A character is not automatically rendered by sending an ASCII value to a single row; it needs a complete 8×8 bitmap or a scrolling-font implementation.</p>
 <p>Many MAX7219 modules expose input and output connectors so several devices can be daisy-chained. Connect the Arduino data, clock and chip-select signals to the first module’s input. Then connect the first module’s data output to the next module’s data input, and continue the chain according to the board labels. Keep the clock and chip-select lines shared. Update the device count in the LedControl constructor to match the number of drivers, and address each device using its index.</p>
 <p>Do not infer the input/output direction from connector location alone. Look for labels such as IN and OUT or DIN and DOUT. Reversing the chain can leave every downstream display blank.</p>
