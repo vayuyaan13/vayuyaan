@@ -40,11 +40,9 @@ jobs:
           p = Path("arduino-uno-r3-power-supply-guide/index.html")
           html = p.read_text(encoding="utf-8")
           url = "https://vayuyaan13.github.io/vayuyaan/assets/social/arduino-uno-r3-power-supply-guide.jpg"
-          old = "content=\"https://vayuyaan13.github.io/vayuyaan/assets/arduino-uno-r3-power-supply-guide-featured.svg\""
-          new = "content=\"" + url + "\""
-          if html.count(old) != 2:
-              raise SystemExit(f"Expected two featured SVG metadata URLs, found {html.count(old)}")
-          html = html.replace(old, new)
+          if html.count(url) != 2:
+              raise SystemExit(f"Expected two JPEG metadata URLs, found {html.count(url)}")
+          html = html.replace('<meta property="og:image:type" content="image/svg+xml">', '<meta property="og:image:type" content="image/jpeg">')
           p.write_text(html, encoding="utf-8")
           PY
       - name: Commit generated social preview
