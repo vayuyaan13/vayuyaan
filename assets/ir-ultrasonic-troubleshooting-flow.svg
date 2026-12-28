@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">IR vs Ultrasonic Sensor Troubleshooting Flowchart</title>
+<desc id="desc">Original diagnostic flowchart separating reflective IR detection faults from HC-SR04 zero or unstable distance readings, with checks for power, wiring, target conditions and repeated tests.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111820"/><stop offset="1" stop-color="#263746"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<text x="64" y="62" fill="#ffc928" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">VAYUYAAN · ORIGINAL LEARNING GRAPHIC</text>
+<text x="64" y="116" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="700">Troubleshoot by the symptom, not by guesswork</text>
+<rect x="390" y="150" width="420" height="68" rx="14" fill="#ffc928"/><text x="600" y="192" text-anchor="middle" fill="#111820" font-family="Arial" font-size="23" font-weight="700">Unreliable sensor reading?</text>
+<path d="M600 218 V250 H300 V278 M600 250 H900 V278" fill="none" stroke="#d9e2e8" stroke-width="4"/>
+<rect x="70" y="278" width="460" height="76" rx="13" fill="#34495a" stroke="#ffc928" stroke-width="2"/><text x="300" y="324" text-anchor="middle" fill="#fff" font-family="Arial" font-size="24" font-weight="700">IR: always HIGH or LOW</text>
+<rect x="670" y="278" width="460" height="76" rx="13" fill="#34495a" stroke="#58c6a2" stroke-width="2"/><text x="900" y="324" text-anchor="middle" fill="#fff" font-family="Arial" font-size="24" font-weight="700">HC-SR04: zero / jumping</text>
+<path d="M300 354 V390 M900 354 V390" stroke="#d9e2e8" stroke-width="4"/>
+<rect x="70" y="390" width="460" height="115" rx="13" fill="#1b2935" stroke="#ffc928" stroke-width="2"/>
+<text x="300" y="425" text-anchor="middle" fill="#ffc928" font-family="Arial" font-size="20" font-weight="700">Check IR path</text>
+<text x="300" y="457" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17">Power · output polarity · threshold</text>
+<text x="300" y="483" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17">sensor height · surface · ambient light</text>
+<rect x="670" y="390" width="460" height="115" rx="13" fill="#1b2935" stroke="#58c6a2" stroke-width="2"/>
+<text x="900" y="425" text-anchor="middle" fill="#58c6a2" font-family="Arial" font-size="20" font-weight="700">Check echo path</text>
+<text x="900" y="457" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17">VCC/GND · TRIG/ECHO pins · timeout</text>
+<text x="900" y="483" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17">flat target · perpendicular angle · range</text>
+<path d="M300 505 V540 H600 M900 505 V540 H600 V552" fill="none" stroke="#d9e2e8" stroke-width="4"/>
+<rect x="310" y="552" width="580" height="52" rx="11" fill="#58c6a2"/><text x="600" y="585" text-anchor="middle" fill="#10231f" font-family="Arial" font-size="19" font-weight="700">Repeat controlled tests and log the readings</text>
+</svg>
