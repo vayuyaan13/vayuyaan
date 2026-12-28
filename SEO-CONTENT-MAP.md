@@ -1,6 +1,6 @@
 # Search-intent and content ownership map
 
-Last reviewed: 18 November 2026
+Last reviewed: 28 December 2026
 
 ## Scope and data limitation
 
@@ -251,3 +251,13 @@ New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
 - Technical voltage and current specifications are linked to Arduino's official Uno Rev3 documentation. No changes were made to the main `vayuyaan.com` website.
 
 - Raster social preview: generated a dedicated 1200 × 630 JPEG from the original featured SVG; Open Graph and Twitter metadata point to this JPEG. The file stores Vayuyaan authorship and a descriptive image note.
+
+
+## A4988 stepper driver and bipolar motor control (28 December 2026)
+
+- GitHub owns the focused implementation guide at `a4988-stepper-motor-driver-arduino-guide/`: Arduino STEP/DIR wiring, bipolar coil identification, current-limit calculation, microstepping, AccelStepper example code and troubleshooting.
+- This topic is distinct from `28byj48-stepper-motor-tuning/`. The A4988 is used with bipolar two-phase stepper motors; the 28BYJ-48 and ULN2003 arrangement is a different motor and driver setup.
+- Contextual destination links were selected from the supplied cleaned workbook: the A4988 driver product page and the Arduino Uno R3 beginner guide. The main website was not opened or edited.
+- Supporting cross-platform references: Webflow Arduino Uno pinout guide, DEV Community L298N driver overview, and WordPress H-bridge and 28BYJ-48 guides. These offer adjacent context rather than duplicate A4988 instructions.
+- Five original SVG visuals: one 1200×630 featured illustration and four 1200×675 in-article diagrams. A dedicated workflow generates a 1200×630 JPEG social preview with embedded description and creator metadata.
+- The page is included in the Arduino and motor-driver learning hubs and sitemap. Publication date is 28 December 2026; no backdating was applied.
