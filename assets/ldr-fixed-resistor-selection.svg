@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Choosing a Fixed Resistor for an LDR Divider</title><desc id="desc">Original diagram showing how resistor value near the target LDR resistance affects voltage-divider sensitivity.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f2efff"/></linearGradient><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1d143e}.eyebrow{font-size:19px;font-weight:700;letter-spacing:2px;fill:#9a5b00}.heading{font-size:38px;font-weight:700}.sub{font-size:21px;fill:#4d5361}.label{font-size:22px;font-weight:700}.body{font-size:19px;fill:#414957}.small{font-size:16px;fill:#535d69}.panel{fill:#fff;stroke:#d8d3e5;stroke-width:2}.orange{fill:#fb9320}.purple{fill:#1d143e}.wire{fill:none;stroke:#1d143e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.muted{fill:#f4f1fa;stroke:#d8d3e5;stroke-width:2}
+</style></defs><rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="64" y="58" class="eyebrow">VAYUYAAN • PRACTICAL SENSOR GUIDE</text>
+
+<text x="64" y="125" class="heading">Choose the fixed resistor</text><text x="64" y="164" class="sub">Start with the LDR resistance around the light level you need to detect</text>
+<rect x="64" y="210" width="1072" height="340" rx="22" class="panel"/>
+<rect x="100" y="260" width="300" height="205" rx="16" class="muted"/><text x="250" y="305" text-anchor="middle" class="label">1. Measure the LDR</text><text x="250" y="352" text-anchor="middle" class="body">At the target lighting</text><text x="250" y="392" text-anchor="middle" class="heading" style="font-size:32px;fill:#9a5b00">RLDR</text><text x="250" y="430" text-anchor="middle" class="small">Use a multimeter or divider</text>
+<path d="M420 360h75m-20-14 20 14-20 14" fill="none" stroke="#fb9320" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="515" y="260" width="300" height="205" rx="16" class="muted"/><text x="665" y="305" text-anchor="middle" class="label">2. Select Rfixed</text><text x="665" y="352" text-anchor="middle" class="body">A similar order of value</text><text x="665" y="392" text-anchor="middle" class="heading" style="font-size:32px;fill:#9a5b00">Rfixed ≈ RLDR</text><text x="665" y="430" text-anchor="middle" class="small">10 kΩ is only a starting point</text>
+<path d="M835 360h75m-20-14 20 14-20 14" fill="none" stroke="#fb9320" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="930" y="260" width="170" height="205" rx="16" fill="#1d143e"/><text x="1015" y="305" text-anchor="middle" fill="#fff" style="font-size:20px;font-weight:700">3. Test</text><text x="1015" y="355" text-anchor="middle" fill="#fff" style="font-size:18px">Check ADC</text><text x="1015" y="385" text-anchor="middle" fill="#fff" style="font-size:18px">range</text><text x="1015" y="430" text-anchor="middle" fill="#fff" style="font-size:16px">Adjust if needed</text>
+<text x="600" y="510" text-anchor="middle" class="body">The best value depends on the actual LDR, supply and lighting conditions.</text>
+
+<text x="64" y="638" class="small">LET’S FLY TOGETHER  •  Original Vayuyaan illustration</text>
+</svg>
