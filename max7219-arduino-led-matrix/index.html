@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting | Vayuyaan</title>
-<meta name="description" content="Connect a MAX7219 8×8 LED matrix to Arduino Uno. Follow the DIN, CLK and CS wiring, install LedControl, upload a working sketch and fix common display problems.">
+<meta name="description" content="Connect a MAX7219 8×8 LED matrix to Arduino Uno. Follow pin mapping, LedControl setup, example code, display tests and troubleshooting.">
+<meta name="excerpt" content="A hands-on MAX7219 guide covering Arduino Uno wiring, the LedControl library, an 8×8 matrix test sketch, display orientation and common faults.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/max7219-arduino-led-matrix/">
 <meta name="theme-color" content="#ffc928">
@@ -13,9 +14,9 @@
 <meta property="og:title" content="MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting | Vayuyaan">
 <meta property="og:description" content="Connect a MAX7219 8×8 LED matrix to Arduino Uno with clear wiring, a LedControl sketch and practical troubleshooting.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/max7219-arduino-led-matrix/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/max7219-arduino-led-matrix.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arduino Uno electronics project reference for the MAX7219 LED matrix guide">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/max7219-arduino-led-matrix.jpg"><meta name="twitter:image:alt" content="Arduino Uno board used in an LED matrix project">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-matrix-featured.svg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arduino Uno connected to a MAX7219 8 by 8 LED matrix module">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/max7219-matrix-featured.svg"><meta name="twitter:image:alt" content="Arduino Uno connected to a MAX7219 8 by 8 LED matrix module">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MAX7219 with Arduino: Wiring, Code &amp; Troubleshooting">
 <meta name="twitter:description" content="MAX7219 8×8 LED matrix wiring, Arduino code and troubleshooting.">
@@ -57,6 +58,8 @@
 <p>These are example connections for the sketch in this article. The library lets you select other digital pins, but the constants in the code must match the actual wiring. The Uno’s D11, D13 and D10 are used here because they are convenient digital pins for a basic software-controlled serial connection.</p>
 
 <h2 id="wiring">3. Connect the MAX7219 to Arduino Uno</h2>
+<figure class="content-figure"><img src="../assets/max7219-wiring-concept.svg" alt="Conceptual connection overview for Arduino Uno and MAX7219 DIN, CLK and CS signals" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual connection overview for Arduino Uno and MAX7219 DIN, CLK and CS signals. Original Vayuyaan conceptual illustration.</figcaption></figure>
+
 <ol>
 <li>Disconnect the Arduino from USB before wiring the module.</li>
 <li>Connect module VCC to the Uno 5V pin and module GND to an Uno GND pin.</li>
