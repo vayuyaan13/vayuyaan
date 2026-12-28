@@ -141,7 +141,7 @@ def local_target(page: Path, raw_url: str) -> tuple[Path | None, str]:
 def jpeg_dimensions(path: Path) -> tuple[int, int] | None:
     """Read JPEG dimensions without adding an imaging dependency to site checks."""
     data = path.read_bytes()
-    if not data.startswith(b"\\xff\\xd8"):
+    if not data.startswith(b"\xff\xd8"):
         return None
     index = 2
     sof_markers = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
