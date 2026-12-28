@@ -52,11 +52,11 @@
 <article class="article-content">
 <h1>LDR Voltage Divider Circuit: Arduino Wiring, Readings and Calibration</h1>
 <p class="article-meta"><strong>By Vayuyaan Editorial Team</strong> · Published 13 November 2026 · Technical guide</p>
-<figure class="content-figure"><img src="../assets/ldr-featured.svg" alt="LDR Voltage Divider: Arduino Circuit and Calibration" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>LDR Voltage Divider: Arduino Circuit and Calibration — original Vayuyaan illustration.</figcaption></figure>
+<figure class="content-figure"><img src="../assets/ldr-voltage-divider-guide-featured.svg" alt="LDR photoresistor, voltage-divider resistor and Arduino analog input used to measure changing light" title="LDR voltage divider circuit and Arduino calibration guide" width="1200" height="675" fetchpriority="high" decoding="async"><figcaption>LDR Voltage Divider: Arduino Circuit and Calibration — original Vayuyaan illustration.</figcaption></figure>
 
 <p>An automatic night lamp, a light-sensitive alarm and a simple brightness detector all need a way to respond to changing light. One low-cost component used in these circuits is the light-dependent resistor, usually called an LDR or photoresistor.</p>
 <p>An LDR does not measure light as a ready-made digital value. Its resistance changes with the light falling on its surface. A suitable circuit converts that resistance change into a voltage that a microcontroller can read.</p>
-<figure class="article-figure"><img src="../assets/ldr-resistance-light-response.svg" alt="Conceptual graph showing that an LDR's resistance generally decreases as light intensity increases" width="1200" height="650" fetchpriority="high" decoding="async"><figcaption>Conceptual relationship only: common LDRs have higher resistance in darkness and lower resistance in brighter conditions. The exact curve varies by part.</figcaption></figure>
+<figure class="article-figure"><img src="../assets/ldr-resistance-light-response.svg" alt="Conceptual graph showing that an LDR's resistance generally decreases as light intensity increases" title="How LDR resistance changes with light intensity" width="1200" height="650" loading="lazy" decoding="async"><figcaption>Conceptual relationship only: common LDRs have higher resistance in darkness and lower resistance in brighter conditions. The exact curve varies by part.</figcaption></figure>
 <p>If you need a beginner-friendly overview of the component's definition, construction and uses, read Vayuyaan's <a href="https://vayuyaan.com/blog/what-is-ldr-sensor/">beginner’s guide to LDR sensors</a>. This article goes further into the circuit behaviour and Arduino measurements.</p>
 
 <h2 id="what-is-ldr">What is an LDR?</h2>
@@ -74,10 +74,10 @@
 <p>These are relative behaviours, not resistance specifications. Actual values depend on the LDR model, light spectrum, illumination, temperature, age and measurement method. Check the datasheet for the part you have.</p>
 
 <h2 id="voltage-divider">Why an LDR needs a voltage divider</h2>
-<figure class="content-figure"><img src="../assets/ldr-voltage-divider-annotated.svg" alt="Conceptual LDR voltage-divider path from 5V through the photoresistor to A0 and a fixed resistor to ground. Check the divider orientation in your own circuit." width="1200" height="630" loading="lazy" decoding="async"><figcaption>Conceptual LDR voltage-divider path from 5V through the photoresistor to A0 and a fixed resistor to ground. Check the divider orientation in your own circuit.</figcaption></figure>
+
 
 <p>An Arduino analog input measures voltage, not resistance directly. To read an LDR, connect it in series with a fixed resistor between the supply and ground. The junction between the two components becomes the measurement point.</p>
-<figure class="article-figure"><img src="../assets/ldr-voltage-divider-principle.svg" alt="LDR and fixed resistor connected in series between VCC and ground, with the midpoint voltage sent to an Arduino analog input" width="1200" height="650" loading="lazy" decoding="async"><figcaption>A voltage divider converts the LDR's changing resistance into a changing output voltage. This drawing shows the LDR on the supply side.</figcaption></figure>
+<figure class="article-figure"><img src="../assets/ldr-voltage-divider-principle.svg" alt="LDR and fixed resistor connected in series between VCC and ground, with the midpoint voltage sent to an Arduino analog input" title="Voltage-divider principle for measuring LDR resistance changes" width="1200" height="650" loading="lazy" decoding="async"><figcaption>A voltage divider converts the LDR's changing resistance into a changing output voltage. This drawing shows the LDR on the supply side.</figcaption></figure>
 <p>For the arrangement shown, with the LDR connected to the supply and the fixed resistor connected to ground, the output voltage is:</p>
 <p><strong>Vout = VCC × Rfixed ÷ (RLDR + Rfixed)</strong></p>
 <p>Here, VCC is the supply voltage, Rfixed is the fixed resistor value and RLDR is the LDR resistance. As the light increases, RLDR generally decreases, so Vout generally increases in this arrangement.</p>
@@ -92,13 +92,15 @@
 <li>Measure the output in the real environment rather than selecting a threshold from an example online.</li>
 <li>Use a resistor with a suitable power rating and keep the divider current within safe limits.</li>
 </ul>
-<p>For a simple day/night switch, you usually need a repeatable threshold rather than a laboratory-grade lux measurement.</p>
+<p><figure class="article-figure"><img src="../assets/ldr-fixed-resistor-selection.svg" alt="Three-step diagram showing how to measure LDR resistance at the target light level, choose a similar fixed resistor value and test the ADC range" title="How to choose a fixed resistor for an LDR voltage divider" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Choose a fixed resistor around the LDR resistance at the light level that matters, then verify the voltage range in your actual circuit. A 10 kΩ resistor is a starting point, not a universal value.</figcaption></figure>
+For a simple day/night switch, you usually need a repeatable threshold rather than a laboratory-grade lux measurement.</p>
 
 <h2 id="arduino">Connect an LDR to an Arduino Uno</h2>
 <p>The following example uses a bare LDR, a 10 kΩ fixed resistor and an Arduino Uno. It is a low-voltage learning circuit. Do not connect mains-powered lamps directly to an Arduino pin. Use a correctly rated driver and suitable electrical protection for any real load.</p>
-<figure class="article-figure"><img src="../assets/arduino-ldr-analog-wiring.svg" alt="Correct Arduino Uno LDR voltage divider wiring: 5 volts connects through the LDR to a junction, the junction connects to A0 and through a 10 kilo-ohm resistor to ground" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Correct divider wiring: 5 V → LDR → junction; the junction connects to A0 and to the 10 kΩ resistor; the resistor connects to GND.</figcaption></figure>
+<figure class="article-figure"><img src="../assets/arduino-ldr-analog-wiring.svg" alt="Correct Arduino Uno LDR voltage divider wiring: 5 volts connects through the LDR to a junction, the junction connects to A0 and through a 10 kilo-ohm resistor to ground" title="Arduino Uno LDR voltage divider wiring to analog input A0" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Correct divider wiring: 5 V → LDR → junction; the junction connects to A0 and to the 10 kΩ resistor; the resistor connects to GND.</figcaption></figure>
 <h3>Components</h3>
 <ul><li>Arduino Uno or a compatible 5 V board</li><li>One LDR / photoresistor</li><li>One 10 kΩ resistor as a starting value</li><li>Breadboard and jumper wires</li><li>USB cable for power and uploading the sketch</li></ul>
+<figure class="article-figure"><img src="../assets/ldr-arduino-breadboard-layout.svg" alt="Breadboard layout showing the LDR connected from the 5 volt rail to the A0 junction and a 10 kilo-ohm resistor from the junction to ground" title="LDR and Arduino Uno breadboard layout" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Use the breadboard rows as shown conceptually: the LDR and fixed resistor meet at the A0 junction. Confirm the actual rail and row connections on your board.</figcaption></figure>
 <h3>Wiring steps</h3>
 <ol>
 <li>Connect one LDR lead to the Arduino 5 V pin.</li>
@@ -125,7 +127,8 @@ void loop() {
 
   delay(250);
 }</code></pre>
-<p>Upload the sketch, open the Serial Monitor at 9600 baud and observe the readings. Cover the LDR, then expose it to brighter light. With the wiring shown above, the reading will generally increase as the light gets brighter. Your results may vary with the board, component and surroundings.</p>
+<p><figure class="article-figure"><img src="../assets/ldr-arduino-analog-reading.svg" alt="Diagram showing an LDR voltage divider feeding Arduino A0, a typical Uno analog-to-digital count range of 0 to 1023 and a sample Serial Monitor reading" title="Understanding Arduino analogRead values from an LDR" width="1200" height="675" loading="lazy" decoding="async"><figcaption>On a typical 10-bit Arduino Uno ADC, the reading is a voltage-related count from 0 to 1023. It is not a direct lux or resistance measurement.</figcaption></figure>
+Upload the sketch, open the Serial Monitor at 9600 baud and observe the readings. Cover the LDR, then expose it to brighter light. With the wiring shown above, the reading will generally increase as the light gets brighter. Your results may vary with the board, component and surroundings.</p>
 <p>On a standard Arduino Uno using its default 10-bit ADC configuration, <code>analogRead()</code> returns a value from 0 to 1023. These are ADC counts representing the input voltage range; they are not direct resistance or lux readings. See the official <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/">Arduino analogRead() reference</a> for details.</p>
 
 <h2 id="calibration">Calibrate the LDR for a real project</h2>
@@ -137,7 +140,8 @@ void loop() {
 <li>Choose a threshold between the measured dark and bright ranges.</li>
 <li>Test the circuit over several cycles and adjust the threshold if it switches too early or too late.</li>
 </ol>
-<p>If readings fluctuate around the threshold, average a small number of samples or use hysteresis. Hysteresis means using one threshold to switch the output on and a different threshold to switch it off. This reduces rapid toggling when the light level is close to the switching point.</p>
+<p><figure class="article-figure"><img src="../assets/ldr-calibration-workflow.svg" alt="Four-step LDR calibration workflow: record dark readings, record bright readings, choose a threshold between the observed ranges and repeat switching tests" title="LDR calibration workflow for reliable light switching" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Record both ends of the expected lighting range, choose a threshold from measured values and repeat the test over several cycles.</figcaption></figure>
+If readings fluctuate around the threshold, average a small number of samples or use hysteresis. Hysteresis means using one threshold to switch the output on and a different threshold to switch it off. This reduces rapid toggling when the light level is close to the switching point.</p>
 
 <h2 id="applications">Where are LDRs used?</h2>
 <ul>
@@ -160,6 +164,7 @@ void loop() {
 </ul>
 <p>If you need faster optical detection, compare the component with a photodiode. Our guide to <a href="../ldr-vs-photodiode/">LDR vs photodiode</a> explains the differences in output, response and circuit requirements.</p>
 
+<figure class="article-figure"><img src="../assets/ldr-troubleshooting-checks.svg" alt="LDR troubleshooting diagram covering unchanged readings, reversed reading direction, flickering output and outdoor light variation" title="Common LDR voltage-divider troubleshooting checks" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Check the measurement junction, divider orientation, sensor placement and real-world lighting before changing the software threshold.</figcaption></figure>
 <h2 id="troubleshooting">Common LDR circuit problems</h2>
 <h3>The reading never changes</h3>
 <p>Check that the A0 wire connects to the junction between the LDR and fixed resistor. Confirm that the sensor is not bypassed by an incorrect breadboard connection and that the Arduino and circuit share ground.</p>
@@ -172,7 +177,8 @@ void loop() {
 
 <h2 id="ldr-vs-other-sensors">LDR, photodiode or digital light sensor?</h2>
 <p>Choose the component according to what you need to measure. An LDR is useful for simple light/dark detection. A photodiode is generally better for faster optical response, but it needs a suitable current-to-voltage circuit. A digital ambient-light sensor may be more appropriate when a project needs a calibrated illuminance reading.</p>
-<p>For a broader comparison, read <a href="../ldr-vs-photodiode/">LDR vs photodiode: which light sensor should you choose?</a>. You can also browse the <a href="../sensors/">Vayuyaan sensor learning hub</a> for ultrasonic and IR sensor guides.</p>
+<p><figure class="article-figure"><img src="../assets/ldr-sensor-choice-comparison.svg" alt="Comparison of an LDR for simple light and dark detection, a photodiode for faster optical response and a digital light sensor for illuminance data" title="Compare LDR, photodiode and digital ambient-light sensors" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Choose by response time, output type and calibration needs. Check the exact component datasheet before designing the readout circuit.</figcaption></figure>
+For a broader comparison, read <a href="../ldr-vs-photodiode/">LDR vs photodiode: which light sensor should you choose?</a>. You can also browse the <a href="../sensors/">Vayuyaan sensor learning hub</a> for ultrasonic and IR sensor guides.</p>
 
 <h2 id="faq">Frequently asked questions</h2>
 <h3>Does LDR resistance increase or decrease in light?</h3>
