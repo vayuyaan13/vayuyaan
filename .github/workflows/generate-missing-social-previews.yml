@@ -36,17 +36,26 @@ jobs:
           from pathlib import Path
           import re
           items = [
-              ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
-              ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
-              ("assets/arduino-push-button-input-pullup-debounce-featured.svg", "assets/social/arduino-push-button-input-pullup-debounce.jpg", "Arduino push button INPUT_PULLUP wiring guide. Original Vayuyaan illustration."),
+              ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard Wiring Mistakes", "Terminal groups • Power rails • Testing", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
+              ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO Motor with Arduino", "L293D Wiring • Direction • PWM Speed", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
+              ("assets/arduino-push-button-input-pullup-debounce-featured.svg", "assets/social/arduino-push-button-input-pullup-debounce.jpg", "Arduino Push Button", "INPUT_PULLUP • Wiring • Debouncing", "Arduino push button INPUT_PULLUP wiring guide. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
-          for source, output, description in items:
-              svg = Path(source).read_text(encoding="utf-8")
-              svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
-              svg = svg.replace("–", "-").replace("—", "-")
-              cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
-              image = Image.open("/tmp/social-preview.png").convert("RGB")
+          for source, output, title, subtitle, description in items:
+              try:
+                  svg = Path(source).read_text(encoding="utf-8")
+                  svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+                  svg = re.sub(r"&(?!#?[A-Za-z0-9]+;)", "&amp;", svg)
+                  cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
+                  image = Image.open("/tmp/social-preview.png").convert("RGB")
+              except Exception as error:
+                  print(f"Source SVG could not be rendered ({source}): {error}; using a branded typographic preview.")
+                  import html
+                  safe_title = html.escape(title)
+                  safe_subtitle = html.escape(subtitle)
+                  fallback = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f7f3ff"/><rect x="0" y="0" width="24" height="630" fill="#fb9320"/><text x="76" y="110" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#765000">VAYUYAAN • ELECTRONICS &amp; ROBOTICS</text><text x="76" y="280" font-family="Arial,sans-serif" font-size="62" font-weight="700" fill="#1d143e">{safe_title}</text><text x="78" y="360" font-family="Arial,sans-serif" font-size="29" fill="#495762">{safe_subtitle}</text><text x="78" y="560" font-family="Arial,sans-serif" font-size="20" fill="#68737e">Practical guides • Original Vayuyaan learning resources</text></svg>"""
+                  cairosvg.svg2png(bytestring=fallback.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
+                  image = Image.open("/tmp/social-preview.png").convert("RGB")
               exif = Image.Exif()
               exif[270] = description
               exif[315] = "Vayuyaan"
