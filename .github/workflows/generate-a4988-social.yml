@@ -1,0 +1,58 @@
+name: Generate A4988 guide social preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'a4988-stepper-motor-driver-arduino-guide/index.html'
+      - 'assets/a4988-stepper-motor-driver-arduino-guide-featured.svg'
+      - '.github/workflows/generate-a4988-social.yml'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create 1200 by 630 JPEG social card and metadata
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg pillow
+          python - <<'PY'
+          import cairosvg
+          from PIL import Image
+          from pathlib import Path
+          source = "assets/a4988-stepper-motor-driver-arduino-guide-featured.svg"
+          output = "assets/social/a4988-stepper-motor-driver-arduino-guide.jpg"
+          Path("assets/social").mkdir(parents=True, exist_ok=True)
+          cairosvg.svg2png(url=source, write_to="/tmp/a4988-featured.png", output_width=1200, output_height=630)
+          image = Image.open("/tmp/a4988-featured.png").convert("RGB")
+          exif = Image.Exif()
+          exif[270] = "A4988 stepper motor driver with Arduino Uno and bipolar motor. Original Vayuyaan educational illustration."
+          exif[315] = "Vayuyaan"
+          image.save(output, "JPEG", quality=88, optimize=True, progressive=True, exif=exif)
+          check = Image.open(output)
+          assert check.size == (1200, 630), check.size
+          print("Generated", output, check.size)
+          PY
+      - name: Verify social image references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("a4988-stepper-motor-driver-arduino-guide/index.html")
+          html = p.read_text(encoding="utf-8")
+          url = "https://vayuyaan13.github.io/vayuyaan/assets/social/a4988-stepper-motor-driver-arduino-guide.jpg"
+          if html.count(url) != 2:
+              raise SystemExit(f"Expected two social image URLs, found {html.count(url)}")
+          if '<meta property="og:image:type" content="image/jpeg">' not in html:
+              raise SystemExit("Missing JPEG Open Graph type")
+          PY
+      - name: Commit generated social preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/a4988-stepper-motor-driver-arduino-guide.jpg
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "Generate A4988 guide social preview"
+            git push origin main
+          fi
