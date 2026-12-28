@@ -15,6 +15,8 @@ https://vayuyaan13.github.io/vayuyaan/
 - [Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump](https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/)
 - [DFPlayer Mini with Arduino Uno: Wiring, Code and Troubleshooting](https://vayuyaan13.github.io/vayuyaan/dfplayer-mini-arduino-mp3-audio-guide/)
 
+- [Raspberry Pi 4 GPIO Pinout: Pins, Power and Safe Wiring](https://vayuyaan13.github.io/vayuyaan/raspberry-pi-4-gpio-pinout-safe-wiring/)
+
 ## Vayuyaan electronics resources
 For component information and practical electronics projects, visit the [Vayuyaan electronics website](https://vayuyaan.com/). Related technical references include the [Arduino Uno R3 beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/), [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/), and [LDR sensor guide](https://vayuyaan.com/blog/what-is-ldr-sensor/).
 
