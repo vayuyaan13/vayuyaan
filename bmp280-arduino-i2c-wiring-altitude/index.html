@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMP280 with Arduino: I2C Wiring, Code &amp; Altitude | Vayuyaan</title>
+<meta name="description" content="Connect a BMP280 to Arduino Uno, find its I2C address, read pressure and temperature, calculate altitude and troubleshoot common sensor errors.">
+<meta name="excerpt" content="A practical BMP280 with Arduino guide covering I2C wiring, 0x76 and 0x77 addresses, library setup, pressure readings, altitude reference pressure and troubleshooting.">
+<meta name="keywords" content="BMP280 with Arduino, BMP280 Arduino wiring, BMP280 I2C address, BMP280 sensor code, BMP280 pressure sensor, BMP280 altitude, BMP280 troubleshooting">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="vayuyaan:no-social-preview" content="true">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BMP280 with Arduino: I2C Wiring, Code &amp; Altitude">
+<meta property="og:description" content="Wire a BMP280 to Arduino, find its I2C address and read barometric pressure, temperature and estimated altitude.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BMP280 with Arduino: I2C Wiring, Code &amp; Altitude">
+<meta name="twitter:description" content="A practical wiring, code and troubleshooting guide for the BMP280 pressure sensor.">
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-shell{max-width:1160px;margin:auto;padding:28px 28px 80px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 32px}.crumb a{color:#66727c}.article-head{max-width:900px;margin:0 auto 34px;border-bottom:1px solid #e4e8eb;padding-bottom:28px}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 18px}.deck{font-size:1.15rem;line-height:1.75;color:#56636e;max-width:820px}.byline{font-size:.82rem;color:#7c8790;margin-top:18px}.layout{display:grid;grid-template-columns:205px minmax(0,760px);gap:48px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}.toc strong{font-size:.68rem;letter-spacing:.12em;color:#818b94}.toc a{font-size:.82rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1.02rem;line-height:1.78;color:#303b44}.body p{margin:0 0 18px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:42px 0 14px;scroll-margin-top:100px}.body h3{font-size:1.15rem;margin:24px 0 8px}.body ul,.body ol{padding-left:24px;margin:0 0 22px}.body li{margin:0 0 8px}.lead{font-size:1.13rem;color:#202b33}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.figure{margin:25px 0 30px}.figure img{display:block;width:100%;height:auto;border:1px solid #e1e6ea;border-radius:12px;background:#f8fafb}.figure figcaption{font-size:.8rem;color:#77828b;text-align:center;margin-top:8px}.table-wrap{overflow-x:auto;margin:20px 0 26px}.body table{border-collapse:collapse;width:100%;min-width:540px;font-size:.88rem;line-height:1.55}.body th,.body td{border:1px solid #e1e6e9;padding:11px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{overflow-x:auto;white-space:pre;padding:17px;background:#111a22;color:#f5f7f8;border-radius:9px;font:.84rem/1.65 ui-monospace,Consolas,monospace;margin:15px 0 23px}.body code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.body pre code{font-size:1em}.sources{border-top:1px solid #e3e8eb;padding-top:18px;margin-top:34px;font-size:.82rem;color:#66727c;line-height:1.65}.callout{padding:20px 22px;border:1px solid #e4e8ed;border-radius:10px;background:#fbfcfd;margin:24px 0}.callout strong{color:#1d143e}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:22px}.toc{position:static;border:1px solid #e2e7ea;border-radius:9px;padding:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toc strong{grid-column:1/-1}}
+@media(max-width:560px){.article-shell{padding:20px 19px 58px}.article-head h1{font-size:2.35rem}.deck{font-size:1.02rem}.body{font-size:.96rem}.body pre{font-size:.76rem}.body table{font-size:.78rem}.body th,.body td{padding:8px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/"},"headline":"BMP280 with Arduino: I2C Wiring, Code & Altitude","description":"Connect a BMP280 barometric pressure sensor to Arduino Uno, scan its I2C address, read pressure and temperature, estimate altitude and troubleshoot connection problems.","image":["https://vayuyaan13.github.io/vayuyaan/assets/bmp280-arduino-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/bmp280-i2c-wiring-address.svg"],"datePublished":"2026-08-10T11:15:00+05:30","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","Pressure Measurement"],"keywords":["BMP280 with Arduino","BMP280 Arduino wiring","BMP280 I2C address","BMP280 pressure sensor","BMP280 altitude","BMP280 troubleshooting"]}
+</script>
+</head>
+<body>
+<main class="article-shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../sensors/">Sensors</a> › BMP280 with Arduino</nav>
+<header class="article-head">
+<span class="eyebrow">SENSOR INTERFACING · ARDUINO</span>
+<h1>BMP280 with Arduino: I2C Wiring, Code and Altitude Readings</h1>
+<p class="deck">Connect a BMP280 barometric pressure sensor to an Arduino Uno, check its I2C address, read pressure and temperature, and understand what an altitude estimate can—and cannot—tell you.</p>
+<p class="byline">Vayuyaan Editorial Team · Published 10 August 2026, 11:15 AM IST · Updated 28 December 2026 · 8–10 min read</p>
+</header>
+<div class="layout">
+<aside class="toc" aria-label="Table of contents"><strong>ON THIS PAGE</strong>
+<a href="#what-it-measures">What the BMP280 measures</a><a href="#pins">Pins and I2C wiring</a><a href="#address">Find the I2C address</a><a href="#library">Library and Arduino code</a><a href="#altitude">Pressure and altitude</a><a href="#troubleshooting">Troubleshooting</a><a href="#limits">Limits and FAQs</a></aside>
+<article class="body">
+<p class="lead">The BMP280 is a digital barometric pressure sensor. With a suitable breakout board, it can report atmospheric pressure and the temperature measured by the sensor. Arduino projects use those readings for weather logging, pressure trends and approximate altitude calculations.</p>
+<figure class="figure"><img src="../assets/bmp280-arduino-featured.svg" alt="BMP280 barometric pressure sensor connected to an Arduino Uno, with I2C data and pressure readings illustrated." title="BMP280 with Arduino: pressure sensor overview"><figcaption>Figure 1. A BMP280 breakout communicates with Arduino over the I2C bus.</figcaption></figure>
+
+<h2 id="what-it-measures">What does the BMP280 measure?</h2>
+<p>The BMP280, made by Bosch Sensortec, measures absolute air pressure and sensor temperature. It supports I2C and SPI, so it can connect to many microcontroller boards. It is useful in weather stations, data loggers and projects that track changes in elevation or pressure.</p>
+<p>It is not a humidity sensor. The related BME280 adds humidity measurement; the BMP280 does not. Also, the temperature reading comes from the sensor package, so heat from a nearby regulator, processor or direct sunlight can make it differ from shaded ambient-air temperature.</p>
+<p>Bosch specifies a pressure range of 300–1100 hPa and a typical absolute accuracy of ±1 hPa under the stated datasheet conditions. Treat those as component specifications, not a guarantee of the accuracy of every low-cost breakout or assembled project. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf">Read the Bosch BMP280 datasheet</a>.</p>
+
+<h2 id="pins">BMP280 pins and I2C wiring with Arduino Uno</h2>
+<p>Most small breakout boards expose pins such as VIN, GND, SCL, SDA, SDO and CS/CSB. Labels vary by board. Some use SDI for the I2C data pin; check the markings and the seller or manufacturer documentation for your exact module.</p>
+<figure class="figure"><img src="../assets/bmp280-i2c-wiring-address.svg" alt="BMP280 breakout wiring to Arduino Uno: VIN to a module-supported supply, GND to GND, SDA to A4 and SCL to A5; SDO selects the I2C address." title="BMP280 I2C wiring and address selection"><figcaption>Figure 2. Typical I2C wiring for a BMP280 breakout and Arduino Uno R3. Confirm your breakout's voltage and pin labels before powering it.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>BMP280 breakout</th><th>Arduino Uno R3</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>VIN / VCC</td><td>Use the voltage supported by the breakout</td><td>Module power. Do not assume every board accepts 5 V.</td></tr>
+<tr><td>GND</td><td>GND</td><td>Common ground.</td></tr>
+<tr><td>SDA / SDI</td><td>A4 (SDA)</td><td>I2C data.</td></tr>
+<tr><td>SCL / SCK</td><td>A5 (SCL)</td><td>I2C clock.</td></tr>
+<tr><td>CS / CSB</td><td>Keep high for I2C, as required by the breakout</td><td>Selects the I2C interface.</td></tr>
+<tr><td>SDO</td><td>GND or the board's logic-high rail</td><td>Selects the I2C address on common BMP280 breakouts.</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Voltage matters.</strong> The BMP280 chip itself uses a low-voltage supply and I/O. Some breakout boards add a regulator and level shifting; others do not. Check the board documentation. Never connect a bare 3.3 V sensor's I/O directly to 5 V logic unless the board explicitly supports it.</div>
+
+<h2 id="address">Find the BMP280 I2C address</h2>
+<p>Common BMP280 breakout boards use address <code>0x76</code> or <code>0x77</code>. The SDO pin usually selects between them: low commonly selects <code>0x76</code>, while high commonly selects <code>0x77</code>. Board layouts can differ, so scan the bus rather than assuming the address.</p>
+<p>Upload this scanner with the BMP280 connected to SDA, SCL, power and ground. Open Serial Monitor at 9600 baud.</p>
+<pre><code>#include &lt;Wire.h&gt;
+
+void setup() {
+  Serial.begin(9600);
+  Wire.begin();
+  Serial.println("I2C scan starting");
+}
+
+void loop() {
+  byte found = 0;
+  for (byte address = 1; address &lt; 127; address++) {
+    Wire.beginTransmission(address);
+    byte error = Wire.endTransmission();
+    if (error == 0) {
+      Serial.print("I2C device found at 0x");
+      if (address &lt; 16) Serial.print("0");
+      Serial.println(address, HEX);
+      found++;
+    }
+  }
+  if (found == 0) Serial.println("No I2C devices found");
+  delay(3000);
+}</code></pre>
+<p>If the scanner reports <code>0x76</code>, use that address in the library's initialization call. If it reports <code>0x77</code>, use that instead. If it reports neither, check wiring, power and the CSB/SDO configuration before changing code.</p>
+
+<h2 id="library">Install the library and read BMP280 data</h2>
+<p>In Arduino IDE, open Library Manager and install <strong>Adafruit BMP280 Library</strong>. Install any dependency requested by the Library Manager. The example below uses the Adafruit library and the common I2C address <code>0x76</code>; change it to the address found by your scanner.</p>
+<pre><code>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_BMP280.h&gt;
+
+Adafruit_BMP280 bmp;
+constexpr uint8_t BMP_ADDRESS = 0x76; // use 0x77 if your scan finds it
+
+void setup() {
+  Serial.begin(9600);
+  Wire.begin();
+
+  if (!bmp.begin(BMP_ADDRESS)) {
+    Serial.println("BMP280 not detected. Check wiring and I2C address.");
+    while (true) delay(10);
+  }
+
+  // Optional: choose a sampling configuration for your project.
+  bmp.setSampling(
+    Adafruit_BMP280::MODE_NORMAL,
+    Adafruit_BMP280::SAMPLING_X2,   // temperature
+    Adafruit_BMP280::SAMPLING_X16,  // pressure
+    Adafruit_BMP280::FILTER_X16,
+    Adafruit_BMP280::STANDBY_MS_500
+  );
+}
+
+void loop() {
+  Serial.print("Temperature: ");
+  Serial.print(bmp.readTemperature());
+  Serial.println(" C");
+
+  Serial.print("Pressure: ");
+  Serial.print(bmp.readPressure() / 100.0F);
+  Serial.println(" hPa");
+
+  delay(2000);
+}</code></pre>
+<p>Open Serial Monitor at 9600 baud. Pressure is returned by the library in pascals; dividing by 100 converts pascals to hectopascals (hPa), also commonly called millibars. The readings should change gradually with weather and altitude. A stable bench test does not prove the sensor has been calibrated against a reference instrument.</p>
+<p>For library details and wiring examples, see <a href="https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/arduino-test">Adafruit's BMP280 Arduino test guide</a> and the <a href="https://github.com/adafruit/Adafruit_BMP280_Library">Adafruit BMP280 library</a>.</p>
+
+<h2 id="altitude">How to estimate altitude from pressure</h2>
+<p>Pressure generally decreases as elevation increases, so a BMP280 can estimate relative altitude. The calculation needs a reference sea-level pressure. A fixed value such as 1013.25 hPa is a standard-atmosphere reference, not necessarily the current local sea-level pressure for your location.</p>
+<pre><code>float pressureHpa = bmp.readPressure() / 100.0F;
+float altitudeM = bmp.readAltitude(1013.25F);
+
+Serial.print("Estimated altitude: ");
+Serial.print(altitudeM);
+Serial.println(" m");</code></pre>
+<p>For a more useful estimate, replace <code>1013.25</code> with a current local sea-level pressure value from a reliable weather source. Without that reference, the displayed altitude can have a substantial offset. Short-term pressure changes from weather can also look like altitude changes when the device has not moved.</p>
+<div class="callout"><strong>Practical use:</strong> For a model elevator or a small robot, compare pressure changes over a short interval and establish a baseline at the starting point. For navigation or safety-critical height measurement, do not rely on an uncalibrated BMP280 reading alone.</div>
+
+<h2 id="troubleshooting">BMP280 troubleshooting</h2>
+<h3>Scanner finds no device</h3>
+<ul><li>Check that VIN and GND match the breakout's documented supply requirements.</li><li>Confirm SDA is connected to A4 and SCL to A5 on a classic Uno R3.</li><li>Check that CSB is held in the correct state for I2C operation.</li><li>Use short wires and a common ground. Try another set of jumper wires if the bus remains silent.</li></ul>
+<h3>Scanner finds 0x76 but the sketch fails</h3>
+<ul><li>Set <code>BMP_ADDRESS</code> to the address actually detected.</li><li>Check that the installed library is the Adafruit BMP280 library and that its dependencies installed correctly.</li><li>Some boards sold as BMP280 may use a different sensor. Check the chip marking and library's detected sensor ID where supported.</li></ul>
+<h3>Temperature or pressure looks wrong</h3>
+<ul><li>Keep the sensor away from warm regulators, motors and direct sunlight.</li><li>Check whether pressure is displayed in Pa or hPa; divide Pa by 100 for hPa.</li><li>Allow readings to settle after power-up and avoid comparing different units.</li><li>Use a current local sea-level pressure reference before interpreting altitude.</li></ul>
+
+<h2 id="limits">Limitations and frequently asked questions</h2>
+<h3>Can I connect a BMP280 directly to a 5 V Arduino Uno?</h3>
+<p>Only if the particular breakout board is designed for the Uno's 5 V supply and I2C logic. The BMP280 IC is not a 5 V device. A breakout with a regulator and level shifting may support 5 V on VIN; a bare sensor or 3.3 V-only board will not. Verify the module specification first.</p>
+<h3>Does BMP280 measure humidity?</h3>
+<p>No. It measures pressure and temperature. The BME280 is the related Bosch sensor that also measures relative humidity.</p>
+<h3>Why does my module use 0x77 instead of 0x76?</h3>
+<p>The SDO address-selection pin commonly determines which of the two addresses is used. The I2C scanner shows the address that your assembled board currently responds to.</p>
+<h3>Can BMP280 give exact altitude?</h3>
+<p>No. It provides a pressure-based estimate. Accuracy depends on reference sea-level pressure, weather, temperature effects, sensor quality and the installation. Recalibrate the reference when conditions change.</p>
+
+<p>If you are sourcing a breakout for a prototype, check the pin labels and voltage details before choosing a <a href="https://vayuyaan.com/shop/electronic-modules/bmp280-sensor-barometric-pressure-and-altitude-sensor-module/">BMP280 barometric pressure and altitude sensor module</a>. The exact breakout design—not just the sensor-chip name—determines how it should be powered and wired.</p>
+<div class="sources"><strong>Technical references</strong><ol><li><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf">Bosch Sensortec — BMP280 datasheet</a> (pressure range, accuracy and digital interfaces).</li><li><a href="https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/arduino-test">Adafruit — BMP280 Arduino test</a> (I2C/SPI setup and Arduino example).</li><li><a href="https://github.com/adafruit/Adafruit_BMP280_Library">Adafruit BMP280 Library</a> (library source and API).</li></ol><p>This is an educational wiring guide. Module revisions differ; verify the markings and electrical specifications of your exact breakout before connecting power.</p></div>
+</article>
+</div>
+</main>
+</body>
+</html>
