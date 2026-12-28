@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Arduino LDR Breadboard Wiring Layout</title><desc id="desc">Original breadboard wiring illustration showing the LDR from 5V to the A0 junction and a fixed resistor from that junction to ground.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f2efff"/></linearGradient><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1d143e}.eyebrow{font-size:19px;font-weight:700;letter-spacing:2px;fill:#9a5b00}.heading{font-size:38px;font-weight:700}.sub{font-size:21px;fill:#4d5361}.label{font-size:22px;font-weight:700}.body{font-size:19px;fill:#414957}.small{font-size:16px;fill:#535d69}.panel{fill:#fff;stroke:#d8d3e5;stroke-width:2}.orange{fill:#fb9320}.purple{fill:#1d143e}.wire{fill:none;stroke:#1d143e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.muted{fill:#f4f1fa;stroke:#d8d3e5;stroke-width:2}
+</style></defs><rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="64" y="58" class="eyebrow">VAYUYAAN • PRACTICAL SENSOR GUIDE</text>
+
+<text x="64" y="125" class="heading">Build the LDR divider on a breadboard</text><text x="64" y="164" class="sub">LDR to 5 V • midpoint to A0 • fixed resistor to GND</text>
+<rect x="90" y="215" width="710" height="315" rx="22" fill="#fff" stroke="#d8d3e5" stroke-width="3"/><rect x="125" y="250" width="640" height="65" rx="10" fill="#fff0e0"/><rect x="125" y="430" width="640" height="65" rx="10" fill="#eeeafd"/><text x="150" y="290" class="label">5 V rail</text><text x="150" y="470" class="label">GND rail</text>
+<path d="M320 282v90" stroke="#fb9320" stroke-width="7"/><circle cx="320" cy="380" r="13" fill="#fb9320"/><path d="M320 380h190" class="wire"/><path d="M510 380v-48h120v48" fill="none" stroke="#1d143e" stroke-width="6"/><path d="M510 380v68" class="wire"/><path d="M510 448l-14 12 28 14-28 14 28 14-14 12" fill="none" stroke="#1d143e" stroke-width="5"/><path d="M510 514v-18" class="wire"/>
+<text x="320" y="355" text-anchor="middle" class="small">LDR</text><text x="575" y="310" text-anchor="middle" class="small">A0 sense wire</text><text x="575" y="430" text-anchor="middle" class="small">10 kΩ resistor</text>
+<rect x="850" y="240" width="280" height="250" rx="20" fill="#1d143e"/><text x="990" y="290" text-anchor="middle" fill="#fff" style="font-size:25px;font-weight:700">Arduino Uno</text><rect x="895" y="330" width="190" height="115" rx="12" fill="#fff"/><text x="990" y="365" text-anchor="middle" class="label">5V  •  A0</text><text x="990" y="400" text-anchor="middle" class="label">GND</text><path d="M800 380h80" stroke="#fb9320" stroke-width="6"/><text x="600" y="565" text-anchor="middle" class="small">Conceptual layout: follow the actual breadboard row connections and verify power rails before switching on.</text>
+
+<text x="64" y="638" class="small">LET’S FLY TOGETHER  •  Original Vayuyaan illustration</text>
+</svg>
