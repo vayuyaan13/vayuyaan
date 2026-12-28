@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Arduino IR and HC-SR04 Sensor Test Code Flow</title>
+<desc id="desc">Original educational diagram showing digital IR input and ultrasonic trigger echo timing as two separate Arduino code paths, with serial output for testing.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111820"/><stop offset="1" stop-color="#263746"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<text x="64" y="62" fill="#ffc928" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">VAYUYAAN · ORIGINAL LEARNING GRAPHIC</text>
+<text x="64" y="116" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="700">Two sensors, two different code patterns</text>
+<rect x="62" y="160" width="510" height="350" rx="20" fill="#1b2935" stroke="#ffc928" stroke-width="2"/>
+<rect x="628" y="160" width="510" height="350" rx="20" fill="#1b2935" stroke="#58c6a2" stroke-width="2"/>
+<text x="95" y="210" fill="#ffc928" font-family="Arial" font-size="24" font-weight="700">REFLECTIVE IR · DIGITAL INPUT</text>
+<rect x="100" y="250" width="430" height="76" rx="12" fill="#34495a"/><text x="315" y="296" text-anchor="middle" fill="#fff" font-family="monospace" font-size="22">digitalRead(IR_PIN)</text>
+<path d="M315 326 V365" stroke="#ffc928" stroke-width="4"/><path d="M305 355 L315 368 L325 355" fill="none" stroke="#ffc928" stroke-width="4"/>
+<rect x="100" y="378" width="430" height="78" rx="12" fill="#34495a"/><text x="315" y="424" text-anchor="middle" fill="#fff" font-family="Arial" font-size="20">Interpret HIGH / LOW*</text>
+<text x="100" y="484" fill="#c6d1d9" font-family="Arial" font-size="15">*Check whether your module is active-low.</text>
+<text x="660" y="210" fill="#58c6a2" font-family="Arial" font-size="24" font-weight="700">HC-SR04 · ECHO TIMING</text>
+<rect x="666" y="250" width="430" height="76" rx="12" fill="#34495a"/><text x="881" y="296" text-anchor="middle" fill="#fff" font-family="monospace" font-size="22">trigger pulse · 10 µs</text>
+<path d="M881 326 V365" stroke="#58c6a2" stroke-width="4"/><path d="M871 355 L881 368 L891 355" fill="none" stroke="#58c6a2" stroke-width="4"/>
+<rect x="666" y="378" width="430" height="78" rx="12" fill="#34495a"/><text x="881" y="424" text-anchor="middle" fill="#fff" font-family="monospace" font-size="21">pulseIn(ECHO_PIN, HIGH)</text>
+<text x="666" y="484" fill="#c6d1d9" font-family="Arial" font-size="15">Convert echo duration to approximate distance.</text>
+<rect x="62" y="540" width="1076" height="48" rx="10" fill="#ffc928"/><text x="600" y="571" text-anchor="middle" fill="#111820" font-family="Arial" font-size="19" font-weight="700">Print readings to Serial Monitor before adding motor-control logic.</text>
+</svg>
