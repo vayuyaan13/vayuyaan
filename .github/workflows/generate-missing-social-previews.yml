@@ -34,6 +34,7 @@ jobs:
           import cairosvg
           from PIL import Image
           from pathlib import Path
+          import re
           items = [
               ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
               ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
@@ -41,7 +42,10 @@ jobs:
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, description in items:
-              cairosvg.svg2png(url=source, write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
+              svg = Path(source).read_text(encoding="utf-8")
+              svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+              svg = svg.replace("–", "-").replace("—", "-")
+              cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
               image = Image.open("/tmp/social-preview.png").convert("RGB")
               exif = Image.Exif()
               exif[270] = description
