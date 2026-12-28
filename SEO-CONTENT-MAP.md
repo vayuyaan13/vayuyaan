@@ -246,6 +246,8 @@ New GitHub Pages URL: `arduino-uno-r3-power-supply-guide/`.
 - Main-site contextual link: one early link to the existing Arduino Uno R3 beginner guide, which owns the broad board overview and pin fundamentals. The GitHub page adds practical power-source selection and safety detail.
 - Cross-platform references: the existing WordPress and Webflow Uno pinout articles, the Weebly beginner guide, and related GitHub sensor-interfacing and breadboard guides.
 - Original visuals: one featured power-source illustration and four in-article diagrams covering input paths, VIN range, external-load wiring and a pre-power checklist. Each SVG includes a title and description; each HTML image has descriptive alt text, a title, dimensions and a caption.
-- Canonical remains the GitHub Pages URL. The page is included in the GitHub Pages sitemap and linked from the Arduino learning hub and homepage recent-post links.
+- Canonical remains the GitHub Pages URL. The page is included in the GitHub Pages sitemap and linked from the Arduino learning hub.
 - Publication date is 28 December 2026. The requested 2 October 2026 backdate was not used because the article did not exist then.
 - Technical voltage and current specifications are linked to Arduino's official Uno Rev3 documentation. No changes were made to the main `vayuyaan.com` website.
+
+- Raster social preview: generated a dedicated 1200 × 630 JPEG from the original featured SVG; Open Graph and Twitter metadata point to this JPEG. The file stores Vayuyaan authorship and a descriptive image note.
