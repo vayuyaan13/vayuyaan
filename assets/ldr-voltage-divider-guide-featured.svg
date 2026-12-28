@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">LDR Voltage Divider: Arduino Wiring and Calibration</title><desc id="desc">Original cover illustration showing an LDR photoresistor, fixed resistor, Arduino analog input and light response.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f2efff"/></linearGradient><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1d143e}.eyebrow{font-size:19px;font-weight:700;letter-spacing:2px;fill:#9a5b00}.heading{font-size:38px;font-weight:700}.sub{font-size:21px;fill:#4d5361}.label{font-size:22px;font-weight:700}.body{font-size:19px;fill:#414957}.small{font-size:16px;fill:#535d69}.panel{fill:#fff;stroke:#d8d3e5;stroke-width:2}.orange{fill:#fb9320}.purple{fill:#1d143e}.wire{fill:none;stroke:#1d143e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.muted{fill:#f4f1fa;stroke:#d8d3e5;stroke-width:2}
+</style></defs><rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="64" y="58" class="eyebrow">VAYUYAAN • PRACTICAL SENSOR GUIDE</text>
+
+<text x="64" y="125" class="heading">Read changing light with an LDR</text><text x="64" y="164" class="sub">From photoresistor behaviour to a calibrated Arduino reading</text>
+<rect x="64" y="210" width="1072" height="350" rx="24" class="panel"/>
+<circle cx="220" cy="365" r="86" fill="#fff1d9" stroke="#fb9320" stroke-width="8"/><path d="M175 365h90M220 320v90" stroke="#1d143e" stroke-width="7" stroke-linecap="round"/><path d="M145 260l-25-34M220 250v-42M295 260l25-34" stroke="#fb9320" stroke-width="8" stroke-linecap="round"/>
+<text x="220" y="490" text-anchor="middle" class="label">LDR</text><text x="220" y="520" text-anchor="middle" class="small">Resistance changes</text>
+<path d="M335 365h105" class="wire"/><path d="M420 350l20 15-20 15" fill="none" stroke="#fb9320" stroke-width="7"/>
+<rect x="455" y="275" width="240" height="180" rx="18" class="muted"/><text x="575" y="315" text-anchor="middle" class="label">Voltage divider</text><path d="M575 335v24m0 0l-18 12 36 18-36 18 36 18-18 12v18" fill="none" stroke="#1d143e" stroke-width="5"/><text x="625" y="390" class="small">Fixed resistor</text><text x="575" y="435" text-anchor="middle" class="small">A0 reads midpoint</text>
+<path d="M710 365h105" class="wire"/><rect x="830" y="275" width="250" height="180" rx="18" fill="#1d143e"/><rect x="865" y="315" width="180" height="96" rx="12" fill="#fff"/><text x="955" y="353" text-anchor="middle" class="label">Arduino</text><text x="955" y="385" text-anchor="middle" class="body">Analog input A0</text><text x="955" y="435" text-anchor="middle" fill="#fff" style="font-size:17px">ADC counts</text>
+<text x="600" y="535" text-anchor="middle" class="body">Measure voltage • observe raw readings • calibrate at the real location</text>
+
+<text x="64" y="638" class="small">LET’S FLY TOGETHER  •  Original Vayuyaan illustration</text>
+</svg>
