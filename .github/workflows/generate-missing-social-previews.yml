@@ -6,6 +6,8 @@ on:
     paths:
       - 'arduino-096-inch-oled-i2c-wiring-code/index.html'
       - 'assets/arduino-096-oled-featured.svg'
+      - 'rc522-rfid-reader-troubleshooting-arduino/index.html'
+      - 'assets/rc522-rfid-troubleshooting-featured.svg'
       - 'dht11-humidity-sensor-arduino-wiring-code/index.html'
       - 'assets/dht11-humidity-sensor-featured.svg'
       - 'breadboard-wiring-mistakes-and-testing/index.html'
@@ -45,6 +47,7 @@ jobs:
               ("assets/arduino-push-button-input-pullup-debounce-featured.svg", "assets/social/arduino-push-button-input-pullup-debounce.jpg", "Arduino Push Button", "INPUT_PULLUP • Wiring • Debouncing", "Arduino push button INPUT_PULLUP wiring guide. Original Vayuyaan illustration."),
               ("assets/dht11-humidity-sensor-featured.svg", "assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg", "DHT11 with Arduino", "Humidity • Temperature • Wiring & Code", "DHT11 Arduino wiring, code and troubleshooting guide. Original Vayuyaan illustration."),
               ("assets/arduino-096-oled-featured.svg", "assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg", "0.96-Inch OLED with Arduino", "I2C Wiring • Address • SSD1306 Code", "0.96-inch OLED with Arduino Uno: I2C wiring, address and code. Original Vayuyaan illustration."),
+              ("assets/rc522-rfid-troubleshooting-featured.svg", "assets/social/rc522-rfid-reader-troubleshooting-arduino.jpg", "RC522 RFID Reader Troubleshooting", "SPI Wiring • 3.3V Logic • Card Detection", "RC522 RFID reader troubleshooting with Arduino: SPI wiring, 3.3V logic and card detection. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
