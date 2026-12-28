@@ -7,10 +7,14 @@ on:
   push:
     branches:
       - main
-    # New content is committed atomically with its sitemap entry. Generated
-    # social-card commits do not run a second validation job.
+    # Validate every change that can affect published pages, metadata or assets.
     paths:
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - 'assets/**'
       - 'sitemap.xml'
+      - 'robots.txt'
       - 'scripts/check_site.py'
       - '.github/workflows/**'
   workflow_dispatch:
