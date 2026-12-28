@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC522 RFID Reader Troubleshooting with Arduino: SPI Wiring &amp; Fixes | Vayuyaan</title>
+<meta name="description" content="Fix an RC522 RFID reader that will not detect cards. Check Arduino Uno SPI wiring, 3.3V power, logic levels, MFRC522 library setup and UID-read faults.">
+<meta name="excerpt" content="A focused troubleshooting guide for MFRC522 RC522 RFID modules: safe 3.3V interfacing, Arduino Uno SPI pin checks, reader self-test, compatible tags and UID-read diagnostics.">
+<meta name="keywords" content="RC522 RFID reader troubleshooting, MFRC522 Arduino not detecting card, RC522 Arduino SPI wiring, RFID reader not reading card, MFRC522 3.3V, RC522 UID code, Arduino RFID module">
+<meta name="author" content="Vayuyaan Editorial Team"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="RC522 RFID Reader Troubleshooting with Arduino: SPI Wiring &amp; Fixes">
+<meta property="og:description" content="Diagnose RC522 card-detection failures with a safe 3.3V setup, Uno SPI pin checks, reader self-test and compatible-tag checks.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/rc522-rfid-troubleshooting-featured.svg"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:alt" content="RC522 RFID reader, Arduino Uno and contactless card troubleshooting illustration.">
+<meta property="article:published_time" content="2026-08-19T11:15:00+05:30"><meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RC522 RFID Reader Troubleshooting with Arduino">
+<meta name="twitter:description" content="SPI wiring, 3.3V logic, compatible cards and MFRC522 diagnostic steps."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/rc522-rfid-troubleshooting-featured.svg">
+<link rel="stylesheet" href="../style.css?v=20261228">
+<style>
+.article-hero{max-width:1000px;margin:auto;padding:56px 28px 35px}.article-hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.07;letter-spacing:-.045em;margin:14px 0}.article-hero p{max-width:830px;font-size:1.08rem;line-height:1.75;color:#56636e}.article-meta{font-size:.82rem;color:#7b8790;margin-top:14px}
+.article-layout{max-width:1180px;margin:auto;padding:0 28px 76px;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:44px;align-items:start}.article-content{min-width:0;color:#35424c;line-height:1.8}.article-content h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:40px 0 12px;color:#1d143e;scroll-margin-top:90px}.article-content h3{font-size:1.14rem;margin:24px 0 8px;color:#1d143e}.article-content p{margin:0 0 16px}.article-content ul,.article-content ol{padding-left:24px}.article-content li{margin:0 0 8px}.article-content a{color:#765500;text-underline-offset:3px}.toc{position:sticky;top:105px;border:1px solid #e2e7eb;border-radius:12px;padding:17px;background:#fff}.toc b{display:block;margin-bottom:9px;color:#1d143e}.toc a{display:block;font-size:.83rem;padding:5px 0;color:#586570;text-decoration:none}.figure{margin:24px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:13px;background:#f8fafb}.figure img{display:block;width:100%;height:auto;border-radius:8px}.figure figcaption{font-size:.82rem;color:#6d7982;padding:9px 4px 2px;line-height:1.55}.note{padding:17px 19px;background:#fff8e3;border-left:4px solid #fb9320;border-radius:0 9px 9px 0;margin:20px 0}.warning{padding:17px 19px;background:#fff2ed;border:1px solid #efcfc4;border-radius:10px;margin:20px 0}.table-wrap{overflow-x:auto;margin:18px 0}.article-content table{width:100%;border-collapse:collapse;min-width:540px}.article-content th,.article-content td{border:1px solid #dfe5e9;padding:10px 12px;text-align:left;vertical-align:top;font-size:.9rem}.article-content th{background:#f2f5f7}.article-content pre{overflow-x:auto;background:#121a20;color:#f1f5f7;padding:18px;border-radius:10px;font:.82rem/1.65 ui-monospace,Consolas,monospace;white-space:pre}.article-content code{font-family:ui-monospace,Consolas,monospace}.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.related a{display:block;padding:16px;border:1px solid #e1e6e9;border-radius:10px;text-decoration:none;background:#fff}.related strong{display:block;color:#1d143e;margin-bottom:5px}.related span{font-size:.88rem;color:#5f6c76}
+@media(max-width:800px){.article-layout{grid-template-columns:1fr;gap:18px}.toc{position:static;order:-1}.related{grid-template-columns:1fr}}@media(max-width:560px){.article-hero{padding:38px 20px 24px}.article-layout{padding:0 18px 55px}.article-hero h1{font-size:2.25rem}.article-content{font-size:.94rem;line-height:1.7}.article-content pre{font-size:.76rem;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/"},"headline":"RC522 RFID Reader Troubleshooting with Arduino: SPI Wiring and Fixes","description":"Troubleshoot an MFRC522 RC522 RFID reader that does not detect cards by checking safe 3.3V interfacing, Arduino Uno SPI wiring, library setup and compatible tags.","datePublished":"2026-08-19T11:15:00+05:30","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","articleSection":["Arduino","RFID","Electronics troubleshooting"],"image":"https://vayuyaan13.github.io/vayuyaan/assets/rc522-rfid-troubleshooting-featured.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Arduino","item":"https://vayuyaan13.github.io/vayuyaan/arduino/"},{"@type":"ListItem","position":3,"name":"RC522 RFID Reader Troubleshooting","item":"https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/"}]}]}
+</script></head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav"><a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="navlinks"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/" aria-current="page">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a></div></nav></header>
+<main id="main-content"><section class="article-hero"><div class="eyebrow">ARDUINO • RFID TROUBLESHOOTING</div><h1>RC522 RFID Reader Not Detecting Cards? SPI Wiring, 3.3V Checks and Fixes</h1><p>When an MFRC522-based RC522 module powers up but does not read a tag, the cause is often a pin mismatch, an unstable 3.3V supply, unsafe logic-level wiring or an incompatible card. Work through the checks in order instead of changing several things at once.</p><div class="article-meta">By Vayuyaan Editorial Team · Published 19 August 2026, 11:15 AM IST · Updated 28 December 2026</div></section>
+<div class="article-layout"><article class="article-content">
+<figure class="figure"><img src="../assets/rc522-rfid-troubleshooting-featured.svg" alt="Illustration of an MFRC522 RC522 RFID reader, Arduino Uno and contactless card for a troubleshooting guide." title="RC522 RFID reader troubleshooting with Arduino" width="1200" height="630"><figcaption>Start with the reader's supply and SPI connection before investigating the card or sketch.</figcaption></figure>
+<p>The RC522 is a popular low-cost reader built around NXP's MFRC522 chip. It communicates with a microcontroller over SPI and reads compatible 13.56 MHz contactless tags. If you are selecting a module before troubleshooting, see the <a href="https://vayuyaan.com/shop/electronic-modules/rfid-sensor-module-rc522-for-secure-and-efficient-card-reading/">RC522 RFID reader module</a> listing for the hardware reference. This guide focuses on diagnosing a reader that is already in your project.</p>
+<div class="warning"><strong>Voltage warning:</strong> The MFRC522 IC operates from a 3.3V-class supply and its signal pins are not 5V tolerant. An Arduino Uno R3 uses 5V logic. Do not assume that a small RC522 breakout board includes level shifting just because it has a 3.3V regulator. Check its schematic or use suitable level shifting on signals driven from the Uno.</div>
+<h2 id="symptoms">1. Identify the failure before changing the wiring</h2>
+<p>Different symptoms point to different parts of the circuit. First note what the Serial Monitor shows and whether the reader's power indicator is on.</p>
+<div class="table-wrap"><table><thead><tr><th>What you observe</th><th>Likely area to check</th></tr></thead><tbody>
+<tr><td>Sketch will not compile</td><td>Library installation, library name or duplicate library versions.</td></tr>
+<tr><td>Reader version reports 0x00 or 0xFF</td><td>Power, ground, SPI pin mapping, reset or chip-select wiring.</td></tr>
+<tr><td>Reader responds, but no card is detected</td><td>Tag compatibility, card position, antenna alignment or RF interference.</td></tr>
+<tr><td>Card is detected intermittently</td><td>Supply stability, loose wires, long jumper leads or marginal logic levels.</td></tr>
+<tr><td>UID appears, but later authentication fails</td><td>Card type, sector keys or unsupported card features; this is not the same as a wiring failure.</td></tr>
+</tbody></table></div>
+<h2 id="power">2. Check the 3.3V supply and common ground first</h2>
+<ul><li>Disconnect USB and every external supply before moving wires.</li><li>Connect the module's 3.3V pin to a regulated 3.3V source that can supply the module's peak demand. Do not connect it to the Uno's 5V pin.</li><li>Connect RC522 GND and Arduino GND together so both circuits share a reference.</li><li>Check the module label and board documentation. Breakout layouts vary; a pin marked 3.3V is not permission to feed 5V.</li><li>Keep the reader close to the Arduino while diagnosing. Long jumper wires can make SPI signals less reliable.</li></ul>
+<p>The MFRC522 datasheet specifies a 2.5V to 3.3V supply range for the chip. The exact current capability and regulator arrangement of a breakout board depend on its design, so do not assume every clone is identical.</p>
+<h2 id="wiring">3. Verify the Arduino Uno SPI pin mapping</h2>
+<p>For a classic Arduino Uno R3, the commonly used hardware SPI connections are shown below. The RC522 pin labelled <strong>SDA</strong> is normally used as the SPI slave-select (SS or chip-select) line in this setup; it is not the Uno's I2C SDA connection.</p>
+<figure class="figure"><img src="../assets/rc522-arduino-uno-spi-wiring.svg" alt="RC522 to Arduino Uno R3 wiring diagram showing SDA or SS to D10, SCK to D13, MOSI to D11, MISO to D12, RST to D9, ground and 3.3V, with logic-level shifting." title="RC522 Arduino Uno SPI wiring and voltage-level notes" width="1200" height="720"><figcaption>Typical Uno R3 mapping. The four Uno-to-reader control/data lines should be shifted to 3.3V unless the exact breakout board provides verified level conversion.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>RC522 pin</th><th>Arduino Uno R3</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>SDA / SS</td><td>D10</td><td>SPI chip select</td></tr><tr><td>SCK</td><td>D13</td><td>SPI clock</td></tr><tr><td>MOSI</td><td>D11</td><td>Data from Uno to reader</td></tr><tr><td>MISO</td><td>D12</td><td>Data from reader to Uno</td></tr><tr><td>RST</td><td>D9</td><td>Reader reset</td></tr><tr><td>IRQ</td><td>Not connected</td><td>Not needed for the polling example</td></tr><tr><td>GND</td><td>GND</td><td>Shared ground</td></tr><tr><td>3.3V</td><td>Regulated 3.3V</td><td>Reader supply</td></tr></tbody></table></div>
+<p>For a 5V Uno, use level shifting on signals driven by the Uno into the RC522: SS, SCK, MOSI and RST. MISO travels in the opposite direction. A 3.3V HIGH is generally read as HIGH by a 5V ATmega328P input, but check the electrical specifications of your exact board and interface. The <a href="https://github.com/MajenkoLibraries/MFRC522">MFRC522 library pin-layout reference</a> lists the common Uno SPI mapping. Other Arduino boards use different pins.</p>
+<h2 id="library">4. Install the library and run a reader check</h2>
+<p>In Arduino IDE, open Library Manager and search for <strong>MFRC522</strong>. Install a compatible library and include <code>SPI.h</code> and <code>MFRC522.h</code> in the sketch. Avoid keeping multiple conflicting copies of the same library in your sketchbook libraries folder.</p>
+<p>Use the library's included <code>DumpInfo</code> or self-test example before writing your own application. The diagnostic example helps separate a reader communication problem from an error in your project code. Select the correct Uno board and serial port, upload, then open Serial Monitor at the baud rate specified by that example.</p>
+<pre><code>#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+
+#define SS_PIN 10
+#define RST_PIN 9
+
+MFRC522 reader(SS_PIN, RST_PIN);
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  reader.PCD_Init();
+  delay(4);
+
+  Serial.println(F("RC522 reader check"));
+  reader.PCD_DumpVersionToSerial();
+}
+
+void loop() {
+  // Keep this test simple. Add card-reading code
+  // only after the reader responds correctly.
+}</code></pre>
+<p>A version value of 0x00 or 0xFF is a clue that the controller is not communicating as expected; it is not a definitive diagnosis on its own. Recheck supply, ground, SS, SCK, MOSI, MISO and RST, then inspect the module and jumper connections. Some clone boards return different version values, so compare with the library's own example notes rather than assuming one specific value is required.</p>
+<h2 id="card">5. Confirm the card or tag is compatible</h2>
+<p>The MFRC522 reader is designed for 13.56 MHz ISO/IEC 14443 Type A communication, commonly used by MIFARE Classic and some NTAG-family tags. A tag that looks similar may use a different frequency or protocol and will not necessarily work. A 125 kHz proximity key fob, for example, is not interchangeable with a 13.56 MHz Type A tag.</p>
+<ul><li>Test with a known-compatible 13.56 MHz Type A card or tag.</li><li>Hold it close to the antenna area, centred over the reader coil.</li><li>Try the other face of the card and keep metal objects away from the antenna during testing.</li><li>Remove other nearby RFID readers while isolating the problem.</li><li>Do not assume every smartphone NFC feature or contactless bank card can be read by this module.</li></ul>
+<h2 id="uid">6. Use a minimal UID-read sketch</h2>
+<p>Once the reader check succeeds, try a minimal card-presence and UID example. This reads the identifier exposed by the tag; it does not authenticate the tag or make it a secure access credential.</p>
+<pre><code>#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+
+#define SS_PIN 10
+#define RST_PIN 9
+
+MFRC522 reader(SS_PIN, RST_PIN);
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  reader.PCD_Init();
+  delay(4);
+  Serial.println(F("Tap a compatible RFID tag"));
+}
+
+void loop() {
+  if (!reader.PICC_IsNewCardPresent()) return;
+  if (!reader.PICC_ReadCardSerial()) return;
+
+  Serial.print(F("UID:"));
+  for (byte i = 0; i &lt; reader.uid.size; i++) {
+    Serial.print(reader.uid.uidByte[i] &lt; 0x10 ? " 0" : " ");
+    Serial.print(reader.uid.uidByte[i], HEX);
+  }
+  Serial.println();
+
+  reader.PICC_HaltA();
+  reader.PCD_StopCrypto1();
+}</code></pre>
+<p>Open Serial Monitor at 9600 baud and present one compatible tag at a time. If the reader self-test works but this sketch does not detect a tag, return to the card compatibility, antenna position and RF environment checks.</p>
+<h2 id="diagnose">7. Troubleshoot by symptom</h2>
+<figure class="figure"><img src="../assets/rc522-rfid-troubleshooting-flow.svg" alt="RC522 troubleshooting flow: check 3.3V and shared ground, verify SPI pins and level shifting, run the reader self-test, then test a compatible 13.56 MHz Type A tag." title="RC522 RFID reader diagnostic sequence" width="1200" height="660"><figcaption>Change one variable at a time and repeat the reader test after each correction.</figcaption></figure>
+<h3>Reader version is missing or inconsistent</h3><p>Check that the selected SS pin in the sketch matches the wire, that RST is connected to the configured reset pin, and that the hardware SPI lines are on the correct Uno pins. Confirm the level shifter direction and common ground. Try short wires and a stable supply.</p>
+<h3>Reader responds but never detects a card</h3><p>Use a known-compatible Type A tag. Move it slowly over the antenna coil, keep metal away and test with the card flat against the reader. Verify the module is not placed directly on a metal surface.</p>
+<h3>It works only sometimes</h3><p>Inspect loose Dupont leads, breadboard contacts and supply droop. Keep SPI wires short, avoid routing them alongside noisy motor wires and test without other SPI devices connected. If another SPI device is present, give each device its own chip-select pin and keep inactive devices deselected.</p>
+<h3>The UID prints but the application rejects the tag</h3><p>That is now an application or tag-compatibility issue rather than a basic SPI connection fault. Check whether your application expects a particular card type, data format or authentication procedure.</p>
+<h2 id="security">8. Important security limitation</h2>
+<div class="warning"><strong>Do not use a UID-only RC522 project as a secure door lock, payment system or access-control mechanism.</strong> UID values can be copied or changed on some cards, and the legacy Crypto1 security used by MIFARE Classic has known weaknesses. A successful UID read proves only that the reader obtained an identifier; it does not prove that a card is genuine or authorised.</div>
+<p>For security-sensitive applications, choose a modern credential and reader platform with an appropriate authentication protocol, key management and a threat model reviewed by a qualified designer. Keep this beginner module for learning and non-sensitive demonstrations.</p>
+<h2 id="next">9. Before you replace the module</h2>
+<ol><li>Confirm the exact breakout-board pin labels and its voltage requirements.</li><li>Measure the supply at the reader while it is operating, not only at the regulator output.</li><li>Verify the Uno pin map and logic-level conversion.</li><li>Run the library's reader diagnostic example.</li><li>Test a known-compatible 13.56 MHz Type A tag.</li><li>Only then consider a damaged antenna, connector or reader board.</li></ol>
+<p>For a wider introduction to Arduino boards and practical interfaces, continue with the <a href="../arduino/">Arduino guides and beginner projects</a>. Use the manufacturer documentation and library examples when adapting the wiring to a different microcontroller.</p>
+<h2 id="references">Technical references</h2>
+<ul><li><a href="https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf">NXP MFRC522 datasheet</a> — chip supply limits, interfaces and RF protocol support.</li><li><a href="https://github.com/MajenkoLibraries/MFRC522">MFRC522 Arduino library documentation</a> — example use and board pin layouts.</li><li><a href="https://github.com/miguelbalboa/rfid">Miguel Balboa RFID library repository</a> — library status, supported card families and limitations.</li></ul>
+<p>This guide is a wiring and software diagnostic reference. Module clones differ, so confirm the board schematic and electrical limits before connecting power. No claim of physical testing is made for your specific module.</p>
+</article>
+<aside class="toc"><b>On this page</b><a href="#symptoms">Identify the failure</a><a href="#power">3.3V and ground</a><a href="#wiring">Uno SPI wiring</a><a href="#library">Library and reader check</a><a href="#card">Card compatibility</a><a href="#uid">UID-read sketch</a><a href="#diagnose">Troubleshooting</a><a href="#security">Security limits</a><a href="#references">References</a></aside>
+</div></main>
+<footer class="site-footer"><div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan" width="260" height="72"></a><p>Practical electronics, Arduino and robotics learning resources from Vayuyaan.</p></div><div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a></div><div class="footer-column"><h2>Resources</h2><a href="../motor-drivers/">Motor Drivers</a><a href="../arduino-096-inch-oled-i2c-wiring-code/">0.96-inch OLED with Arduino</a><a href="../arduino-5v-relay-module-wiring-control/">Arduino 5V relay guide</a></div><div class="footer-column"><h2>About</h2><a href="../write-for-us/">Write for Us</a><a href="../">Learning hub home</a></div></footer>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu');};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus();}});})();</script></body></html>
