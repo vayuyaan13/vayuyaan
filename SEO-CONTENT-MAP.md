@@ -368,3 +368,37 @@ The workbook also lists a Medium DHT11 overview and a WordPress Arduino weather-
 - Visible byline and structured `datePublished` are set to 20 July 2026, 11:15 AM IST as requested. GitHub does not provide a native backdated publication timestamp through the normal Pages workflow; repository commits and deployment are dated 29 December 2026.
 - Technical references: Analog Devices/Maxim DS18B20 datasheet, Arduino 1-Wire documentation, Paul Stoffregen OneWire library and Miles Burton DallasTemperature library. The article distinguishes chip specifications from the performance and sealing rating of a particular probe assembly. No physical testing is claimed.
 - Windsor.ai: Search Console was available; GA4 engagement data was not retrieved for this run.
+
+
+## Full internal-link and site-integrity review (29 December 2026)
+
+Scope: all 46 HTML files in this GitHub Pages repository. The main `vayuyaan.com` website was not opened, crawled, audited or changed.
+
+### Contextual internal links added or improved
+
+- Arduino learning hub → DC water-pump wiring and control guide.
+- Automatic plant-watering project ↔ DC water-pump wiring and control guide; pump guide also links to the 5V relay safety guide.
+- Arduino Uno analog/digital sensor guide → MQ-3 analog gas-sensor implementation.
+- Arduino Uno sensor-interfacing guide → MQ-3 implementation, alongside its existing DHT11, HC-SR04 and DS18B20 paths.
+- MQ-3 guide → analog/digital sensor explanation and sensor learning hub.
+- Existing DS18B20 paths retained across the Arduino hub, sensor hub, sensor-interfacing guide, DHT11 guide and BMP280 guide.
+
+Anchors describe the destination and its practical purpose. Links were added only where the destination supports the reader's next task; no generic exact-match link blocks were added.
+
+### Site-integrity repairs
+
+- Replaced the MQ-3 page's broken `../script.js` reference with an inline responsive navigation controller; Escape closes the menu and returns focus to its button.
+- Added the same Escape/focus behaviour to the Raspberry Pi 4 GPIO guide's mobile navigation.
+- Corrected the MQ-3 page's social preview metadata to use its own JPEG and matching Open Graph/X image values.
+- Added complete 1200×630 JPEG social metadata to the HC-SR501 PIR guide.
+- Replaced the Raspberry Pi guide's SVG social preview metadata with a JPEG.
+- Replaced the A2212 guide's accidentally shared homepage social image with its own unique preview.
+- Extended the social-preview workflow to generate the missing unique previews.
+- Extended the site checker to validate same-page fragment links as well as cross-page anchors.
+- Refreshed sitemap `lastmod` values for pages changed during this review.
+
+### Validation result
+
+GitHub Actions site check passed on 29 December 2026: **46 HTML files, 43 indexable pages and 43 sitemap URLs**. Metadata, canonical URLs, JSON-LD and local links/fragments passed. The GitHub Pages deployment and social-preview workflow also completed successfully.
+
+This automated validation checks repository-local links and fragment targets. It does not claim that every third-party or main-site external URL was live-tested. Main-site URLs were left untouched under the existing access restriction.
