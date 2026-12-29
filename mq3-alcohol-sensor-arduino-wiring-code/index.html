@@ -33,7 +33,7 @@
 <figure class="figure"><img src="../assets/mq3-alcohol-sensor-arduino-featured.svg" alt="Original diagram showing an MQ-3 alcohol gas sensor module connected to an Arduino Uno for an analog demonstration" title="MQ-3 alcohol sensor with Arduino" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Concept illustration of an MQ-3 module connected to an Arduino analog input. It is a learning setup, not a certified breathalyser.</figcaption></figure>
 <div class="content">
 <p>If you search for an MQ-3 sensor Arduino project, most examples show a sensor module connected to an analog input and a threshold printed to the Serial Monitor. That is a useful way to learn analog sensing, but it is important to understand what the circuit actually measures. The MQ-3 responds to alcohol vapour in its environment; it does not directly identify a person's blood-alcohol level or provide a legally valid breath test.</p>
-<p>The cleaned Vayuyaan reference list includes an <a href="https://vayuyaan.com/shop/sensor/mq3-sensor-alcohol-detector-gas-sensor-module/">MQ-3 alcohol detector gas sensor module</a>. Confirm the exact board layout and specifications of the module you have before applying power, because breakout boards can differ.</p>
+<p>For this example, use an <a href="https://vayuyaan.com/shop/sensor/mq3-sensor-alcohol-detector-gas-sensor-module/">MQ-3 alcohol detector gas sensor module</a>. Confirm the exact board layout and specifications of the module you have before applying power, because breakout boards can differ.</p>
 <div class="callout"><strong>Important limitation:</strong> Use this project for electronics learning and controlled gas-sensing demonstrations only. Do not use an MQ-3 module, Arduino sketch or threshold value to decide whether someone can drive, operate machinery or is legally intoxicated. Consumer and DIY MQ-3 circuits are not certified breathalysers.</div>
 
 <h2 id="what-is">1. What is the MQ-3 sensor?</h2>
@@ -60,7 +60,7 @@
 <tr><td>DO</td><td>Not connected</td><td>Optional threshold output; unused in this example.</td></tr>
 </tbody></table></div>
 <p>Before connecting AO to another microcontroller, check the module's maximum analog output voltage. A 5V-powered breakout may produce an output that is too high for a 3.3V-only ADC. Use a correctly calculated voltage divider or level-shifting circuit where required. Never assume a 3.3V board input is 5V tolerant.</p>
-<p>Power the module only from a supply that can handle its heater current. The MQ-3 datasheets specify a 5V heater supply and heater consumption that can approach 900mW, so avoid treating it like a low-current digital sensor.</p>
+<p>Power the module only from a supply that can handle its heater current. The MQ-3 datasheets specify a 5V heater supply and heater consumption that can approach 900mW, which corresponds to about 180 mA at 5 V for the heater alone. Allow additional current for the breakout circuitry and Arduino; never power the heater from a GPIO pin.</p>
 
 <h2 id="code">4. Arduino code to read the MQ-3 analog output</h2>
 <p>The first test should simply print the raw ADC value. It helps confirm that the module is powered and that the AO signal reaches A0. It does not calculate parts per million or alcohol concentration.</p>
@@ -81,7 +81,7 @@ void loop() {
 <p>Upload the sketch, open Serial Monitor and select 9600 baud. On a typical 10-bit Arduino Uno ADC, the reading ranges from 0 to 1023. The exact value depends on the sensor, module circuit, supply, environment and ADC reference voltage. Do not copy another project's threshold and assume it will work on your module.</p>
 
 <h2 id="warmup">5. Warm-up and baseline readings</h2>
-<p>The MQ-3 uses an internal heater to bring the sensing material to its operating condition. A cold-start reading is not a stable baseline. Follow the warm-up and conditioning guidance for the exact sensor version you purchased. The Winsen MQ-3B documentation specifies a preheat time exceeding 48 hours under its standard test conditions; other MQ-3 documentation may state different conditioning guidance.</p>
+<p>The MQ-3 uses an internal heater to bring the sensing material to its operating condition. A cold-start reading is not a stable baseline. Initial conditioning and the stabilization needed after subsequent power cycles are distinct; follow the exact sensor documentation for both. Follow the warm-up and conditioning guidance for the exact sensor version you purchased. The Winsen MQ-3B documentation specifies a preheat time exceeding 48 hours under its standard test conditions; other MQ-3 documentation may state different conditioning guidance.</p>
 <ol>
 <li>Place the sensor in a clean, ventilated area away from alcohol vapour, smoke, solvents and direct airflow.</li>
 <li>Power it using the specified heater and circuit voltages.</li>
@@ -127,7 +127,8 @@ void loop() {
 <h3>Can I use the MQ-3 with ESP32?</h3>
 <p>Only after checking the module's analog output voltage. ESP32 GPIO inputs are 3.3V-class and should not receive a 5V signal. Use a suitable divider or level-shifting arrangement and confirm the exact ESP32 board's ADC requirements.</p>
 
-<p>To understand how Arduino reads analog and digital sensor outputs, see the <a href="../arduino-uno-r3-analog-vs-digital-sensors/">Arduino Uno analog vs digital sensor guide</a>. You can also browse the <a href="../sensors/">sensor learning hub</a> for other module-specific wiring and testing guides.</p>\n<div class="sources"><strong>Technical references</strong><ul>
+<p>For additional module setup guidance, see the <a href="https://vayuyaan.wordpress.com/2026/04/07/mq3-alcohol-sensor-arduino-wiring-code-calibration/">MQ-3 wiring and calibration guide</a>. If the Arduino resets when the heater starts, review the <a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power supply guide</a>.</p>
+<div class="sources"><strong>Technical references</strong><ul>
 <li><a href="https://www.winsen-sensor.com/product/mq-3b.html">Winsen MQ-3B product specifications</a> — heater, test conditions and conditioning guidance.</li>
 <li><a href="https://download.mikroe.com/documents/datasheets/MQ-3_datasheet.pdf">MQ-3 sensor datasheet (PDF)</a> — sensing element, standard test circuit and technical parameters.</li>
 <li><a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/">Arduino analogRead() reference</a> — analog input readings.</li>
