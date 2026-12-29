@@ -18,6 +18,8 @@ on:
       - 'assets/breadboard-wiring-mistakes-featured.svg'
       - 'assets/bo-motor-arduino-featured.svg'
       - 'assets/arduino-push-button-input-pullup-debounce-featured.svg'
+      - 'ds18b20-arduino-waterproof-temperature-sensor/index.html'
+      - 'assets/ds18b20-arduino-featured.svg'
   workflow_dispatch:
 
 permissions:
@@ -51,6 +53,7 @@ jobs:
               ("assets/arduino-096-oled-featured.svg", "assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg", "0.96-Inch OLED with Arduino", "I2C Wiring • Address • SSD1306 Code", "0.96-inch OLED with Arduino Uno: I2C wiring, address and code. Original Vayuyaan illustration."),
               ("assets/rc522-rfid-troubleshooting-featured.svg", "assets/social/rc522-rfid-reader-troubleshooting-arduino.jpg", "RC522 RFID Reader Troubleshooting", "SPI Wiring • 3.3V Logic • Card Detection", "RC522 RFID reader troubleshooting with Arduino: SPI wiring, 3.3V logic and card detection. Original Vayuyaan illustration."),
               ("assets/lm2596-buck-converter-featured.svg", "assets/social/lm2596-buck-converter-wiring-voltage-adjustment.jpg", "LM2596 Buck Converter", "Wiring • Voltage Adjustment • Testing", "LM2596 buck converter wiring, voltage adjustment and multimeter testing guide. Original Vayuyaan illustration."),
+              ("assets/ds18b20-arduino-featured.svg", "assets/social/ds18b20-arduino-waterproof-temperature-sensor.jpg", "DS18B20 with Arduino", "Waterproof Probe • 1-Wire • Temperature Code", "DS18B20 waterproof temperature probe with Arduino: wiring, code and troubleshooting. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
