@@ -93,7 +93,7 @@
 <p>The sketch uses the built-in <code>SoftwareSerial</code> library to keep the Uno's hardware serial port free for USB communication with the Serial Monitor. This lets the GPS module use D4 and D3 while the monitor remains available on the USB connection.</p>
 
 <h2 id="code">Arduino code for NEO-6M GPS latitude and longitude</h2>
-<p>This example reads NMEA characters from the GPS receiver and prints a new location when the parser receives an updated position. It also reports the satellite count when that field is available.</p>
+<p>This example reads NMEA characters from the GPS receiver and prints a new location when the parser receives an updated position. It also reports altitude, speed and satellite count when those values are valid and have been updated in the last two seconds, avoiding stale readings after reception problems.</p>
 <pre><code>#include &lt;TinyGPSPlus.h&gt;
 #include &lt;SoftwareSerial.h&gt;
 
@@ -119,24 +119,24 @@ void loop() {
     gps.encode(gpsSerial.read());
   }
 
-  if (gps.location.isUpdated()) {
+  if (gps.location.isUpdated() &amp;&amp; gps.location.isValid()) {
     Serial.print(F("Latitude: "));
     Serial.println(gps.location.lat(), 6);
 
     Serial.print(F("Longitude: "));
     Serial.println(gps.location.lng(), 6);
 
-    if (gps.altitude.isValid()) {
+    if (gps.altitude.isValid() &amp;&amp; gps.altitude.age() &lt; 2000) {
       Serial.print(F("Altitude (m): "));
       Serial.println(gps.altitude.meters(), 1);
     }
 
-    if (gps.speed.isValid()) {
+    if (gps.speed.isValid() &amp;&amp; gps.speed.age() &lt; 2000) {
       Serial.print(F("Speed (km/h): "));
       Serial.println(gps.speed.kmph(), 1);
     }
 
-    if (gps.satellites.isValid()) {
+    if (gps.satellites.isValid() &amp;&amp; gps.satellites.age() &lt; 2000) {
       Serial.print(F("Satellites: "));
       Serial.println(gps.satellites.value());
     }
@@ -168,7 +168,7 @@ void loop() {
 <h3>2. Random symbols or unreadable characters</h3>
 <p>The serial baud rates do not match. Try the module's documented default, commonly 9600 baud on NEO-6M breakout boards, then confirm the setting for your particular board. Also make sure the Serial Monitor is set to 115200 for this sketch.</p>
 <h3>3. NMEA data appears, but latitude and longitude stay blank</h3>
-<p>The receiver may not have a valid satellite fix yet. Move outdoors, give the antenna a clear view and wait. The parser only prints coordinates after <code>gps.location.isUpdated()</code> becomes true.</p>
+<p>The receiver may not have a valid satellite fix yet. Move outdoors, give the antenna a clear view and wait. The sketch prints coordinates only when the location has a valid, new update. To distinguish serial traffic from a usable fix, check TinyGPSPlus diagnostic counters such as <code>charsProcessed()</code> and <code>passedChecksum()</code>; characters alone do not prove a valid NMEA sentence.</p>
 <h3>4. The module repeatedly resets or disconnects</h3>
 <p>Check the supply voltage and available current for the breakout board. Avoid powering the module from an unsuitable pin or a weak supply. Confirm that the board's regulator is present before using a 5V input.</p>
 <h3>5. The Arduino uploads code but the GPS stops responding</h3>
@@ -189,12 +189,12 @@ void loop() {
 <h2>Related Arduino and sensor guides</h2>
 <div class="related">
 <a href="../arduino-uno-sensor-interfacing/"><strong>Arduino Uno Sensor Interfacing</strong><span>Understand Uno input pins, sensor signals and practical wiring checks.</span></a>
-<a href="../usb-to-uart-converter-pinout-wiring-loopback-test/"><strong>USB-to-UART Converter Guide</strong><span>Identify serial pins and test a UART adapter before debugging a module.</span></a>
+<a href="../arduino-uno-r3-power-supply-guide/"><strong>Arduino Uno Power Supply Guide</strong><span>Check power options and current limits when a GPS module resets.</span></a>
 <a href="../sensors/"><strong>Sensor Guides</strong><span>Browse Arduino sensor wiring, measurement and troubleshooting tutorials.</span></a>
 <a href="../arduino/"><strong>Arduino Guides</strong><span>Explore beginner setup, interfacing and project tutorials.</span></a>
 </div>
 
-<div class="note"><strong>Explore the module:</strong> If you need the hardware for a location-tracking project, see the <a href="https://vayuyaan.com/shop/electronic-modules/neo-6m-gps-module-geographic-positioning-system-with-eprom/">NEO-6M GPS module listing</a>. For the board and pin basics used in this tutorial, read the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 beginner guide</a>.</div>
+<div class="note"><strong>Explore the module:</strong> If you need the hardware for a location-tracking project, see the <a href="https://vayuyaan.com/shop/electronic-modules/neo-6m-gps-module-geographic-positioning-system-with-eprom/">NEO-6M GPS module listing</a>. For another explanation of UART setup, satellite fix and troubleshooting, read the <a href="https://vayuyaan.wordpress.com/2026/07/21/neo-6m-gps-module-arduino-wiring-code/">NEO-6M GPS wiring and first-fix guide</a>.</div>
 
 <div class="sources"><strong>Technical references</strong>
 <ul>

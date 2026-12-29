@@ -45,13 +45,13 @@
 <ol><li>Open Arduino IDE and choose <strong>Sketch → Include Library → Manage Libraries</strong>.</li><li>Search for <strong>RF24</strong> by TMRh20 and install it.</li><li>Keep the library's examples available; they are useful for checking radio connectivity before adapting your own code.</li></ol>
 <p>The library wraps the radio's SPI commands. Its reference documents <code>begin()</code>, <code>openWritingPipe()</code>, <code>openReadingPipe()</code>, <code>startListening()</code>, <code>stopListening()</code>, <code>available()</code> and <code>write()</code>. See the <a href="https://rf24.readthedocs.io/en/latest/classRF24.html">RF24 class reference</a> and the <a href="https://github.com/nRF24/RF24">RF24 source repository</a>.</p>
 <h2 id="transmitter">Transmitter sketch</h2>
-<p>Upload this sketch to the first Uno. It sends one integer every second and prints whether the radio reports a successful acknowledged transmission.</p>
+<p>Upload this sketch to the first Uno. It sends one unsigned 16-bit counter every second and prints whether the radio reports a successful acknowledged transmission.</p>
 <pre><code>#include &lt;SPI.h&gt;
 #include &lt;RF24.h&gt;
 
 RF24 radio(9, 10); // CE, CSN
 const byte address[6] = "NODE1";
-int counter = 0;
+uint16_t counter = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -64,6 +64,7 @@ void setup() {
   radio.setDataRate(RF24_1MBPS);
   radio.setChannel(76);
   radio.setAutoAck(true);
+  radio.setPayloadSize(sizeof(uint16_t));
   radio.openWritingPipe(address);
   radio.stopListening();
 }
@@ -87,7 +88,7 @@ void loop() {
 
 RF24 radio(9, 10); // CE, CSN
 const byte address[6] = "NODE1";
-int receivedValue = 0;
+uint16_t receivedValue = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -100,6 +101,7 @@ void setup() {
   radio.setDataRate(RF24_1MBPS);
   radio.setChannel(76);
   radio.setAutoAck(true);
+  radio.setPayloadSize(sizeof(uint16_t));
   radio.openReadingPipe(1, address);
   radio.startListening();
 }
@@ -111,19 +113,19 @@ void loop() {
     Serial.println(receivedValue);
   }
 }</code></pre>
-<div class="note"><strong>Keep the two sketches in sync.</strong> Both use channel 76, 1Mbps, the same five-byte address and automatic acknowledgement. If you change one of these settings on one node, make the corresponding change on the other.</div>
+<div class="note"><strong>Keep the two sketches in sync.</strong> Both use channel 76, 1Mbps, the same five-byte address, two-byte static payload and automatic acknowledgement. The unsigned counter wraps from 65535 to zero; this is expected. If you change one of these settings on one node, make the corresponding change on the other.</div>
 <h2 id="test">Test the two-node link</h2>
 <ol><li>Connect each radio to its own Arduino and check the supply polarity before powering either board.</li><li>Upload the receiver sketch first, open its Serial Monitor at 9600 baud, and leave the receiver powered.</li><li>Upload the transmitter sketch to the second Uno and open its Serial Monitor at 9600 baud.</li><li>Look for the counter to increase on the transmitter and the same values to appear on the receiver.</li><li>If the transmitter reports no acknowledgement, troubleshoot power and configuration before increasing transmit power.</li></ol>
 <p>A successful <code>radio.write()</code> result with auto-ack enabled indicates the receiver acknowledged the packet; it is not a guarantee that the application processed the value correctly. Add sequence numbers, range checks and a timeout in a real project.</p>
 <h2 id="troubleshooting">Common nRF24L01 problems</h2>
 <h3>radio.begin() returns false</h3><p>Check VCC and GND first, then CE and CSN, followed by SCK, MOSI and MISO. Confirm that the board's hardware SPI pins match the selected microcontroller. Try the library's connectivity example with short wires.</p>
-<h3>The transmitter sends but the receiver shows nothing</h3><p>Confirm that the receiver sketch is running and called <code>startListening()</code>. Check the address, channel, air data rate and payload format on both boards. Make sure both modules use the same radio family and compatible settings.</p>
+<h3>The transmitter sends but the receiver shows nothing</h3><p>Confirm that the receiver sketch is running and called <code>startListening()</code>. Check the address, channel, air data rate and payload size on both boards. Make sure both modules use the same radio family and compatible settings.</p>
 <h3>It works only when the boards are close together</h3><p>Inspect the 3.3V supply under load, add local decoupling, shorten the supply leads and move the radios away from noisy USB cables or other 2.4GHz equipment. Start with <code>RF24_PA_LOW</code> and test in an open area. PA/LNA modules may need a dedicated regulator.</p>
 <h3>Packets arrive intermittently</h3><p>Reduce the data rate to <code>RF24_250KBPS</code> on both nodes, try a different channel and check antenna orientation. Change one setting at a time so you can identify the cause. Lower data rates can improve receiver sensitivity, but do not guarantee a particular range.</p>
 <h2 id="limits">Range, compatibility and security limits</h2>
 <p>Do not rely on a quoted range from a module listing. Actual range depends on antenna design, module quality, output power, receiver sensitivity, interference, placement and regulatory limits. The small PCB-antenna board and PA/LNA antenna board are not interchangeable in their power needs or expected performance.</p>
 <p>The nRF24L01+ provides packet handling and CRC checks, not application-level security. Do not use an unprotected radio message as the sole basis for a safety-critical or access-control decision. For sensitive commands, design authentication, replay protection and encryption at the application layer, and define a safe state when communication is lost.</p>
-<p>For further Arduino wiring and project tutorials, visit the <a href="../arduino/">Arduino learning hub</a>. For hardware-specific details, use the <a href="https://www.sparkfun.com/datasheets/Wireless/Nordic/nRF24L01P_Product_Specification_1_0.pdf">Nordic nRF24L01+ specification</a> and the <a href="https://rf24.readthedocs.io/en/latest/classRF24.html">RF24 library reference</a>.</p>
+<p>For a second wiring and troubleshooting example, see the <a href="https://vayuyaan.wordpress.com/2026/06/02/nrf24l01-arduino-uno-wiring-code-troubleshooting/">nRF24L01 Arduino Uno setup guide</a>. If the radios reset during transmission, review the <a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power supply guide</a> before changing the RF settings.</p>
 <div class="related"><strong>Before powering up:</strong> confirm the module's printed pin order, connect VCC to a regulated 3.3V rail, share ground with the Arduino, and add a decoupling capacitor close to the radio. No measured range or physical hardware test is claimed in this guide.</div>
 </article></div></main>
 <footer class="site-footer mobile-reference-footer"><div class="footer-about"><a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan — Let’s fly together" width="394" height="109"></a><p>Practical electronics tutorials, Arduino and ESP32 projects, sensor guides and robotics ideas for makers and students.</p></div><div class="footer-accordion-grid"><section class="footer-group"><h2 class="footer-group-title">Arduino guides</h2><div class="footer-group-links"><a href="../arduino/">Arduino learning hub</a><a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing</a><a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power supply guide</a></div></section></div><div class="footer-bottom"><span>© Vayuyaan · Practical electronics and robotics learning</span><a href="../">Learning hub home</a></div></footer>
