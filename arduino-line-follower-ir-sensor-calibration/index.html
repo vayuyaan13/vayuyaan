@@ -259,7 +259,7 @@ bool isOnLine(int reading) {
 bool isOnLine(int reading) {
   return reading > LINE_THRESHOLD;
 }</code></pre>
-<p>Replace 520 with a threshold based on your own measurements. If the dark and light ranges overlap, choosing a midpoint will not solve the problem. Recheck sensor height, surface contrast, lighting and sensor condition.</p>
+<p>Replace 520 with a threshold based on your own measurements. If the dark and light ranges overlap, choosing a midpoint will not solve the problem. When the ranges are separated, a small hysteresis band around the threshold can prevent rapid switching near the boundary: use separate thresholds for entering and leaving the detected state, with both thresholds inside the measured gap. Reverse the comparison if the dark surface produces the lower reading. For the basic sensor connection, consult the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/ir-sensor-arduino-wiring-code">IR sensor Arduino wiring and troubleshooting guide</a>. Recheck sensor height, surface contrast, lighting and sensor condition.</p>
 
 <h2 id="potentiometer">5. Adjust the digital module's potentiometer</h2>
 <p>Many digital IR modules include a small potentiometer that changes the comparator threshold. If your board has one, adjust it slowly while observing the output indicator or the Arduino Serial Monitor.</p>
