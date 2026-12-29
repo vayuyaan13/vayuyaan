@@ -100,7 +100,7 @@
 
 <h2 id="voltage">GPIO voltage and current safety</h2>
 <p>Raspberry Pi 4 GPIO pins operate at 3.3V logic. They are <strong>not 5V tolerant</strong>. Applying 5V to a GPIO input can permanently damage the SoC, even if the connected module appears to work at first.</p>
-<ul><li>Never connect a 5V logic output directly to a GPIO pin.</li><li>Use a bidirectional level shifter for I2C when the peripheral's pull-ups are at 5V, or choose a 3.3V-compatible module.</li><li>For UART, use a 3.3V USB-to-serial adapter or a proper level translator.</li><li>Do not power motors, relays, pumps or high-current loads directly from GPIO.</li><li>Use a transistor, MOSFET or motor-driver board for loads, with a suitable external supply and a shared ground where the circuit requires it.</li><li>Check the total current drawn from the 3.3V rail and GPIO outputs against the official hardware limits.</li></ul>
+<ul><li>Never connect a 5V logic output directly to a GPIO pin.</li><li>Use a bidirectional level shifter for I2C when the peripheral's pull-ups are at 5V, or choose a 3.3V-compatible module.</li><li>For UART, use a 3.3V USB-to-serial adapter or a proper level translator. Check the adapter’s TX output voltage, not just its power-pin label.</li><li>Do not power motors, relays, pumps or high-current loads directly from GPIO.</li><li>Use a transistor, MOSFET or motor-driver board for loads, with a suitable external supply and a shared ground where the circuit requires it.</li><li>Check the total current drawn from the 3.3V rail and GPIO outputs against the official hardware limits.</li></ul>
 <p>A GPIO pin is a logic signal, not a general-purpose power output. A motor that stalls can draw far more current than a GPIO pin can safely provide. A driver stage protects the Pi and supplies the load from an appropriate source.</p>
 
 <h2 id="wiring">A safe checklist before connecting a module</h2>
@@ -111,6 +111,7 @@
 <p>Raspberry Pi 4 Model B is powered through its USB-C connector. Raspberry Pi recommends a 5.1V supply and a 3A USB-C power supply for the Pi 4. Power needs increase with attached USB devices and other peripherals. An unstable or undersized supply can cause undervoltage warnings, unexpected resets or unreliable peripheral behaviour.</p>
 <p>Do not confuse the 5V pins on the GPIO header with GPIO signal pins. The 5V pins are power rails; the numbered GPIO signals remain 3.3V logic. The official product brief lists the 40-pin header and the USB-C input power requirements.</p>
 
+<p>For operating-system installation and initial network setup, see the <a href="https://vayuyaan.wordpress.com/2026/07/01/raspberry-pi-4-model-b-setup-first-boot-wifi-ssh/">Raspberry Pi 4 first-boot and Wi-Fi guide</a>. Before connecting a serial adapter, follow the <a href="../usb-to-uart-converter-pinout-wiring-loopback-test/">USB-to-UART voltage and loopback checks</a>.</p>
 <h2 id="troubleshooting">Common GPIO wiring problems</h2>
 <h3>A sensor is not detected over I2C</h3>
 <p>Check SDA and SCL are on the correct physical pins, confirm the module is powered, and verify that both devices share ground. Check that I2C is enabled in Raspberry Pi configuration and use an I2C scanner to see whether the device acknowledges.</p>

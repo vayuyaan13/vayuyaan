@@ -181,8 +181,8 @@ void loop() {
 </table>
 
 <h2 id="next">7. Where this fits in an Arduino project</h2>
-<p>A controlled fan can provide airflow for an electronics enclosure, a small test rig or a 3D-printer cooling experiment. If your project needs temperature-based fan control, add a temperature sensor and define safe minimum and maximum thresholds rather than assuming a PWM percentage equals a particular temperature.</p>
-<p>For related circuit skills, see the <a href="../motor-drivers/">Arduino motor-driver guide</a> and the <a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing guide</a>. For the component itself, review the <a href="https://vayuyaan.com/shop/electronic-modules/12v-dc-fan-3010-fan-cooling-brushless-mini-fan-for-3d-printer/">12V DC 3010 cooling fan listing</a> and verify the exact fan label before choosing a supply or driver.</p>
+<p>A controlled fan can provide airflow for an electronics enclosure, a small test rig or a 3D-printer cooling experiment. If your project needs temperature-based fan control, add a temperature sensor and define safe minimum and maximum thresholds rather than assuming a PWM percentage equals a particular temperature. Decide how the fan should behave if the sensor is disconnected or its reading is invalid; do not leave cooling dependent on an unchecked sensor reading.</p>
+<p>For related circuit skills, see the <a href="../motor-drivers/">Arduino motor-driver guide</a> and the <a href="../ds18b20-arduino-waterproof-temperature-sensor/">DS18B20 temperature sensor wiring guide</a>. For the component itself, review the <a href="https://vayuyaan.com/shop/electronic-modules/12v-dc-fan-3010-fan-cooling-brushless-mini-fan-for-3d-printer/">12V DC 3010 cooling fan listing</a> and verify the exact fan label before choosing a supply or driver.</p>
 
 <h2 id="faq">Frequently asked questions</h2>
 <h3>Can an Arduino Uno run a 12V fan directly?</h3>
