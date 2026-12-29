@@ -1,40 +1,15 @@
-name: Generate missing article social previews
+name: Generate missing article social previews - safe test
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'arduino-096-inch-oled-i2c-wiring-code/index.html'
-      - 'assets/arduino-096-oled-featured.svg'
-      - 'rc522-rfid-reader-troubleshooting-arduino/index.html'
-      - 'assets/rc522-rfid-troubleshooting-featured.svg'
-      - 'lm2596-buck-converter-wiring-voltage-adjustment/index.html'
-      - 'assets/lm2596-buck-converter-featured.svg'
-      - 'dht11-humidity-sensor-arduino-wiring-code/index.html'
-      - 'assets/dht11-humidity-sensor-featured.svg'
-      - 'breadboard-wiring-mistakes-and-testing/index.html'
-      - 'bo-motor-arduino-wiring-speed-control/index.html'
-      - 'arduino-push-button-input-pullup-debounce/index.html'
-      - 'assets/breadboard-wiring-mistakes-featured.svg'
-      - 'assets/bo-motor-arduino-featured.svg'
-      - 'assets/arduino-push-button-input-pullup-debounce-featured.svg'
-      - 'ds18b20-arduino-waterproof-temperature-sensor/index.html'
-      - 'assets/ds18b20-arduino-featured.svg'
-      - 'mq3-alcohol-sensor-arduino-wiring-code/index.html'
-      - 'assets/mq3-alcohol-sensor-arduino-featured.svg'
-      - 'pir-hc-sr501-arduino-wiring-code/index.html'
-      - 'raspberry-pi-4-gpio-pinout-safe-wiring/index.html'
-      - 'assets/raspberry-pi-4-gpio-featured.svg'
-      - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
-      - '58mm-bluetooth-thermal-printer-setup-troubleshooting/index.html'
-      - 'assets/58mm-bluetooth-thermal-printer-featured.svg'
-  workflow_dispatch:
+    branches: ['test/preview-dryrun-20261229']
+    paths: ['.github/workflows/generate-missing-social-previews.yml']
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: social-preview-repair-main
+  group: social-preview-dryrun-test
   cancel-in-progress: false
 
 jobs:
@@ -46,6 +21,8 @@ jobs:
           fetch-depth: 0
       - name: Install image conversion tools
         run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Record existing previews
+        run: sha256sum assets/social/pir-hc-sr501-arduino-wiring-code.jpg assets/social/a2212-bldc-motor-30a-esc-wiring-setup.jpg > /tmp/original-previews.sha256
       - name: Render unique 1200 by 630 JPEG previews
         run: |
           python - <<'PY'
@@ -96,7 +73,10 @@ jobs:
               assert Path(output).stat().st_size < 1_000_000
               print("Generated", output, check.size)
           PY
+      - name: Verify existing previews are preserved
+        run: sha256sum -c /tmp/original-previews.sha256
       - name: Commit generated previews
+        if: ${{ false }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
