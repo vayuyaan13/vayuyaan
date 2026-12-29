@@ -199,6 +199,7 @@ void loop() {
 <p>This example uses digital pin 2. You can choose another suitable digital pin, but update <code>DHTPIN</code> to match the physical connection.</p>
 <h3>Why does the DHT11 need a delay?</h3>
 <p>The DHT11 has a slow measurement cycle. Its datasheet specifies a sampling period longer than two seconds, so the sketch waits two seconds before taking another reading.</p>
+<p>If you only need temperature readings from a sealed probe, compare this humidity-and-temperature module with the <a href="../ds18b20-arduino-waterproof-temperature-sensor/">DS18B20 waterproof temperature probe guide</a>. The DS18B20 measures temperature only; it does not replace the DHT11 for humidity readings.</p>
 <h3>Is DHT11 accurate enough for weather monitoring?</h3>
 <p>It can demonstrate basic indoor temperature and humidity logging, but its limited range and approximate ±2 °C and ±5% RH accuracy are not suitable for precision weather measurement. Choose a sensor with specifications that match the required accuracy and environment.</p>
 <h3>Do I need a pull-up resistor?</h3>
