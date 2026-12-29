@@ -353,3 +353,18 @@ The workbook also lists a Medium DHT11 overview and a WordPress Arduino weather-
 - Internal discovery: added the guide to the GitHub Sensors collection and sitemap.
 - No featured image was added because image generation was unavailable during this run. The article is published without an image rather than reusing an unrelated graphic.
 - Publication-date handling: the requested 25 July 2026 date is shown as the article's editorial publication date in the byline and structured data. GitHub Pages does not provide a native scheduled/backdated publication timestamp; the actual repository commit is dated 29 December 2026.
+
+
+## DS18B20 waterproof temperature probe guide (20 July 2026)
+
+- New GitHub Pages URL: `ds18b20-arduino-waterproof-temperature-sensor/`.
+- Search intent: connect a DS18B20 waterproof temperature probe to Arduino Uno, understand the 1-Wire bus and 4.7 kΩ pull-up resistor, install OneWire and DallasTemperature libraries, read temperatures and troubleshoot common errors.
+- Topic selection: the current GitHub article tree and the cleaned workbook's existing Web2.0 article listings did not show a DS18B20 tutorial. The workbook does contain a directly relevant DS18B20 waterproof probe product URL.
+- Main-site Search Console signal (last 30 days, connected Windsor.ai Search Console property): the DS18B20 product landing page recorded 13 impressions, 0 clicks, 0% CTR and average position 64.15. No matching DS18B20 query rows were returned. This is a small relevance signal, not evidence of meaningful query volume or established demand.
+- Contextual main-site link: `DS18B20 waterproof temperature sensor probe` → `https://vayuyaan.com/shop/wires-cables/ds18b20-temperature-sensor-waterproof-temperature-probe-1m/`. The URL came from the cleaned workbook; the main website was not opened, checked or modified.
+- Internal GitHub link: the article links to the existing BMP280 Arduino guide as a distinct pressure-and-temperature sensor comparison. No other Web2.0 article was linked because the workbook did not identify a genuinely relevant DS18B20 supporting article.
+- Original visuals: one featured SVG illustration and one DS18B20-to-Arduino wiring diagram SVG. The repository social-preview workflow was extended to render a unique 1200 × 630 JPEG preview from the featured SVG. Images include descriptive alt text, title and captions.
+- SEO implementation: unique SEO title, meta description, excerpt, keywords, canonical URL, index/follow robots directive, Open Graph and Twitter Card metadata, TechArticle JSON-LD, H1/H2/H3 structure, responsive styling, sensor-hub card and sitemap entry.
+- Visible byline and structured `datePublished` are set to 20 July 2026, 11:15 AM IST as requested. GitHub does not provide a native backdated publication timestamp through the normal Pages workflow; repository commits and deployment are dated 29 December 2026.
+- Technical references: Analog Devices/Maxim DS18B20 datasheet, Arduino 1-Wire documentation, Paul Stoffregen OneWire library and Miles Burton DallasTemperature library. The article distinguishes chip specifications from the performance and sealing rating of a particular probe assembly. No physical testing is claimed.
+- Windsor.ai: Search Console was available; GA4 engagement data was not retrieved for this run.
