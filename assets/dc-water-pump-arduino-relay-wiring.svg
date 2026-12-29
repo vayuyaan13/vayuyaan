@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Arduino DC pump relay wiring diagram</title>
+<desc id="desc">Two separate relay circuits: Arduino D7, module VCC and GND connect to the relay control input; the pump supply positive connects through COM and normally-open NO to pump positive, and pump negative returns to pump supply negative.</desc>
+<rect width="1200" height="675" rx="24" fill="#f6f4f0"/><rect x="28" y="28" width="1144" height="619" rx="20" fill="#fff" stroke="#e2e5e7" stroke-width="2"/>
+<text x="64" y="82" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#1d143e">Relay switching · control side and pump side</text>
+<text x="64" y="119" font-family="Arial,sans-serif" font-size="17" fill="#5e6b75">Normally-off arrangement using a relay module and a separate low-voltage pump supply</text>
+<rect x="64" y="155" width="460" height="390" rx="16" fill="#eef4fa" stroke="#cddbe8" stroke-width="2"/>
+<text x="92" y="198" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1d143e">ARDUINO CONTROL</text>
+<rect x="92" y="228" width="170" height="250" rx="14" fill="#1d143e"/>
+<text x="177" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">Arduino</text>
+<text x="118" y="316" font-family="Arial,sans-serif" font-size="17" fill="#fff">Digital D7</text>
+<text x="118" y="363" font-family="Arial,sans-serif" font-size="17" fill="#fff">5V*</text>
+<text x="118" y="410" font-family="Arial,sans-serif" font-size="17" fill="#fff">GND</text>
+<rect x="335" y="250" width="155" height="190" rx="14" fill="#fff" stroke="#9eb5c9" stroke-width="2"/>
+<text x="412" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#1d143e">Relay module</text>
+<text x="360" y="328" font-family="Arial,sans-serif" font-size="16" fill="#26313a">IN</text>
+<text x="360" y="370" font-family="Arial,sans-serif" font-size="16" fill="#26313a">VCC</text>
+<text x="360" y="412" font-family="Arial,sans-serif" font-size="16" fill="#26313a">GND</text>
+<path d="M262 309H334" stroke="#e28a18" stroke-width="4"/><path d="m325 300 12 9-12 9" fill="none" stroke="#e28a18" stroke-width="4"/>
+<path d="M262 356H334" stroke="#cc4d42" stroke-width="4"/><path d="m325 347 12 9-12 9" fill="none" stroke="#cc4d42" stroke-width="4"/>
+<path d="M262 403H334" stroke="#47515a" stroke-width="4"/><path d="m325 394 12 9-12 9" fill="none" stroke="#47515a" stroke-width="4"/>
+<text x="92" y="510" font-family="Arial,sans-serif" font-size="14" fill="#52606b">*Use the VCC / coil supply required by the exact module.</text>
+<rect x="558" y="155" width="578" height="390" rx="16" fill="#fff8ed" stroke="#efd8ba" stroke-width="2"/>
+<text x="586" y="198" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1d143e">PUMP CONTACT CIRCUIT</text>
+<rect x="592" y="250" width="150" height="145" rx="14" fill="#fff" stroke="#dfc398" stroke-width="2"/>
+<text x="667" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26313a">DC supply</text>
+<text x="667" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#b34839">+ positive</text>
+<text x="667" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#47515a">− negative</text>
+<rect x="790" y="248" width="145" height="150" rx="14" fill="#fff" stroke="#dfc398" stroke-width="2"/>
+<text x="862" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#26313a">Relay contacts</text>
+<text x="812" y="329" font-family="Arial,sans-serif" font-size="16" fill="#26313a">COM</text>
+<text x="812" y="370" font-family="Arial,sans-serif" font-size="16" fill="#26313a">NO</text>
+<rect x="990" y="250" width="118" height="145" rx="14" fill="#eaf6f5" stroke="#b9d9d6" stroke-width="2"/>
+<text x="1049" y="289" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1d143e">DC pump</text>
+<text x="1049" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#b34839">+ positive</text>
+<text x="1049" y="369" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#47515a">− negative</text>
+<path d="M742 325H790" stroke="#cc4d42" stroke-width="4"/><path d="m781 316 12 9-12 9" fill="none" stroke="#cc4d42" stroke-width="4"/>
+<path d="M935 366H990" stroke="#cc4d42" stroke-width="4"/><path d="m981 357 12 9-12 9" fill="none" stroke="#cc4d42" stroke-width="4"/>
+<path d="M1049 395V440H667V395" fill="none" stroke="#47515a" stroke-width="4"/>
+<text x="788" y="466" font-family="Arial,sans-serif" font-size="14" fill="#52606b">Pump − returns to supply −</text>
+
+<rect x="64" y="567" width="1072" height="48" rx="10" fill="#fff2df"/>
+<text x="84" y="597" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#744714">NC stays unused. Verify the relay module's pin labels and DC contact rating. Keep control wiring dry.</text>
+</svg>

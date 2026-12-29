@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arduino DC Water Pump Control: Wiring, Relay and Code | Vayuyaan</title>
-<meta name="description" content="Learn how to control a small DC water pump with Arduino. Compare relay and MOSFET switching, wire a separate pump supply, use example code and troubleshoot common faults.">
+<title>Arduino DC Water Pump: Wiring, Relay &amp; MOSFET Code | Vayuyaan</title>
+<meta name="description" content="Control a low-voltage DC pump with Arduino using a relay or MOSFET. See safe wiring diagrams, starter code, power checks and troubleshooting.">
 <meta name="keywords" content="Arduino DC water pump, DC water pump wiring, control water pump with Arduino, Arduino relay water pump, MOSFET water pump control, mini submersible pump">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-dc-water-pump-wiring-control/">
+<meta property="og:locale" content="en_IN">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
-<meta property="og:title" content="Arduino DC Water Pump Control: Wiring, Relay and Code">
-<meta property="og:description" content="A practical low-voltage guide to choosing a switch, powering a DC pump separately and controlling it from Arduino.">
+<meta property="og:title" content="Arduino DC Water Pump: Wiring, Relay &amp; MOSFET Code">
+<meta property="og:description" content="Control a low-voltage DC pump with Arduino using a relay or MOSFET. See safe wiring diagrams, starter code, power checks and troubleshooting.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-dc-water-pump-wiring-control/">
-<meta name="twitter:card" content="summary">
-<meta name="vayuyaan:no-social-preview" content="true">
+<meta property="article:published_time" content="2026-08-18T11:15:00+05:30">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/dc-water-pump-arduino-featured.jpg">
+<meta property="og:image:secure_url" content="https://vayuyaan13.github.io/vayuyaan/assets/dc-water-pump-arduino-featured.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arduino Uno and relay module switching a small submersible DC pump from a separate supply">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino DC Water Pump: Wiring, Relay &amp; MOSFET Code">
+<meta name="twitter:description" content="Control a low-voltage DC pump with Arduino using relay or MOSFET wiring, starter code and safe power checks.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/dc-water-pump-arduino-featured.jpg">
+<meta name="twitter:image:alt" content="Arduino Uno and relay module switching a small submersible DC pump from a separate supply">
 <link rel="stylesheet" href="../style.css?v=20261228">
 <style>
 .article-wrap{max-width:900px;margin:0 auto;padding:48px 24px 76px;color:#26313a;line-height:1.78}
@@ -25,6 +36,7 @@
 .article-wrap a{color:#765500;text-underline-offset:3px}
 .article-wrap .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;color:#8a6800}
 .article-wrap .intro{font-size:1.13rem;color:#52606b}
+.article-figure{margin:26px auto 30px;max-width:840px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:900px}.article-hero img{border:0}
 .article-wrap .note{background:#fff8e2;border-left:4px solid #fb9320;padding:16px 19px;margin:22px 0;border-radius:0 8px 8px 0}
 .article-wrap .warning{background:#fff1ec;border:1px solid #edc9bc;padding:16px 19px;margin:22px 0;border-radius:8px}
 .article-wrap table{width:100%;border-collapse:collapse;margin:18px 0 24px}
@@ -45,8 +57,9 @@
  "mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-dc-water-pump-wiring-control/"},
  "headline":"Arduino DC Water Pump Control: Wiring, Relay and Code",
  "description":"A practical guide to switching a small DC water pump with Arduino, including relay and MOSFET options, separate pump power, example code and troubleshooting.",
+ "image":["https://vayuyaan13.github.io/vayuyaan/assets/dc-water-pump-arduino-featured.jpg"],
  "datePublished":"2026-08-18T11:15:00+05:30",
- "dateModified":"2026-12-28",
+ "dateModified":"2026-12-29",
  "author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},
  "publisher":{"@type":"Organization","name":"Vayuyaan","url":"https://vayuyaan.com/"},
  "inLanguage":"en-IN",
@@ -67,6 +80,7 @@
 <h1>Arduino DC Water Pump Control: Wiring, Relay and Code</h1>
 <p class="intro">A small DC water pump can move water for a plant-watering prototype, tabletop fountain or liquid-transfer experiment. An Arduino can decide when the pump runs, but it should not power the pump directly. The reliable setup uses a separate supply for the motor and a suitable switching device between that supply and the pump.</p>
 <p>This guide explains two common ways to switch a low-voltage DC pump: a relay module and a logic-level MOSFET. It also covers wiring checks, starter code and faults that often look like software problems.</p>
+<figure class="article-figure article-hero"><img src="../assets/dc-water-pump-arduino-featured.jpg" alt="Arduino Uno and relay module switching a small submersible DC pump from a separate supply" title="Arduino control for a low-voltage DC water pump" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>An Arduino can control the pump switch while a separate, correctly rated supply powers the pump.</figcaption></figure>
 
 <h2 id="choose-switch">1. Choose the right switching method</h2>
 <p>For a basic on/off project, a relay module is straightforward because its contacts electrically separate the control side from the switched circuit. A MOSFET is usually quieter, faster and better suited to frequent switching, but it must be selected and wired correctly.</p>
@@ -103,6 +117,7 @@
 <tr><td>Pump negative</td><td>Negative terminal of the pump supply.</td></tr>
 </tbody>
 </table>
+<figure class="article-figure"><img src="../assets/dc-water-pump-arduino-relay-wiring.svg" alt="Normally-off relay wiring: Arduino D7 controls relay IN, module VCC and GND connect to the controller, pump-supply positive goes through COM and NO to pump positive, and pump negative returns to its supply." title="Arduino DC pump relay wiring" width="1200" height="675" loading="lazy" decoding="async"><figcaption>The relay contacts switch pump-supply positive from COM to NO. The controller side uses the module's specified supply; confirm the exact board labels and ratings.</figcaption></figure>
 <p>Leave NC unused for the normally-off arrangement. When the relay energises, COM connects to NO and supplies positive voltage to the pump. Confirm that the relay contact rating covers the pump's DC voltage and motor current; an AC rating is not automatically an equivalent DC rating.</p>
 <p>Some relay modules are active-low: they switch on when IN is LOW. Others are active-high. Test the module's input behaviour with the pump disconnected first. If the board requires a separate coil supply or has opto-isolation jumpers, follow its wiring diagram; do not assume every relay module uses the same arrangement.</p>
 
@@ -132,6 +147,7 @@ void loop() {
 <p>A low-side N-channel MOSFET driver switches the pump's negative connection. The pump positive terminal goes to the positive side of its supply; pump negative goes to the MOSFET drain; MOSFET source goes to supply negative. The Arduino output connects to the gate through a suitable gate resistor, and a gate-to-source pull-down keeps the MOSFET off while the controller starts. The Arduino ground and pump-supply negative are normally connected together in this non-isolated arrangement.</p>
 <p>Choose a MOSFET specified to turn on fully at the controller's gate voltage. Check its on-resistance, current rating, thermal limits and the pump's start-up current. A logic-level label alone is not a substitute for checking the datasheet.</p>
 <p>DC motors are inductive loads. Provide a correctly rated flyback path across the pump or use a driver that includes appropriate suppression. For a simple brushed DC pump, a diode is commonly placed across the motor terminals with its cathode toward the positive supply and anode toward the switched negative side. Confirm the suppression arrangement against the driver and pump documentation.</p>
+<figure class="article-figure"><img src="../assets/dc-water-pump-arduino-mosfet-wiring.svg" alt="Low-side logic-level N-channel MOSFET wiring: pump positive to rated supply positive, pump negative to drain, source to supply negative, Arduino output through a gate resistor, gate pull-down to source, common ground, and flyback diode across the pump." title="Arduino DC pump MOSFET wiring and flyback diode" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Check the MOSFET's on-resistance at your GPIO voltage, its current and thermal ratings, and the pump's start-up demand. The diode orientation shown is cathode to pump positive and anode to the switched negative side.</figcaption></figure>
 
 <h2 id="test">6. Test the circuit in stages</h2>
 <ol>
@@ -142,6 +158,7 @@ void loop() {
 <li>Power the pump supply and run a short test while watching for overheating, unusual noise, leaks or unstable resets.</li>
 <li>Switch off and disconnect power before changing wiring or moving the pump.</li>
 </ol>
+<figure class="article-figure"><img src="../assets/dc-water-pump-arduino-test-sequence.svg" alt="Five safe test steps: verify pump rating and polarity, test the switch with the pump disconnected, power off before connecting, supervise a short pump test, then disconnect power before changing wires." title="Safe Arduino DC pump test sequence" width="1200" height="675" loading="lazy" decoding="async"><figcaption>For a submersible pump, follow the maker's immersion instructions before running it. Power down before every wiring change.</figcaption></figure>
 
 <h2 id="troubleshoot">7. Common DC pump problems</h2>
 <h3>The Arduino resets when the pump starts</h3>
@@ -181,7 +198,7 @@ void loop() {
 <p>This guide does not cover mains wiring. Do not adapt the low-voltage diagram for an AC pump. Mains switching requires correctly rated, enclosed equipment and qualified installation.</p>
 
 <footer class="article-footer">
-<p><strong>Published:</strong> <time datetime="2026-08-18T11:15:00+05:30">18 August 2026, 11:15 AM IST</time> · <strong>Updated:</strong> 28 December 2026</p>
+<p><strong>Published:</strong> <time datetime="2026-08-18T11:15:00+05:30">18 August 2026, 11:15 AM IST</time> · <strong>Updated:</strong> 29 December 2026</p>
 <p>By Vayuyaan Editorial Team · Practical electronics and Arduino reference.</p>
 </footer>
 </main>
