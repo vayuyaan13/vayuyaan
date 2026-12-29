@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: social-preview-repair-main
+  cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -40,5 +43,13 @@ jobs:
             echo "Preview is already current."
           else
             git commit -m "Generate 3S LiPo article social preview"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push rejected; fetching the latest main branch (attempt $attempt)."
+            done
+            echo "Could not push the preview after three attempts."
+            exit 1
           fi
