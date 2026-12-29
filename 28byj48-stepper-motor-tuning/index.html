@@ -62,7 +62,7 @@
 <p>Many 28BYJ-48 examples use about 2,048 full steps for one output-shaft revolution, or about 4,096 half steps. These are practical nominal values, not a precision encoder specification. Gearbox ratio and manufacturing variation can change the exact movement, so calibrate the step count against the actual motor and mechanism.</p>
 <p>The Arduino Stepper library example below uses the full-step sequence. The pin order in the constructor is important: with IN1, IN2, IN3 and IN4 wired to D8, D9, D10 and D11, pass the pins as 8, 10, 9, 11 to match the common ULN2003 coil order.</p>
 <h2 id="code">Arduino code for controlled rotation</h2>
-<p>The built-in Stepper library is sufficient for a basic full-step test. Start at a low speed with no mechanical load. Increase the speed only after the motor completes repeated movements reliably.</p>
+<p>The built-in Stepper library is sufficient for a basic full-step test. Start at a low speed with no mechanical load. Increase the speed only after the motor completes repeated movements reliably. For more diagnostic checks, see the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/28byj48-stepper-motor-not-rotating-troubleshooting">28BYJ-48 motor wiring and troubleshooting guide</a>.</p>
 <pre class="codebox"><code>#include &lt;Stepper.h&gt;
 
 const int STEPS_PER_REV = 2048;
@@ -96,7 +96,7 @@ void loop() {
 <p>When the motor is part of a robot or moving mechanism, also check that the mounting screws, coupling and driven part do not jam. Electrical tuning cannot compensate for a gearbox or mechanism that is physically blocked.</p>
 <h2 id="related">Related guides</h2>
 <div class="related"><a href="https://vayuyaan.webflow.io/articles/28byj48-stepper-motor-arduino-uln2003"><strong>28BYJ-48 wiring and Arduino setup on Webflow</strong><span>Review the companion setup guide before working through the tuning checks.</span></a><a href="../robotics/"><strong>Arduino robotics guides</strong><span>Explore sensor and motor subsystems used in beginner robot builds.</span></a><a href="../motor-drivers/"><strong>Arduino motor driver guide</strong><span>Understand the role of driver circuits when controlling DC motors.</span></a><a href="../arduino/"><strong>Arduino learning hub</strong><span>Review board setup, digital pins and beginner project fundamentals.</span></a></div>
-<p>For a reliable setup, verify the motor's supply, the ULN2003 input order and the load before calibrating the step count. A lower speed that completes every movement is more useful than a faster setting that repeatedly loses position.</p>
+<p>For a reliable setup, verify the motor's supply, the ULN2003 input order and the load before calibrating the step count. A lower speed that completes every movement is more useful than a faster setting that repeatedly loses position. For a different motor type, the <a href="../a4988-stepper-motor-driver-arduino-guide/">A4988 bipolar stepper driver guide</a> explains current limiting and STEP/DIR control.</p>
 </article>
 <aside class="toc"><b>On this page</b><a href="#how-it-moves">How the motor moves</a><a href="#wiring">ULN2003 wiring order</a><a href="#steps">Steps per revolution</a><a href="#code">Arduino code</a><a href="#speed">Speed tuning</a><a href="#missed-steps">Troubleshooting</a><a href="#power">Power and driver checks</a><a href="#related">Related guides</a></aside>
 </div></main>
