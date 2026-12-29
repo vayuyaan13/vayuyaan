@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIR Sensor HC-SR501 with Arduino: Wiring, Code &amp; Testing | Vayuyaan</title>
+<meta name="description" content="Connect an HC-SR501 PIR motion sensor to Arduino Uno. Learn its pins, adjustable settings, example code, warm-up behaviour and common troubleshooting checks.">
+<meta name="excerpt" content="A practical HC-SR501 guide covering PIR motion detection, Arduino wiring, example code, sensitivity and delay settings, testing and false-trigger troubleshooting.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/pir-hc-sr501-arduino-wiring-code/">
+<meta name="theme-color" content="#ffc928">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="PIR Sensor HC-SR501 with Arduino: Wiring, Code &amp; Testing">
+<meta property="og:description" content="Wire an HC-SR501 PIR motion sensor to Arduino Uno, test its digital output and troubleshoot false triggers.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/pir-hc-sr501-arduino-wiring-code/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PIR Sensor HC-SR501 with Arduino: Wiring, Code &amp; Testing">
+<meta name="twitter:description" content="HC-SR501 pinout, Arduino wiring, example code, settings and troubleshooting.">
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-hero{max-width:1000px;margin:auto;padding:62px 28px 42px}.article-hero h1{font-size:clamp(2.45rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.05em;margin:17px 0}.article-hero p{max-width:820px;font-size:1.1rem;line-height:1.8;color:var(--muted)}.article-meta{font-size:.84rem;color:#77818a;margin-top:18px}
+.article-layout{max-width:1180px;margin:auto;padding:0 28px 76px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:46px;align-items:start}.article-content{min-width:0;color:#394650;line-height:1.8}.article-content h2{font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.03em;margin:42px 0 13px;color:var(--ink)}.article-content h3{font-size:1.15rem;margin:25px 0 8px;color:var(--ink)}.article-content p,.article-content li{line-height:1.8}.article-content a{color:#765500;text-underline-offset:3px}.article-content ul,.article-content ol{padding-left:24px}.article-content li{margin:0 0 8px}
+.note{padding:18px 20px;background:#fff8d9;border:1px solid #f0df9b;border-radius:12px;margin:22px 0}.caution{padding:18px 20px;background:#fff3ed;border:1px solid #efcfc1;border-radius:12px;margin:22px 0}.codebox{overflow-x:auto;background:#121a20;color:#f1f5f7;padding:20px;border-radius:12px;font:.86rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.table-wrap{overflow-x:auto;margin:18px 0}.article-content table{width:100%;border-collapse:collapse;min-width:520px}.article-content th,.article-content td{border:1px solid #e1e6e9;padding:11px 12px;text-align:left;vertical-align:top;font-size:.92rem}.article-content th{background:#f5f7f8;color:#202a32}
+.toc{position:sticky;top:110px;border:1px solid var(--line);border-radius:14px;padding:19px;background:#fff}.toc b{display:block;margin-bottom:10px}.toc a{display:block;text-decoration:none;color:#596672;font-size:.86rem;padding:6px 0}.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.related a{display:block;padding:17px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#fff}.related strong{display:block;color:var(--ink);margin-bottom:5px}.related span{font-size:.9rem;color:var(--muted)}
+@media(max-width:800px){.article-layout{grid-template-columns:1fr}.toc{position:static;order:-1}.related{grid-template-columns:1fr}}@media(max-width:560px){.article-hero{padding:38px 20px 25px}.article-layout{padding:0 18px 55px}.article-hero h1{font-size:2.35rem}.codebox{font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/pir-hc-sr501-arduino-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/pir-hc-sr501-arduino-wiring-code/"},"headline":"PIR Sensor HC-SR501 with Arduino: Wiring, Code and Testing","description":"Learn how a common HC-SR501 PIR motion sensor works, connect its digital output to Arduino Uno, test it with a simple sketch and troubleshoot false triggers.","datePublished":"2026-07-25","dateModified":"2026-12-29","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","Motion Detection"],"keywords":["PIR sensor HC-SR501","HC-SR501 Arduino","PIR sensor Arduino wiring","PIR motion sensor code","HC-SR501 sensitivity adjustment"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"PIR Sensor HC-SR501 with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/pir-hc-sr501-arduino-wiring-code/"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog &amp; tutorials</a><a href="https://vayuyaan.com/shop/">Shop electronic components</a><a class="nav-cta" href="https://vayuyaan.com/">Vayuyaan.com ↗</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content">
+<section class="article-hero"><div class="pill"><span></span> Sensors · Arduino · Motion Detection</div><h1>PIR Sensor HC-SR501 with Arduino: Wiring, Code and Testing</h1><p>Learn how the HC-SR501 passive infrared (PIR) module detects changes in infrared energy, connect its digital output to an Arduino Uno, and check its sensitivity and delay settings. The examples use a low-voltage indicator only.</p><p class="article-meta">Published 25 July 2026 · Updated 29 December 2026 · Vayuyaan Editorial Team</p></section>
+<div class="article-layout">
+<aside class="toc" aria-label="Article contents"><b>In this guide</b><a href="#how-pir-works">How PIR sensing works</a><a href="#pins">HC-SR501 pins</a><a href="#wiring">Arduino wiring</a><a href="#code">Example sketch</a><a href="#settings">Sensitivity and delay</a><a href="#testing">Testing procedure</a><a href="#troubleshooting">Troubleshooting</a><a href="#limits">Limitations and safety</a><a href="#related">Related guides</a></aside>
+<article class="article-content">
+<p>The <a href="https://vayuyaan.com/shop/sensor/pir-sensor-hc-sr501-motion-detector-pyroelectric-infrared-module/">PIR sensor HC-SR501 motion detector module</a> is commonly used in beginner electronics projects that need a simple motion-triggered signal. It has a digital output, so an Arduino can read whether the module currently reports motion without measuring an analogue distance.</p>
+<p>PIR stands for passive infrared. The sensor does not send out an infrared beam. Instead, its pyroelectric element responds to changes in infrared energy across its field of view. A person moving through that field can create a changing pattern that the module's electronics interpret as motion.</p>
+<div class="note"><strong>Important distinction:</strong> A PIR module detects changes in infrared energy, not a person's identity or exact position. A stationary person may stop triggering it after the initial movement.</div>
+<h2 id="how-pir-works">1. How the HC-SR501 detects motion</h2>
+<p>The white Fresnel lens on the front divides the viewing area into zones. As a warm object moves between zones, the amount of infrared energy reaching the sensing element changes. The module processes that change and switches its OUT pin HIGH for a period determined by its settings.</p>
+<p>This is why placement matters. A person walking across the sensor's field of view is often easier to detect than someone moving directly toward it. Room temperature, airflow, sunlight, nearby heaters, lens orientation and the exact module variant can all affect performance.</p>
+<h2 id="pins">2. Identify the HC-SR501 pins</h2>
+<p>Most common HC-SR501 boards expose three pins: VCC, OUT and GND. Pin order can vary between board versions and viewing orientations, so read the silkscreen or the documentation for your exact module. Do not rely on a generic left-to-right pin diagram.</p>
+<div class="table-wrap"><table><thead><tr><th>Pin</th><th>Function</th><th>Connection in this example</th></tr></thead><tbody>
+<tr><td>VCC</td><td>Module power input</td><td>Arduino 5V, only if your board's specifications permit it</td></tr>
+<tr><td>OUT</td><td>Digital motion-status output</td><td>Arduino digital pin D2</td></tr>
+<tr><td>GND</td><td>Ground</td><td>Arduino GND</td></tr>
+</tbody></table></div>
+<p>Many HC-SR501 versions accept a supply in the approximate 5–12V range and produce a logic output around 3.3V, but clones and revisions vary. Check the specification of the board in your hand. A 3.3V HIGH signal is normally read as HIGH by a 5V Arduino Uno digital input, but do not assume this for every controller or module.</p>
+<h2 id="wiring">3. Connect the PIR sensor to Arduino Uno</h2>
+<p>For a typical three-pin module rated for a 5V supply, use the following low-voltage connections:</p>
+<div class="table-wrap"><table><thead><tr><th>HC-SR501</th><th>Arduino Uno</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>VCC</td><td>5V</td><td>Power, if allowed by the module specification</td></tr>
+<tr><td>OUT</td><td>D2</td><td>Digital motion signal</td></tr>
+<tr><td>GND</td><td>GND</td><td>Common ground reference</td></tr>
+</tbody></table></div>
+<ol><li>Disconnect the Arduino from USB before making connections.</li><li>Locate the VCC, OUT and GND labels on the actual sensor board.</li><li>Connect VCC to the approved supply pin, GND to Arduino GND and OUT to D2.</li><li>Keep the module away from direct sunlight, heaters and moving curtains during the first test.</li><li>Reconnect USB and allow the sensor to stabilise before judging its output.</li></ol>
+<p>If you are new to the board's power and I/O pins, review the <a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power-supply guide</a> before adding more modules.</p>
+<h2 id="code">4. Read the PIR output with Arduino code</h2>
+<p>The following sketch reads the module's digital output and prints a simple status message in the Serial Monitor. It does not control a mains device or assume a particular delay setting.</p>
+<pre class="codebox"><code>const byte pirPin = 2;
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int motionState = digitalRead(pirPin);
+
+  if (motionState == HIGH) {
+    Serial.println("Motion detected");
+  } else {
+    Serial.println("No motion");
+  }
+
+  delay(250);
+}</code></pre>
+<ol><li>Open Arduino IDE and select the correct board and port.</li><li>Upload the sketch.</li><li>Open Serial Monitor and set the baud rate to 9600.</li><li>Wait for the module's start-up period to finish.</li><li>Move across the sensor's field of view and observe the status change.</li></ol>
+<p>The output may remain HIGH briefly after movement stops. That is expected: the module's onboard timing circuit controls how long the output stays active. The sketch reports the pin state; it does not calculate a person's speed or distance.</p>
+<h2 id="settings">5. Adjust sensitivity and output delay</h2>
+<p>Many HC-SR501 boards have two small potentiometers and a trigger-mode jumper. Their exact positions and adjustment ranges vary, so identify the labels on your board before changing them.</p>
+<ul><li><strong>Sensitivity:</strong> changes how readily the module responds to movement and affects its practical detection range.</li><li><strong>Time delay:</strong> changes how long the output remains HIGH after a trigger. At some settings, repeated movement can retrigger or extend the output.</li><li><strong>Trigger mode:</strong> common boards offer repeatable and non-repeatable modes, often marked H and L. Confirm the board's markings and documentation rather than assuming every clone uses the same behaviour.</li></ul>
+<p>Make small adjustments and test after each change. Turning a potentiometer fully in one direction is not a reliable way to calibrate the sensor. Record the starting position so you can return to it if the result gets worse.</p>
+<h2 id="testing">6. A repeatable test procedure</h2>
+<ol><li>Place the module on a stable surface with its lens facing the area you want to test.</li><li>Power it and wait for the initial stabilisation period. Many boards need tens of seconds; some take longer, especially after power-up or a large environmental change.</li><li>Keep the area still and observe whether the output settles LOW.</li><li>Walk across the field of view at a consistent distance and note whether the output changes.</li><li>Repeat while approaching the sensor, then compare the results.</li><li>Adjust one potentiometer slightly and repeat the same test.</li></ol>
+<p>Do not compare range claims from different listings as if they were guaranteed values. Lens design, module revision, temperature contrast, mounting height and movement direction influence real-world detection.</p>
+<h2 id="troubleshooting">7. HC-SR501 troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Possible cause</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Output stays HIGH</td><td>Warm-up, long delay, repeat trigger mode or environmental changes</td><td>Wait for stabilisation, reduce the delay gradually and retest in a still area.</td></tr>
+<tr><td>No motion is detected</td><td>Pin order, supply, wiring, sensitivity or unsuitable movement path</td><td>Verify board labels, supply voltage, OUT-to-D2 connection and walk across the field of view.</td></tr>
+<tr><td>False triggers</td><td>Sunlight, heaters, airflow, moving objects or electrical noise</td><td>Relocate the module and change one environmental factor at a time.</td></tr>
+<tr><td>Detection is inconsistent</td><td>Unstable supply, loose jumper wires or a different board revision</td><td>Check connections, use a stable rated supply and verify the jumper and potentiometer settings.</td></tr>
+<tr><td>Arduino always reads LOW</td><td>Wrong output pin, incorrect pin identification or a damaged module</td><td>Confirm OUT from the printed label and test the sensor independently if possible.</td></tr>
+</tbody></table></div>
+<h2 id="limits">8. Limitations and safety</h2>
+<p>A PIR sensor is useful for simple occupancy or movement-triggered demonstrations, but it is not a camera, a distance sensor or a guaranteed security detector. It can miss slow or stationary movement and may respond differently as the temperature contrast between a person and the background changes.</p>
+<div class="caution"><strong>Keep the first build low voltage.</strong> Use the Arduino and Serial Monitor for the initial test. Do not connect the sensor directly to household mains or treat this example as a complete alarm or safety system. If you later control a lamp, motor or other load, use a properly rated driver or relay interface and an enclosed, appropriately protected circuit. Mains wiring must be handled by a qualified electrician.</div>
+<p>Also check the logic-voltage requirements of the controller you use. A module output that works with an Arduino Uno may not be safe for every 3.3V board unless the output level is confirmed.</p>
+<h2 id="related">Related sensor and Arduino guides</h2>
+<div class="related">
+<a href="../sensors/"><strong>Arduino sensor learning hub</strong><span>Choose between ultrasonic, IR, LDR and other sensor types.</span></a>
+<a href="../arduino-uno-r3-power-supply-guide/"><strong>Arduino Uno power supply guide</strong><span>Review board power options and common supply mistakes.</span></a>
+<a href="../arduino-5v-relay-module-wiring-control/"><strong>Arduino 5V relay module guide</strong><span>Understand relay input control and safe low-voltage switching.</span></a>
+<a href="../hc-sr04-ultrasonic-sensor-guide/"><strong>HC-SR04 ultrasonic sensor guide</strong><span>Learn how distance measurement differs from PIR motion detection.</span></a>
+</div>
+<p>The HC-SR501 is a straightforward way to add motion-triggered input to an Arduino project. Identify the exact board pins, allow it to stabilise, test its digital output and adjust one setting at a time. Those checks will make the result more repeatable than relying on a claimed detection range alone.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan" width="260" height="72"></a><p>Practical electronics, Arduino and robotics learning resources from Vayuyaan.</p></div>
+<div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a></div>
+<div class="footer-column"><h2>Resources</h2><a href="../motor-drivers/">Motor Drivers</a><a href="https://vayuyaan.com/blog/">Vayuyaan Blog</a><a href="https://vayuyaan.com/shop/">Electronics Shop</a></div>
+<div class="footer-column"><h2>About</h2><a href="https://vayuyaan.com/">Vayuyaan.com</a><a href="../write-for-us/">Write for Us</a></div>
+</footer>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu');};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus();}});})();</script>
+</body></html>
