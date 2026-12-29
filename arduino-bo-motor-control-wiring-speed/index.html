@@ -50,7 +50,7 @@
 .article-nav a{color:#1d143e;text-decoration:none;font-weight:700}
 .article-footer{border-top:1px solid #e3e8eb;margin-top:40px;padding-top:22px;color:#66727c}
 .article-meta{font-size:.9rem;color:#65717a}
-.article-figure{margin:26px auto 30px;max-width:860px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:920px}.article-hero img{border:0}
+.article-figure{margin:26px auto 30px;max-width:860px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:920px}.article-hero picture{display:block}.article-hero img{border:0}
 .toc{background:#f5f7f8;border:1px solid #e2e7ea;border-radius:10px;padding:18px;margin:24px 0}
 .toc b{display:block;margin-bottom:8px;color:#1d143e}
 .toc a{display:inline-block;margin:4px 14px 4px 0}
@@ -91,7 +91,7 @@
 <h1>BO Motor with Arduino: Wiring, Speed Control and Code</h1>
 <p class="intro">A BO geared DC motor is commonly used in small robot cars because its gearbox trades speed for usable wheel torque. To control one from an Arduino, use a motor-driver IC such as the L293D between the board and the motor. This guide explains the connections, a working direction-and-speed sketch, power requirements and checks for a robot that will not move as expected.</p>
 <p class="article-meta">Published 15 August 2026, 11:15 AM IST · Vayuyaan Editorial Team</p>
-<figure class="article-figure article-hero"><img src="../assets/bo-motor-arduino-featured.jpg" alt="Arduino Uno connected to an L293D driver and yellow BO geared motor" title="BO motor with Arduino and L293D driver" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino controls a BO geared motor through an L293D H-bridge driver.</figcaption></figure>
+<figure class="article-figure article-hero"><picture><source srcset="../assets/bo-motor-arduino-featured.webp" type="image/webp"><img src="../assets/bo-motor-arduino-featured.jpg" alt="Arduino Uno connected to an L293D driver and yellow BO geared motor" title="BO motor with Arduino and L293D driver" width="1200" height="630" fetchpriority="high" decoding="async"></picture><figcaption>Arduino controls a BO geared motor through an L293D H-bridge driver.</figcaption></figure>
 <div class="toc" aria-label="Article contents"><b>In this guide</b><a href="#bo-motor">What a BO motor is</a><a href="#parts">Parts and driver choice</a><a href="#wiring">L293D wiring</a><a href="#code">Arduino code</a><a href="#two-motors">Two-motor robot car</a><a href="#power">Power and current</a><a href="#troubleshooting">Troubleshooting</a><a href="#related">Related guides</a></div>
 <article>
 <p>Do not connect a BO motor directly to an Arduino digital pin. A motor draws more current than an I/O pin is designed to supply, and its electrical noise can reset or damage the controller. The Arduino should provide control signals; the driver handles the motor current from a suitable external supply.</p>

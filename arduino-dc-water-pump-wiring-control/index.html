@@ -36,7 +36,7 @@
 .article-wrap a{color:#765500;text-underline-offset:3px}
 .article-wrap .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;color:#8a6800}
 .article-wrap .intro{font-size:1.13rem;color:#52606b}
-.article-figure{margin:26px auto 30px;max-width:840px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:900px}.article-hero img{border:0}
+.article-figure{margin:26px auto 30px;max-width:840px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:900px}.article-hero picture{display:block}.article-hero img{border:0}
 .article-wrap .note{background:#fff8e2;border-left:4px solid #fb9320;padding:16px 19px;margin:22px 0;border-radius:0 8px 8px 0}
 .article-wrap .warning{background:#fff1ec;border:1px solid #edc9bc;padding:16px 19px;margin:22px 0;border-radius:8px}
 .article-wrap table{width:100%;border-collapse:collapse;margin:18px 0 24px}
@@ -80,7 +80,7 @@
 <h1>Arduino DC Water Pump Control: Wiring, Relay and Code</h1>
 <p class="intro">A small DC water pump can move water for a plant-watering prototype, tabletop fountain or liquid-transfer experiment. An Arduino can decide when the pump runs, but it should not power the pump directly. The reliable setup uses a separate supply for the motor and a suitable switching device between that supply and the pump.</p>
 <p>This guide explains two common ways to switch a low-voltage DC pump: a relay module and a logic-level MOSFET. It also covers wiring checks, starter code and faults that often look like software problems.</p>
-<figure class="article-figure article-hero"><img src="../assets/dc-water-pump-arduino-featured.jpg" alt="Arduino Uno and relay module switching a small submersible DC pump from a separate supply" title="Arduino control for a low-voltage DC water pump" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>An Arduino can control the pump switch while a separate, correctly rated supply powers the pump.</figcaption></figure>
+<figure class="article-figure article-hero"><picture><source srcset="../assets/dc-water-pump-arduino-featured.webp" type="image/webp"><img src="../assets/dc-water-pump-arduino-featured.jpg" alt="Arduino Uno and relay module switching a small submersible DC pump from a separate supply" title="Arduino control for a low-voltage DC water pump" width="1200" height="630" fetchpriority="high" decoding="async"></picture><figcaption>An Arduino can control the pump switch while a separate, correctly rated supply powers the pump.</figcaption></figure>
 
 <h2 id="choose-switch">1. Choose the right switching method</h2>
 <p>For a basic on/off project, a relay module is straightforward because its contacts electrically separate the control side from the switched circuit. A MOSFET is usually quieter, faster and better suited to frequent switching, but it must be selected and wired correctly.</p>
