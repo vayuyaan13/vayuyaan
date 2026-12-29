@@ -16,16 +16,16 @@
 <meta property="og:title" content="12V DC Fan with Arduino: Wiring &amp; PWM Speed Control">
 <meta property="og:description" content="Use a separate 12V supply and a logic-level MOSFET to control a DC fan. Includes wiring, Arduino code and PWM limitations.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/">
-<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
-<meta property="og:image:secure_url" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
-<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg">
+<meta property="og:image:secure_url" content="https://vayuyaan13.github.io/vayuyaan/assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Original illustration of an Arduino Uno controlling a 12V cooling fan through a logic-level MOSFET">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="12V DC Fan with Arduino: Wiring &amp; PWM Speed Control">
 <meta name="twitter:description" content="Safe 12V fan wiring, MOSFET switching, Arduino PWM example code and fan-type differences.">
-<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg">
 <meta name="twitter:image:alt" content="Arduino Uno controlling a 12V DC fan through a logic-level MOSFET">
 <link rel="stylesheet" href="../style.css?v=20261229-fan-guide">
 <style>
@@ -58,7 +58,7 @@
  "mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/"},
  "headline":"12V DC Fan with Arduino: Wiring and PWM Speed Control",
  "description":"A practical guide to controlling a 12V DC cooling fan with Arduino using a separate supply and logic-level MOSFET, with wiring, PWM code and safety checks.",
- "image":["https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg"],
+ "image":["https://vayuyaan13.github.io/vayuyaan/assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg"],
  "datePublished":"2026-06-21T23:15:00+05:30",
  "dateModified":"2026-12-29T15:30:00+05:30",
  "author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},
@@ -200,6 +200,35 @@ void loop() {
 <p><a href="../arduino/">Back to Arduino Guides</a> · <a href="../">Vayuyaan Learning Hub</a></p>
 </div>
 </main>
-<script src="../script.js" defer></script>
+<script>
+(() => {
+  const button = document.querySelector('.menu');
+  const nav = document.querySelector('#primary-navigation');
+  if (!button || !nav) return;
+  const mobile = () => window.matchMedia('(max-width: 850px)').matches;
+  const closeMenu = () => {
+    if (mobile()) nav.style.display = 'none';
+    button.setAttribute('aria-expanded', 'false');
+  };
+  button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    nav.style.display = opening ? 'flex' : (mobile() ? 'none' : '');
+    button.setAttribute('aria-expanded', String(opening));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  window.addEventListener('resize', () => {
+    nav.style.display = mobile() ? (button.getAttribute('aria-expanded') === 'true' ? 'flex' : 'none') : '';
+  });
+  if (mobile()) nav.style.display = 'none';
+})();
+</script>
 </body>
 </html>
