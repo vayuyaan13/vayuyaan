@@ -100,7 +100,7 @@
 
 <h2 id="bo-motor">1. What is a BO motor?</h2>
 <p>“BO motor” usually refers to a small brushed DC motor supplied with a plastic reduction gearbox and a pair of output shafts or a single output shaft, depending on the model. The gearbox reduces the motor's rotational speed and increases output torque. A wheel fitted to the gearbox shaft can then drive a lightweight robot chassis.</p>
-<p>BO motors are sold in different voltage and speed variants. The familiar yellow geared motor is not a reliable specification by itself: two motors that look similar can have different windings, gear ratios and current requirements. Read the motor label or seller datasheet instead of assuming every BO motor is a 3–6V type.</p>
+<p>BO motors are sold in different voltage and speed variants. The familiar yellow geared motor is not a reliable specification by itself: two motors that look similar can have different windings, gear ratios and current requirements. Read the motor label or seller datasheet instead of assuming every BO motor is a 3–6V type. Compare <a href="https://vayuyaan.wordpress.com/2026/05/01/bo-motor-vs-tt-motor-robot-car-differences-rpm-selection/">BO and TT motor selection factors</a> if you are choosing a replacement gearbox motor.</p>
 
 <h2 id="parts">2. Parts needed and choosing a driver</h2>
 <ul>
@@ -136,7 +136,7 @@
 <li>Connect pins 1, 2 and 7 to Arduino D5, D8 and D9 as shown in the table.</li>
 <li>Connect the two motor wires to output pins 3 and 6.</li>
 <li>Connect the Arduino ground to the same ground reference as the driver and motor supply. Do not connect the motor positive rail to the Arduino 5V pin.</li>
-<li>Check every connection against the L293D datasheet before applying power.</li>
+<li>For a single-motor test, tie unused enable pin 9 and unused input pins 10 and 15 to ground; leave outputs 11 and 14 disconnected. Check every connection against the L293D datasheet before applying power.</li>
 </ol>
 <p>Reversing the two motor wires swaps the physical forward direction. If the code says forward but the wheel turns backward, either swap the motor leads with power disconnected or reverse the two direction states in the sketch.</p>
 

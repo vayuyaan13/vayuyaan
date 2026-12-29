@@ -80,24 +80,24 @@
 <li>Breadboard or breakout board, jumper wires and a USB cable for programming.</li>
 <li>A multimeter for checking supply voltage and continuity.</li>
 </ul>
-<p>For a matched hardware combination, the sheet also lists a <a href="https://vayuyaan.com/shop/kits/bo-motor-with-bo-wheel-and-l293d-motor-driver-module/">BO motor, wheel and L293D motor-driver module</a>, as well as an <a href="https://vayuyaan.com/shop/electronic-modules/arduino-uno-r3-with-l293d-motor-driver/">Arduino Uno R3 with L293D motor driver</a>. Check the included board version and motor ratings before connecting a supply.</p>
+<p>For a hardware combination, consider a <a href="https://vayuyaan.com/shop/kits/bo-motor-with-bo-wheel-and-l293d-motor-driver-module/">BO motor, wheel and L293D motor-driver module</a>, as well as an <a href="https://vayuyaan.com/shop/electronic-modules/arduino-uno-r3-with-l293d-motor-driver/">Arduino Uno R3 with L293D motor driver</a>. Check the included board version and motor ratings before connecting a supply.</p>
 <p>If you are checking the Arduino headers before wiring, use the <a href="https://vayuyaan.webflow.io/articles/understanding-arduino-digital-and-analog-pins">Arduino Uno digital, analog and PWM pinout guide</a>. For a different driver module, the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/l298n-motor-driver-wiring-pinout-arduino">L298N wiring and pinout guide</a> covers its own connections. The <a href="https://www.linkedin.com/pulse/everything-you-want-know-l298n-motor-driver-vayuyaan-uqiof">L298N motor-driver overview</a> adds another comparison. Do not copy L298N terminal labels onto an L293D IC; they are different devices.</p>
 <h2 id="l293d">L293D pin connections for one BO motor</h2>
 <p>The L293D is a dual H-bridge driver, so it can control two brushed DC motors independently when both channels are wired correctly. This example uses the first channel to control one BO motor. It assumes a standard 16-pin L293D DIP IC or a breakout that exposes the same signals.</p>
-<figure class="figure"><img src="../assets/bo-motor-l293d-wiring.svg" alt="Original L293D wiring diagram showing Arduino Uno D5 to enable pin 1, D7 and D8 to input pins 2 and 7, motor outputs on pins 3 and 6, 5 volt logic at pin 16 and a separate motor supply at pin 8." title="L293D to Arduino and BO motor wiring diagram" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Single-motor example using channel 1 of a standard 16-pin L293D. Confirm the notch and pin numbering on your IC before wiring.</figcaption></figure>
+<figure class="figure"><img src="../assets/bo-motor-l293d-wiring.svg" alt="Original L293D wiring diagram showing Arduino Uno D5 to enable pin 1, D8 and D9 to input pins 2 and 7, motor outputs on pins 3 and 6, 5 volt logic at pin 16 and a separate motor supply at pin 8." title="L293D to Arduino and BO motor wiring diagram" width="1200" height="630" loading="lazy" decoding="async"><figcaption>Single-motor example using channel 1 of a standard 16-pin L293D. Confirm the notch and pin numbering on your IC before wiring.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>L293D pin</th><th>Connect to</th><th>Purpose</th></tr></thead>
 <tbody>
 <tr><td>1 – 1,2EN</td><td>Arduino D5 (PWM)</td><td>Enables channel 1 and accepts the speed-control signal.</td></tr>
-<tr><td>2 – 1A</td><td>Arduino D7</td><td>Direction input 1.</td></tr>
+<tr><td>2 – 1A</td><td>Arduino D8</td><td>Direction input 1.</td></tr>
 <tr><td>3 – 1Y</td><td>BO motor terminal 1</td><td>First motor output.</td></tr>
-<tr><td>4 and 5 – GND</td><td>Common ground</td><td>Ground connections for the IC.</td></tr>
+<tr><td>4, 5, 12 and 13 – GND</td><td>Common ground</td><td>Ground connections for the IC.</td></tr>
 <tr><td>6 – 2Y</td><td>BO motor terminal 2</td><td>Second motor output.</td></tr>
-<tr><td>7 – 2A</td><td>Arduino D8</td><td>Direction input 2.</td></tr>
+<tr><td>7 – 2A</td><td>Arduino D9</td><td>Direction input 2.</td></tr>
 <tr><td>8 – VCC2</td><td>Motor supply positive</td><td>Motor power input; use the motor's rated supply.</td></tr>
 <tr><td>16 – VCC1</td><td>Regulated 5 V logic supply</td><td>Logic power for the L293D.</td></tr>
 </tbody></table></div>
-<p>Connect the Arduino GND, L293D ground pins and motor-supply negative together for a common-reference setup. Keep the motor supply positive on pin 8 and the regulated logic supply on pin 16. Never join the two positive rails just because both wires are called VCC. The diagram shows the separate logic and motor supply paths.</p>
+<p>Connect the Arduino GND, L293D ground pins and motor-supply negative together for a common-reference setup. Keep the motor supply positive on pin 8 and the regulated logic supply on pin 16. Never join the two positive rails just because both wires are called VCC. The diagram shows the separate logic and motor supply paths. When using only the first bridge, tie pin 9 (second enable) LOW and unused inputs 10 and 15 LOW; leave unused outputs 11 and 14 disconnected.</p>
 <div class="warning"><strong>Check the current rating before powering the motor.</strong> Texas Instruments specifies the L293D for up to 600 mA continuous output current per channel, with a 1.2 A non-repetitive peak rating under the datasheet's stated conditions. A motor's starting or stall current can exceed its normal running current. If the motor can draw more than the driver can safely handle, use a driver with a suitable current and thermal rating instead. See the <a href="https://www.ti.com/product/L293D">Texas Instruments L293D product information and datasheet</a>.</div>
 <h2 id="direction">Forward, reverse and stop logic</h2>
 <p>The two direction inputs determine the polarity across the motor terminals. The table below describes the usual H-bridge behaviour for one channel. The exact coast or brake behaviour can depend on the driver and how the enable pin is used.</p>
@@ -105,10 +105,10 @@
 <div class="table-wrap"><table><thead><tr><th>IN1</th><th>IN2</th><th>Typical result</th></tr></thead><tbody><tr><td>HIGH</td><td>LOW</td><td>Rotate in one direction.</td></tr><tr><td>LOW</td><td>HIGH</td><td>Rotate in the opposite direction.</td></tr><tr><td>LOW</td><td>LOW</td><td>Both outputs are low; the enabled H-bridge electrically brakes the motor.</td></tr><tr><td>HIGH</td><td>HIGH</td><td>Both outputs are high; the enabled H-bridge also electrically brakes the motor.</td></tr></tbody></table></div>
 <p>If the motor turns opposite to your intended direction, swap the two motor leads with power disconnected or reverse the input states in the sketch. There is no universal clockwise direction because the viewing side and gearbox orientation affect what you see. When the enable input is LOW, the driver outputs become high impedance and the motor can coast.</p>
 <h2 id="code">Arduino code for BO motor direction and speed</h2>
-<p>The sketch below uses D5 as the L293D enable input and D7/D8 as direction inputs. On an Arduino Uno R3, D5 supports PWM. The example starts slowly, increases the PWM duty cycle, stops, then reverses the motor.</p>
+<p>The sketch below uses D5 as the L293D enable input and D8/D9 as direction inputs. On an Arduino Uno R3, D5 supports PWM. The example starts slowly, increases the PWM duty cycle, stops, then reverses the motor.</p>
 <pre class="codebox"><code>const byte enablePin = 5;  // L293D pin 1 (1,2EN)
-const byte input1 = 7;     // L293D pin 2 (1A)
-const byte input2 = 8;     // L293D pin 7 (2A)
+const byte input1 = 8;     // L293D pin 2 (1A)
+const byte input2 = 9;     // L293D pin 7 (2A)
 
 void setup() {
   pinMode(enablePin, OUTPUT);
@@ -157,7 +157,7 @@ void loop() {
 <h3>The Arduino restarts when the motor starts</h3>
 <p>The motor may be pulling the logic supply down through a shared or undersized power path. Use a suitable motor supply, keep motor current away from the Arduino's 5 V rail, make the required ground connection and add decoupling near the driver if the circuit design calls for it.</p>
 <h3>The motor runs but has weak torque</h3>
-<p>Check whether the supply voltage falls under load and whether the driver is dropping too much voltage. Also check the gearbox, wheel alignment and mechanical load. A driver that is too small for the motor can limit performance and overheat.</p>
+<p>Check whether the supply voltage falls under load and whether the driver is dropping too much voltage. Also check the gearbox, wheel alignment and mechanical load. For further diagnosis, see <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/bo-motor-not-working-arduino-troubleshooting">BO motor troubleshooting checks</a>. A driver that is too small for the motor can limit performance and overheat.</p>
 <h3>The driver becomes hot</h3>
 <p>Disconnect power and inspect the motor's stall current, supply voltage, wiring and mechanical load. Do not treat a brief peak-current rating as a continuous operating rating. Select a driver with adequate continuous current and thermal headroom.</p>
 <h3>The motor speed does not change</h3>
