@@ -34,6 +34,9 @@ on:
       - 'assets/58mm-bluetooth-thermal-printer-featured.svg'
       - 'nrf24l01-arduino-wireless-communication-wiring-code/index.html'
       - 'assets/nrf24l01-arduino-featured.svg'
+      - 'yf-s201-water-flow-sensor-arduino-wiring-code/index.html'
+      - 'assets/yf-s201-arduino-featured.svg'
+      - '.github/workflows/generate-missing-social-previews.yml'
   workflow_dispatch:
 
 permissions:
@@ -76,6 +79,7 @@ jobs:
               ("assets/arduino-4-channel-relay-featured.svg", "assets/social/arduino-4-channel-relay-module-arduino-wiring-code.jpg", "4-Channel Relay Module with Arduino", "Wiring • Four Inputs • Safe Testing", "Four-channel relay module with Arduino: IN1–IN4 wiring, active-LOW code, relay power and safe low-voltage testing. Original Vayuyaan guide."),
               ("assets/58mm-bluetooth-thermal-printer-featured.svg", "assets/social/58mm-bluetooth-thermal-printer-setup-troubleshooting.jpg", "58mm Bluetooth Thermal Printer", "Pairing • Printing • Troubleshooting", "58mm Bluetooth thermal printer setup and troubleshooting guide. Original Vayuyaan illustration."),
               ("assets/nrf24l01-arduino-featured.svg", "assets/social/nrf24l01-arduino-wireless-communication-wiring-code.jpg", "nRF24L01 with Arduino", "SPI Wiring • RF24 Library • Wireless Test", "nRF24L01+ Arduino wireless communication wiring, RF24 library and two-node test. Original Vayuyaan illustration."),
+              ("assets/yf-s201-arduino-featured.svg", "assets/social/yf-s201-water-flow-sensor-arduino-wiring-code.jpg", "YF-S201 Water Flow Sensor with Arduino", "Wiring • Pulse Counting • Calibration", "YF-S201 water flow sensor with Arduino: wiring, pulse counting, flow-rate calculations and calibration. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
