@@ -164,6 +164,7 @@ Serial.println(" m");</code></pre>
 <p>No. It measures pressure and temperature. The BME280 is the related Bosch sensor that also measures relative humidity.</p>
 <h3>Why does my module use 0x77 instead of 0x76?</h3>
 <p>The SDO address-selection pin commonly determines which of the two addresses is used. The I2C scanner shows the address that your assembled board currently responds to.</p>
+<p>If your project needs a separate probe for contact or liquid-temperature measurements rather than pressure and altitude, see the <a href="../ds18b20-arduino-waterproof-temperature-sensor/">DS18B20 waterproof temperature sensor wiring and Arduino guide</a>. The DS18B20 is a different sensor and does not measure barometric pressure.</p>
 <h3>Can BMP280 give exact altitude?</h3>
 <p>No. It provides a pressure-based estimate. Accuracy depends on reference sea-level pressure, weather, temperature effects, sensor quality and the installation. Recalibrate the reference when conditions change.</p>
 
