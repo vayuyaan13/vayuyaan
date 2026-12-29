@@ -77,6 +77,9 @@ jobs:
                   cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
                   image = Image.open("/tmp/social-preview.png").convert("RGB")
               except Exception as error:
+                  if Path(output).is_file() and Path(output).stat().st_size > 0:
+                      print(f"Source SVG could not be rendered ({source}): {error}; preserving existing preview {output}.")
+                      continue
                   print(f"Source SVG could not be rendered ({source}): {error}; using a branded typographic preview.")
                   import html
                   safe_title = html.escape(title)
