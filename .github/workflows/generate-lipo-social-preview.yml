@@ -1,0 +1,43 @@
+name: Generate LiPo article social preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - "3s-lipo-battery-11-1v-2200mah-guide/**"
+      - "assets/3s-lipo-battery-2200mah-featured.svg"
+      - ".github/workflows/generate-lipo-social-preview.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install SVG rendering libraries
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Render 1200 by 630 JPEG
+        run: |
+          python - <<'PY'
+          import io
+          import cairosvg
+          from PIL import Image
+          svg = "assets/3s-lipo-battery-2200mah-featured.svg"
+          png = cairosvg.svg2png(url=svg, output_width=1200, output_height=630)
+          image = Image.open(io.BytesIO(png)).convert("RGB")
+          image.save("assets/social/3s-lipo-battery-11-1v-2200mah-guide.jpg", "JPEG", quality=88, optimize=True, progressive=True)
+          PY
+      - name: Commit generated preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/social/3s-lipo-battery-11-1v-2200mah-guide.jpg
+          if git diff --cached --quiet; then
+            echo "Preview is already current."
+          else
+            git commit -m "Generate 3S LiPo article social preview"
+            git push
+          fi
