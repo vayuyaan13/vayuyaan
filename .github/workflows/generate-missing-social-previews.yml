@@ -82,6 +82,7 @@ jobs:
               ("assets/58mm-bluetooth-thermal-printer-featured.svg", "assets/social/58mm-bluetooth-thermal-printer-setup-troubleshooting.jpg", "58mm Bluetooth Thermal Printer", "Pairing • Printing • Troubleshooting", "58mm Bluetooth thermal printer setup and troubleshooting guide. Original Vayuyaan illustration."),
               ("assets/nrf24l01-arduino-featured.svg", "assets/social/nrf24l01-arduino-wireless-communication-wiring-code.jpg", "nRF24L01 with Arduino", "SPI Wiring • RF24 Library • Wireless Test", "nRF24L01+ Arduino wireless communication wiring, RF24 library and two-node test. Original Vayuyaan illustration."),
               ("assets/yf-s201-arduino-featured.svg", "assets/social/yf-s201-water-flow-sensor-arduino-wiring-code.jpg", "YF-S201 Water Flow Sensor with Arduino", "Wiring • Pulse Counting • Calibration", "YF-S201 water flow sensor with Arduino: wiring, pulse counting, flow-rate calculations and calibration. Original Vayuyaan illustration."),
+              ("assets/frontier-tm619h2-timer-featured.svg", "assets/social/frontier-tm619h2-digital-timer-programming.jpg", "Frontier TM619H2 Digital Timer", "Weekly Schedules • ON/OFF Events • AUTO Mode", "Frontier TM619H2 weekly digital timer programming guide. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
