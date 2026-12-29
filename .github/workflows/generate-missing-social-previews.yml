@@ -36,6 +36,8 @@ on:
       - 'assets/nrf24l01-arduino-featured.svg'
       - 'yf-s201-water-flow-sensor-arduino-wiring-code/index.html'
       - 'assets/yf-s201-arduino-featured.svg'
+      - 'frontier-tm619h2-digital-timer-programming/index.html'
+      - 'assets/frontier-tm619h2-timer-featured.svg'
       - '.github/workflows/generate-missing-social-previews.yml'
   workflow_dispatch:
 
