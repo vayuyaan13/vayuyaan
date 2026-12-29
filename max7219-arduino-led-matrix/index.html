@@ -81,7 +81,7 @@
 <p>If you install a different MAX7219 library, its class names and function calls may not match this sketch. Do not mix examples from different libraries without checking their documentation.</p>
 
 <h2 id="code">5. Upload a basic 8×8 test sketch</h2>
-<p>The sketch below initializes one MAX7219 device, clears the display, then shows a simple moving pattern. It is a software example; it has not been represented as a physical test on your particular module. Confirm the pin labels and library version before uploading.</p>
+<p>The sketch below initializes one MAX7219 device, clears the display, then repeatedly displays and clears a fixed pattern. It is a software example; it has not been represented as a physical test on your particular module. Confirm the pin labels and library version before uploading.</p>
 <pre><code>#include &lt;LedControl.h&gt;
 
 // DIN, CLK, CS/LOAD, number of MAX7219 devices
@@ -167,7 +167,7 @@ void loop() {
 <li><a href="https://www.analog.com/en/products/max7219.html">Analog Devices MAX7219 product documentation</a> — driver features and technical information.</li>
 </ul>
 <p class="article-sources">MAX7219 modules are sold in different layouts and may use different matrix orientations or current-setting components. Check the documentation for the exact module you own before applying power or connecting it to a different logic-voltage system.</p>
-<p>For more practical builds, browse the <a href="../arduino/">Arduino project and tutorial hub</a>, or continue with the <a href="../motor-drivers/">motor driver guide</a> when you are ready to combine a display with a moving project.</p>
+<p>For another matrix wiring example, see the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/max7219-8x8-led-matrix-arduino-wiring-code">MAX7219 LED matrix wiring and troubleshooting guide</a>. If the display resets under load, review the <a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power supply guide</a>.</p>
 </article>
 </div>
 </main>
