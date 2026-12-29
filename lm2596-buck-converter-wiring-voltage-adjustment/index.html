@@ -34,7 +34,7 @@
 <figure class="figure"><img src="../assets/lm2596-buck-converter-featured.svg" alt="Original illustration of an LM2596 adjustable buck converter module showing input, output and voltage adjustment" title="LM2596 adjustable buck converter module" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>A typical adjustable buck-converter breakout. Terminal placement and component ratings vary between module designs.</figcaption></figure>
 <div class="content">
 <p>A DC-DC buck converter is useful when a circuit needs a lower voltage than the available DC supply. A common example is reducing a 12V source to a regulated 5V rail for a suitable low-voltage project. The LM2596 is a switching step-down regulator family; adjustable breakout boards add an inductor, capacitors, diode and a small potentiometer to make a compact converter module.</p>
-<p>The Vayuyaan reference list includes an <a href="https://vayuyaan.com/shop/electronic-modules/lm2596-dc-dc-buck-converter-step-down-power-supply-module/">LM2596 DC-DC buck converter module</a>. Check the exact board markings and seller documentation before use. This tutorial explains the common adjustable layout rather than claiming every LM2596 board has identical components or ratings.</p>
+<p>A common choice is an <a href="https://vayuyaan.com/shop/electronic-modules/lm2596-dc-dc-buck-converter-step-down-power-supply-module/">LM2596 DC-DC buck converter module</a>. Check the exact board markings and seller documentation before use. This tutorial explains the common adjustable layout rather than claiming every LM2596 board has identical components or ratings.</p>
 <div class="callout"><strong>Before powering it:</strong> A buck converter only steps voltage down. Its input must be higher than the required output, within the limits of the specific module. Confirm polarity and voltage with a multimeter before connecting a microcontroller, sensor or other load.</div>
 
 <h2 id="how-it-works">1. What does an LM2596 buck converter do?</h2>
@@ -78,7 +78,7 @@
 <ul>
 <li>Start with a modest load rather than immediately testing at the board's advertised maximum current.</li>
 <li>Watch for excessive heating of the IC, inductor, diode, terminals or wires.</li>
-<li>Check that the input supply can provide the required power. The input current can be higher or lower than output current depending on voltage and efficiency.</li>
+<li>Check that the input supply can provide the required power. Estimate input power from the output voltage and current, allowing for conversion losses: input power is greater than output power during operation. Measure the input under load and leave margin for startup.</li>
 <li>For a microcontroller project, connect the converter's ground to the controller ground when a common reference is required.</li>
 <li>Keep motors and other noisy loads from disturbing sensitive circuits; consider separate supply paths and suitable filtering.</li>
 </ul>
@@ -93,6 +93,7 @@
 <tr><td>Output is unstable</td><td>Loose wiring, unsuitable input supply, poor connections or a damaged component.</td><td>Test with a stable supply and small load; inspect solder joints and terminals.</td></tr>
 </tbody></table></div>
 
+<p>For another step-by-step setup example, see the <a href="https://vayuyaan.wordpress.com/2026/06/13/lm2596-buck-converter-wiring-voltage-adjustment-testing/">LM2596 wiring and voltage testing guide</a>.</p>
 <h2 id="limits">7. Important ratings and safety limits</h2>
 <p>Do not treat “3A” in the IC name or datasheet as a universal continuous-current rating for every module sold online. The TI datasheet describes the regulator IC under specified operating conditions. A breakout board can reach its thermal or component limits well before that current in a particular setup. Use the module maker's rating when available, allow thermal margin and verify performance in the real enclosure and ambient temperature.</p>
 <p>Also distinguish the IC's maximum input rating from the rating of the complete board. Capacitors and other components on a module may have lower voltage limits. Never exceed the lowest applicable rating, and do not use an unverified module in a safety-critical power system.</p>

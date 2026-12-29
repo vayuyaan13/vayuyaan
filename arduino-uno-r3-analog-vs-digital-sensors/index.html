@@ -44,7 +44,8 @@
 </header>
 <figure class="content-figure"><img src="../assets/uno-analog-digital-featured.svg" alt="Arduino Uno R3 sensor signal types: analog voltage, digital HIGH or LOW and timed pulse input." width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Arduino Uno R3 sensor signal types: analog voltage, digital HIGH or LOW and timed pulse input. Original Vayuyaan illustration.</figcaption></figure>
 
-<article class="body">\n<p>For a worked analog gas-sensor example, see the <a href="../mq3-alcohol-sensor-arduino-wiring-code/">MQ-3 sensor with Arduino wiring, analog readings and calibration guide</a>.</p>
+<article class="body">
+<p>For a worked analog gas-sensor example, see the <a href="../mq3-alcohol-sensor-arduino-wiring-code/">MQ-3 sensor with Arduino wiring, analog readings and calibration guide</a>.</p>
 <p>The <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 beginner guide</a> covers the board's features and pin layout. This article focuses on one practical question that comes up when adding modules to a project: should the sensor connect to an analog input, a digital input, or a pair of timing pins?</p>
 <p>The answer depends on the signal coming out of the sensor module, not simply on whether the sensor detects light, distance or movement. An LDR voltage divider is read as an analog value; a common IR obstacle module can provide a digital threshold output; and an HC-SR04 reports distance through the duration of an echo pulse.</p>
 <h2>Analog and digital inputs: the difference</h2>
@@ -68,7 +69,7 @@
 </ul>
 <div class="note"><strong>Electrical check:</strong> The Uno R3 uses 5 V logic, but that does not mean every sensor board accepts 5 V. Confirm its supply and signal-voltage limits before connecting it. Connect grounds together when modules share signals, and never connect a motor directly to an Arduino I/O pin.</div>
 <h2>Example 1: read an LDR with analog input A0</h2>
-<p>A bare light-dependent resistor changes resistance as illumination changes. The Arduino measures voltage, not resistance, so place the LDR in a voltage divider with a fixed resistor. In this example, connect 5 V to one LDR leg, join the other LDR leg to A0, and connect a 10 kΩ resistor from that junction to GND. With this arrangement, the A0 voltage generally rises as the light gets brighter.</p>
+<p>A bare light-dependent resistor changes resistance as illumination changes. The Arduino measures voltage, not resistance, so place the LDR in a voltage divider with a fixed resistor. In this example, connect 5 V to one LDR leg, join the other LDR leg to A0, and connect a 10 kΩ resistor from that junction to GND. With this arrangement, the A0 voltage generally rises as the light gets brighter. Keep the voltage at A0 within the Uno input and selected ADC reference limits.</p>
 <pre><code>const byte ldrPin = A0;
 
 void setup() {
