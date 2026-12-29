@@ -127,7 +127,7 @@ void loop() {
 <h3>Can I use the MQ-3 with ESP32?</h3>
 <p>Only after checking the module's analog output voltage. ESP32 GPIO inputs are 3.3V-class and should not receive a 5V signal. Use a suitable divider or level-shifting arrangement and confirm the exact ESP32 board's ADC requirements.</p>
 
-<div class="sources"><strong>Technical references</strong><ul>
+<p>To understand how Arduino reads analog and digital sensor outputs, see the <a href="../arduino-uno-r3-analog-vs-digital-sensors/">Arduino Uno analog vs digital sensor guide</a>. You can also browse the <a href="../sensors/">sensor learning hub</a> for other module-specific wiring and testing guides.</p>\n<div class="sources"><strong>Technical references</strong><ul>
 <li><a href="https://www.winsen-sensor.com/product/mq-3b.html">Winsen MQ-3B product specifications</a> — heater, test conditions and conditioning guidance.</li>
 <li><a href="https://download.mikroe.com/documents/datasheets/MQ-3_datasheet.pdf">MQ-3 sensor datasheet (PDF)</a> — sensing element, standard test circuit and technical parameters.</li>
 <li><a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/">Arduino analogRead() reference</a> — analog input readings.</li>
