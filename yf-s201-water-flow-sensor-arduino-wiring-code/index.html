@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YF-S201 Water Flow Sensor with Arduino: Wiring & Code | Vayuyaan</title>
+<meta name="description" content="Connect a YF-S201 water flow sensor to Arduino Uno, count Hall-effect pulses, calculate litres per minute and calibrate the flow reading with a measured volume.">
+<meta name="excerpt" content="A practical YF-S201 Arduino guide covering its three-wire pinout, interrupt-based pulse counting, flow-rate calculations, volume measurement and calibration.">
+<meta name="keywords" content="YF-S201 Arduino, water flow sensor Arduino, YF-S201 wiring, water flow sensor code, flow rate calculation, pulses per litre, flow sensor calibration">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/yf-s201-water-flow-sensor-arduino-wiring-code/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides"><meta property="og:type" content="article"><meta property="og:title" content="YF-S201 Water Flow Sensor with Arduino: Wiring, Code and Calibration"><meta property="og:description" content="Wire the YF-S201 to Arduino Uno, count pulses with an interrupt and calibrate the flow and volume calculations."><meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/yf-s201-water-flow-sensor-arduino-wiring-code/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/yf-s201-arduino-featured.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="YF-S201 inline water flow sensor connected to an Arduino Uno for pulse-based flow measurement.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="YF-S201 Water Flow Sensor with Arduino"><meta name="twitter:description" content="Wiring, interrupt-based Arduino code, flow-rate calculations and practical calibration."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/yf-s201-arduino-featured.svg"><meta name="twitter:image:alt" content="YF-S201 water flow sensor and Arduino Uno measurement setup.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/yf-s201-water-flow-sensor-arduino-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/yf-s201-water-flow-sensor-arduino-wiring-code/"},"headline":"YF-S201 Water Flow Sensor with Arduino: Wiring, Code and Calibration","description":"Connect the YF-S201 Hall-effect water flow sensor to Arduino Uno, count pulses, calculate flow and volume, and calibrate the reading against a measured amount of water.","datePublished":"2026-06-19T23:15:00+05:30","dateModified":"2026-12-29T15:00:00+05:30","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","Practical Electronics"],"keywords":["YF-S201 Arduino","water flow sensor Arduino","YF-S201 wiring","water flow sensor code","flow rate calculation","pulses per litre","flow sensor calibration"],"image":"https://vayuyaan13.github.io/vayuyaan/assets/yf-s201-arduino-featured.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensors","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"YF-S201 with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/yf-s201-water-flow-sensor-arduino-wiring-code/"}]}]}</script>
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-shell{max-width:1160px;margin:auto;padding:28px 28px 80px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 32px}.crumb a{color:#66727c}.article-head{max-width:900px;margin:0 auto 34px;border-bottom:1px solid #e4e8eb;padding-bottom:28px}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 18px}.deck{font-size:1.15rem;line-height:1.75;color:#56636e;max-width:820px}.byline{font-size:.82rem;color:#7c8790;margin-top:18px}.layout{display:grid;grid-template-columns:205px minmax(0,760px);gap:48px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}.toc strong{font-size:.68rem;letter-spacing:.12em;color:#818b94}.toc a{font-size:.82rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1.02rem;line-height:1.78;color:#303b44}.body p{margin:0 0 18px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:42px 0 14px;scroll-margin-top:100px}.body h3{font-size:1.15rem;margin:24px 0 8px}.body ul,.body ol{padding-left:24px;margin:0 0 22px}.body li{margin:0 0 8px}.lead{font-size:1.13rem;color:#202b33}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.figure{margin:25px 0 30px}.figure img{display:block;width:100%;height:auto;border:1px solid #e1e6ea;border-radius:12px;background:#f8fafb}.figure figcaption{font-size:.8rem;color:#77828b;text-align:center;margin-top:8px}.table-wrap{overflow-x:auto;margin:20px 0 26px}.body table{border-collapse:collapse;width:100%;min-width:500px;font-size:.88rem;line-height:1.55}.body th,.body td{border:1px solid #e1e6e9;padding:11px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{overflow-x:auto;white-space:pre;padding:17px;background:#111a22;color:#e9f1f4;border-radius:9px;font-size:.85rem;line-height:1.55}.body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.related{margin-top:34px;padding:20px;border:1px solid #e2e7eb;border-radius:12px;background:#fafbfc}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:22px}.toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));order:-1}.toc strong{grid-column:1/-1}}@media(max-width:560px){.article-shell{padding:22px 18px 55px}.article-head h1{font-size:2.25rem}.toc{grid-template-columns:1fr}.body pre{font-size:.76rem;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav"><a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a><div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button></nav></header>
+<main id="main-content" class="article-shell"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../sensors/">Sensors</a> › YF-S201 water flow measurement</nav>
+<header class="article-head"><span class="eyebrow">SENSORS · ARDUINO UNO · PRACTICAL GUIDE</span><h1>YF-S201 Water Flow Sensor with Arduino: Wiring, Code and Calibration</h1><p class="deck">Measure water flow with a YF-S201 Hall-effect sensor and Arduino Uno. Learn the three-wire connection, count pulses with an interrupt, convert frequency into litres per minute, and calibrate the result against a measured volume.</p><p class="byline">Vayuyaan Editorial Team · Published 19 June 2026, 11:15 PM IST · Updated 29 December 2026 · 7–9 min read</p></header>
+<div class="layout"><aside class="toc" aria-label="Table of contents"><strong>ON THIS PAGE</strong><a href="#working">How the sensor works</a><a href="#parts">Parts and pinout</a><a href="#wiring">Arduino wiring</a><a href="#calculation">Flow calculations</a><a href="#code">Arduino code</a><a href="#calibrate">Calibration</a><a href="#test">Testing and troubleshooting</a><a href="#limits">Limitations and safety</a></aside>
+<article class="body">
+<p class="lead">A YF-S201 does not send a ready-made litres-per-minute value to the Arduino. Water turns a small rotor inside the sensor; a Hall-effect pickup converts that rotation into electrical pulses. The Arduino counts those pulses and applies a conversion factor. Because the factor varies between sensor batches and installations, a measured-volume calibration is important when the reading matters.</p>
+<figure class="figure"><img src="../assets/yf-s201-arduino-featured.svg" width="1200" height="630" alt="YF-S201 inline water flow sensor connected to an Arduino Uno for pulse-based flow measurement." title="YF-S201 water flow sensor with Arduino" fetchpriority="high"><figcaption>Concept illustration of an inline flow sensor connected to an Arduino. It is not a photograph or a calibrated test result.</figcaption></figure>
+<h2 id="working">How the YF-S201 water flow sensor works</h2>
+<p>The YF-S201 is an inline turbine-style flow sensor. Water passing through its body rotates an impeller. A magnet attached to the rotor passes a Hall-effect sensor, which switches the output and produces a pulse train. Faster flow generally produces a higher pulse frequency; counting pulses over time gives an estimate of flow rate, while counting the total pulses estimates the volume that passed through the sensor.</p>
+<p>The sensor is intended for basic flow monitoring, such as a small water dispenser, irrigation prototype or tank-filling monitor. It is not a certified billing meter or a precision instrument. The commonly quoted nominal relationship is about 450 pulses per litre, or a frequency of roughly 7.5Hz for each litre per minute. Treat those as starting values, not guaranteed calibration constants. See the <a href="https://wiki.seeedstudio.com/Water-Flow-Sensor/">Seeed Studio flow-sensor explanation</a> and <a href="https://www.handsontec.com/dataspecs/sensor/Water%20Flow%20Sensor.pdf">YF-S201B user guide</a>.</p>
+<h2 id="parts">Parts and wire identification</h2>
+<ul><li>One YF-S201 three-wire water flow sensor.</li><li>Arduino Uno R3 or a compatible 5V Arduino board.</li><li>Three jumper wires and a USB cable.</li><li>A short section of compatible water tubing and suitable fittings.</li><li>A container or measuring jug for calibration.</li></ul>
+<p>Common wire colours are red for supply, black for ground and yellow for the pulse output. Check the labels or documentation supplied with your exact sensor; wire colours and connector arrangements can vary between clones.</p>
+<h2 id="wiring">Connect the YF-S201 to Arduino Uno</h2>
+<figure class="figure"><img src="../assets/yf-s201-arduino-wiring.svg" width="1200" height="720" alt="YF-S201 water flow sensor wiring to Arduino Uno: red VCC to 5V, black ground to GND and yellow pulse output to digital pin D2." title="YF-S201 Arduino Uno wiring diagram"><figcaption>For the common three-wire version, connect the pulse output to D2, one of the Uno's external-interrupt pins.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Sensor wire</th><th>Arduino Uno</th><th>Role</th></tr></thead><tbody><tr><td>Red (VCC)</td><td>5V</td><td>Sensor supply. Confirm the allowed voltage on your module.</td></tr><tr><td>Black (GND)</td><td>GND</td><td>Shared electrical reference.</td></tr><tr><td>Yellow (OUT)</td><td>D2</td><td>Pulse output counted by an external interrupt.</td></tr></tbody></table></div>
+<div class="note"><strong>Do not guess the supply voltage.</strong> Many YF-S201 versions are specified for a 5V supply, while clone documentation can differ. Check the actual unit. The common 5V output signal is suitable for an Uno input, but it must not be connected directly to a 3.3V-only ESP32 GPIO. Use an appropriate level shifter or divider for a 3.3V microcontroller if the output can reach 5V.</div>
+<h2 id="calculation">Understand the flow-rate calculation</h2>
+<p>A commonly used nominal factor for YF-S201 is:</p>
+<p><strong>Frequency (Hz) ≈ 7.5 × flow rate (L/min)</strong></p>
+<p>Rearranging it gives:</p>
+<p><strong>Flow rate (L/min) ≈ frequency (Hz) ÷ 7.5</strong></p>
+<p>For total volume, the commonly quoted nominal factor is about 450 pulses per litre:</p>
+<p><strong>Volume (L) ≈ total pulse count ÷ 450</strong></p>
+<p>For example, 75 pulses counted in one second corresponds to a nominal frequency of 75Hz and a calculated flow rate of about 10L/min. This is only an illustration using the nominal factor; it is not a measured result or a promise of sensor accuracy. Real readings depend on the sensor, water pressure, plumbing, orientation and flow conditions.</p>
+<h2 id="code">Arduino Uno code: count pulses and print flow rate</h2>
+<p>The sketch below uses the Uno's interrupt on D2 so pulses can be counted while the main loop handles serial output. It reports a one-second flow-rate estimate and a running volume estimate. The nominal factors are defined at the top so you can replace them after calibration.</p>
+<pre><code>const byte FLOW_PIN = 2; // Uno external interrupt pin
+const float HZ_PER_LPM = 7.5; // nominal YF-S201 factor
+const float PULSES_PER_LITRE = 450.0; // nominal starting value
+
+volatile unsigned long pulseCount = 0;
+unsigned long previousMillis = 0;
+unsigned long totalPulses = 0;
+
+void countFlowPulse() {
+  pulseCount++;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(FLOW_PIN, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(FLOW_PIN),
+                  countFlowPulse, RISING);
+  previousMillis = millis();
+  Serial.println("YF-S201 flow monitor");
+}
+
+void loop() {
+  unsigned long now = millis();
+  unsigned long elapsed = now - previousMillis;
+
+  if (elapsed >= 1000) {
+    unsigned long pulses;
+
+    noInterrupts();
+    pulses = pulseCount;
+    pulseCount = 0;
+    interrupts();
+
+    previousMillis = now;
+    totalPulses += pulses;
+
+    float frequencyHz = pulses * 1000.0 / elapsed;
+    float flowLpm = frequencyHz / HZ_PER_LPM;
+    float totalLitres = totalPulses / PULSES_PER_LITRE;
+
+    Serial.print("Flow: ");
+    Serial.print(flowLpm, 2);
+    Serial.print(" L/min | Total: ");
+    Serial.print(totalLitres, 3);
+    Serial.println(" L");
+  }
+}</code></pre>
+<p>The interrupt routine does only one job: increment a counter. The main loop briefly disables interrupts while it copies and clears that counter, preventing a pulse from being lost during the read. The displayed total is based on the nominal pulses-per-litre value until you calibrate it.</p>
+<h2 id="calibrate">Calibrate the sensor with a measured volume</h2>
+<ol><li>Install the sensor in the direction shown by the arrow on its body. Keep the pipe full and remove air pockets where practical.</li><li>Reset the Arduino and start the flow through the sensor into a measuring container.</li><li>Stop at a known volume, such as 1 litre, and note the total pulse count. Use a larger volume if the flow is irregular and your setup allows it.</li><li>Calculate your factor: <strong>pulses per litre = counted pulses ÷ measured litres</strong>.</li><li>Replace <code>PULSES_PER_LITRE</code> in the sketch with that value. To calibrate flow rate separately, compare the indicated rate with a timed, measured collection and adjust <code>HZ_PER_LPM</code> if needed.</li><li>Repeat the test at more than one flow rate. If the error changes significantly with flow, do not assume one constant will correct the entire operating range.</li></ol>
+<p>Calibration is specific to the sensor and plumbing arrangement. Recheck it if you change the pipe diameter, fittings, orientation or operating conditions.</p>
+<h2 id="test">Testing and common troubleshooting</h2>
+<h3>The serial monitor always shows zero</h3><p>Check the supply and ground, verify the yellow output wire reaches D2, confirm the correct interrupt pin for your Arduino board, and make sure water is actually moving through the sensor in the marked direction. Test the output with a suitable meter or logic analyser if available.</p>
+<h3>The flow reading jumps or looks too high</h3><p>Check for loose connections, electrical noise, air bubbles, an uneven water supply or an unstable pipe arrangement. Use short signal wires and a stable sensor supply. Compare the pulse count against a measured volume rather than relying on a single instantaneous reading.</p>
+<h3>The total volume is inaccurate</h3><p>The nominal 450-pulse-per-litre figure may not match your particular sensor. Calibrate against a measured amount of water and update the pulses-per-litre constant. Also verify that the counter is not being reset unexpectedly during operation.</p>
+<h3>Using a 3.3V board</h3><p>Do not assume that a 5V pulse output is safe for a 3.3V GPIO. Confirm the electrical output of your specific module and add a suitable level shifter or divider where required. A shared ground is still necessary.</p>
+<h2 id="limits">Installation limits and water safety</h2>
+<p>Follow the flow-direction arrow and the installation orientation specified by the supplier. Avoid exceeding the pressure, temperature and liquid-compatibility limits in the documentation for your exact sensor. The sensor is intended for compatible liquids and plumbing conditions; do not use it with corrosive fluids or outside its stated ratings.</p>
+<p>Keep the Arduino, USB connection and exposed wiring dry. Use proper hose fittings and check for leaks before powering the electronics. This is a low-voltage learning project, not a certified safety, medical or billing system.</p>
+<p>For another sensor project, see the <a href="../sensors/">Vayuyaan sensor learning hub</a>. If you need the component itself, refer to the <a href="https://vayuyaan.com/shop/sensor/yf-s201-water-flow-sensor-with-1-30-liter-min-flow-rate/">YF-S201 water flow sensor listing</a> for the product reference and confirm the specifications of the unit supplied.</p>
+<div class="related"><strong>Key takeaway:</strong> the Arduino counts pulses; it does not directly measure litres. Use the published conversion factor only as a starting point, then calibrate your own sensor with a known volume before relying on the result.</div>
+</article></div></main>
+<footer class="site-footer mobile-reference-footer"><div class="footer-about"><a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan — Let’s fly together" width="394" height="109"></a><p>Practical electronics tutorials, Arduino and ESP32 projects, sensor guides and robotics ideas for makers and students.</p></div><div class="footer-accordion-grid"><section class="footer-group"><h2 class="footer-group-title">Sensor guides</h2><div class="footer-group-links"><a href="../sensors/">Sensor learning hub</a><a href="../hc-sr04-ultrasonic-sensor-guide/">HC-SR04 ultrasonic sensor guide</a><a href="../ds18b20-arduino-waterproof-temperature-sensor/">DS18B20 Arduino guide</a></div></section></div><div class="footer-bottom"><span>© Vayuyaan · Practical electronics and robotics learning</span><a href="../">Learning hub home</a></div></footer>
+<script>(()=>{const b=document.querySelector(".menu"),n=document.querySelector(".navlinks");if(!b||!n)return;const close=()=>{n.classList.remove("mobile-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open navigation menu");};b.addEventListener("click",()=>{const open=n.classList.toggle("mobile-open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("mobile-open")){close();b.focus();}});})();</script></body></html>
