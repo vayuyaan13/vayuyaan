@@ -134,7 +134,7 @@ void loop() {
 <p>After uploading, the display should show three lines of text. The drawing commands update a memory buffer first. The final <code>display.display()</code> call transfers that buffer to the OLED; without it, your sketch can run while the visible screen remains unchanged.</p>
 <p>If you use a different controller, a different interface or a different resolution, select a compatible library and constructor rather than repeatedly changing random values in this example.</p>
 <h2 id="resolution">What does 0.96 inch mean? Size and resolution explained</h2>
-<p>Physical size and pixel resolution are two separate specifications. The 0.96-inch label refers to the approximate diagonal of the active display area. Resolution describes how many individual pixels the controller can address. A 128 × 64 panel has 8,192 pixels; a 128 × 32 panel has 4,096.</p>
+<p>Physical size and pixel resolution are two separate specifications. The 0.96-inch label refers to the approximate diagonal of the active display area. Resolution describes how many individual pixels the controller can address. See the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/0-96-inch-oled-display-size-resolution-pinout">OLED dimensions, resolution and pinout guide</a> for help identifying your module. A 128 × 64 panel has 8,192 pixels; a 128 × 32 panel has 4,096.</p>
 <div class="table-wrap"><table><thead><tr><th>Specification</th><th>What it tells you</th><th>What to verify</th></tr></thead><tbody>
 <tr><td>Diagonal size</td><td>Approximate visible screen size.</td><td>Do not treat it as the PCB's outside dimensions.</td></tr>
 <tr><td>Resolution</td><td>Pixel columns × rows, often 128 × 64 or 128 × 32.</td><td>Use matching SCREEN_WIDTH and SCREEN_HEIGHT values.</td></tr>
