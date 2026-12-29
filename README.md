@@ -12,6 +12,7 @@ https://vayuyaan13.github.io/vayuyaan/
 - [Write for Us](https://vayuyaan13.github.io/vayuyaan/write-for-us/)
 
 ## Recent practical guides
+- [DS18B20 with Arduino: Waterproof Probe Wiring, Code and Troubleshooting](https://vayuyaan13.github.io/vayuyaan/ds18b20-arduino-waterproof-temperature-sensor/)
 - [Arduino Automatic Plant Watering System: Soil Sensor, Relay and Pump](https://vayuyaan13.github.io/vayuyaan/arduino-automatic-plant-watering-system/)
 - [DFPlayer Mini with Arduino Uno: Wiring, Code and Troubleshooting](https://vayuyaan13.github.io/vayuyaan/dfplayer-mini-arduino-mp3-audio-guide/)
 
