@@ -319,7 +319,7 @@ def main() -> int:
     for page, parser in parsed_pages.items():
         rel = page.relative_to(ROOT).as_posix()
         for raw in parser.links:
-            if raw.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+            if raw.startswith(("mailto:", "tel:", "javascript:", "data:")):
                 continue
             target, fragment = local_target(page, raw)
             if target is None:
