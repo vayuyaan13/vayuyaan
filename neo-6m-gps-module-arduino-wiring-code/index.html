@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEO-6M GPS Module with Arduino: Wiring, Code & Troubleshooting | Vayuyaan</title>
+<meta name="description" content="Connect a NEO-6M GPS module to Arduino Uno, read latitude and longitude with TinyGPSPlus, understand UART wiring and fix common GPS data and satellite-lock issues.">
+<meta name="excerpt" content="A practical NEO-6M GPS guide covering Arduino Uno UART wiring, safe power and logic levels, TinyGPSPlus code, first satellite fix and troubleshooting.">
+<meta name="keywords" content="NEO-6M GPS module with Arduino, NEO-6M Arduino wiring, GPS module Arduino code, TinyGPSPlus, GPS module TX RX, NEO-6M troubleshooting">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NEO-6M GPS Module with Arduino: Wiring, Code &amp; Troubleshooting">
+<meta property="og:description" content="Wire a NEO-6M GPS receiver to Arduino Uno, parse NMEA data with TinyGPSPlus and troubleshoot missing GPS fixes.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/">
+<meta name="vayuyaan:no-social-preview" content="true">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NEO-6M GPS Module with Arduino: Wiring, Code &amp; Troubleshooting">
+<meta name="twitter:description" content="Arduino Uno wiring, TinyGPSPlus example code, GPS fix tips and troubleshooting for the NEO-6M receiver.">
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<style>
+.article-shell{max-width:1160px;margin:auto;padding:28px 28px 80px}.crumb{font-size:.82rem;color:#74808a;margin:8px 0 32px}.crumb a{color:#66727c}.article-head{max-width:900px;margin:0 auto 34px;border-bottom:1px solid #e4e8eb;padding-bottom:28px}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#8a6800}.article-head h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 18px}.deck{font-size:1.15rem;line-height:1.75;color:#56636e;max-width:820px}.byline{font-size:.82rem;color:#7c8790;margin-top:18px}.layout{display:grid;grid-template-columns:190px minmax(0,760px);gap:40px;justify-content:center}.toc{position:sticky;top:100px;align-self:start;border-left:2px solid #e2e7ea;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}.toc strong{font-size:.68rem;letter-spacing:.12em;color:#818b94}.toc a{font-size:.82rem;color:#68747e;text-decoration:none;line-height:1.4}.body{min-width:0;font-size:1rem;line-height:1.72;color:#303b44}.body p{margin:0 0 16px}.body a{color:#765800;text-underline-offset:3px}.body h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.03em;margin:38px 0 12px;scroll-margin-top:100px}.body h3{font-size:1.15rem;margin:22px 0 7px}.body ul,.body ol{padding-left:24px;margin:0 0 22px}.body li{margin:0 0 8px}.lead{font-size:1.13rem;color:#202b33}.note{background:#fff8e2;border-left:4px solid #fb9320;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.warning{background:#fff1ec;border-left:4px solid #c94b35;padding:18px 21px;margin:24px 0;border-radius:0 8px 8px 0}.figure{margin:22px 0 26px}.figure img{display:block;width:100%;height:auto;border:1px solid #e1e6ea;border-radius:10px;background:#f8fafb}.figure figcaption{font-size:.8rem;color:#77828b;text-align:center;margin-top:8px}.table-wrap{overflow-x:auto;margin:20px 0 26px}.body table{border-collapse:collapse;width:100%;min-width:540px;font-size:.88rem;line-height:1.55}.body th,.body td{border:1px solid #e1e6e9;padding:11px;text-align:left;vertical-align:top}.body th{background:#f3f6f7}.body pre{max-width:100%;overflow-x:auto;white-space:pre;background:#111a22;color:#f5f7f8;border-radius:9px;padding:17px;font:.84rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:15px 0 23px}.body code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}.body pre code{font-size:1em}.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}.related a{display:block;padding:15px;border:1px solid #e0e6ea;border-radius:10px;text-decoration:none;background:#fff}.related strong{display:block;color:#182431;margin-bottom:5px}.related span{font-size:.88rem;color:#596672}.sources{border-top:1px solid #e3e8eb;padding-top:18px;margin-top:34px;font-size:.82rem;color:#66727c;line-height:1.65}.sources li{margin-bottom:8px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:18px}.toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;padding:13px 15px;border:1px solid #e5e9ec;border-radius:9px;background:#fbfcfc}.toc strong{grid-column:1/-1;margin-bottom:4px}}
+@media(max-width:560px){.article-shell{padding:18px 18px 48px}.crumb{margin:5px 0 22px;font-size:.78rem}.article-head{margin-bottom:22px;padding-bottom:20px}.article-head h1{font-size:clamp(2rem,8.2vw,2.35rem);line-height:1.1;letter-spacing:-.045em;margin:11px 0 12px}.deck{font-size:.98rem;line-height:1.58}.byline{font-size:.76rem;line-height:1.5}.body{font-size:.94rem;line-height:1.65}.body p{margin-bottom:14px}.body h2{font-size:1.42rem;margin:29px 0 9px}.body h3{font-size:1.04rem;margin:19px 0 6px}.body ul,.body ol{padding-left:21px;margin-bottom:17px}.note,.warning{padding:13px 15px;margin:18px 0}.body pre{font-size:.72rem;line-height:1.5;padding:12px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}.body table{font-size:.78rem}.body th,.body td{padding:8px}.related{grid-template-columns:1fr}.sources{font-size:.78rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/"},"headline":"NEO-6M GPS Module with Arduino: Wiring, Code and Troubleshooting","description":"Connect a NEO-6M GPS receiver to Arduino Uno, read latitude and longitude with TinyGPSPlus, understand UART wiring and troubleshoot missing GPS fixes.","image":["https://vayuyaan13.github.io/vayuyaan/assets/neo-6m-gps-arduino-wiring.svg"],"datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","GPS"],"keywords":["NEO-6M GPS module with Arduino","NEO-6M Arduino wiring","GPS module Arduino code","TinyGPSPlus","GPS module TX RX","NEO-6M troubleshooting"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"NEO-6M GPS Module with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog &amp; tutorials</a><a href="https://vayuyaan.com/shop/">Shop electronic components</a><a class="nav-cta" href="https://vayuyaan.com/">Vayuyaan.com ↗</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content" class="article-shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../sensors/">Sensor Guides</a> / NEO-6M GPS Module with Arduino</nav>
+<header class="article-head">
+<span class="eyebrow">SENSORS · ARDUINO · GPS RECEIVER</span>
+<h1>NEO-6M GPS Module with Arduino: Wiring, Code and Troubleshooting</h1>
+<p class="deck">Connect a NEO-6M GPS receiver to an Arduino Uno, read latitude and longitude, and understand the UART wiring, power requirements and satellite-fix checks that matter when a GPS module appears not to work.</p>
+<p class="byline">By Vayuyaan Editorial Team · Published 29 December 2026 · Category: <a href="../sensors/">Sensors</a>, <a href="../arduino/">Arduino Guides</a></p>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="On this page"><strong>ON THIS PAGE</strong>
+<a href="#how-it-works">How it works</a><a href="#pins">Pins and specifications</a><a href="#wiring">Arduino wiring</a><a href="#library">Install TinyGPSPlus</a><a href="#code">Arduino code</a><a href="#first-fix">Get a GPS fix</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQs</a>
+</nav>
+<article class="body">
+<p class="lead">The NEO-6M is a GPS receiver that sends location and navigation data over a serial connection. With an Arduino Uno, you can read that stream and extract coordinates, altitude, speed and the number of satellites being tracked. The important details are to cross the UART data lines, use a suitable supply for your particular breakout board, and give the antenna a clear view of the sky.</p>
+<p>This guide uses the common NEO-6M breakout-board layout and Arduino Uno software serial pins. Board layouts and voltage protection vary, so check the markings and documentation for your exact module before powering it.</p>
+
+<h2 id="how-it-works">How the NEO-6M works</h2>
+<p>The receiver listens for signals from GPS satellites and calculates a position when it has enough usable satellite data. It normally sends this information as NMEA sentences over UART. These sentences are readable text records containing fields such as latitude, longitude, time, altitude and satellite status.</p>
+<p>The Arduino does not calculate the position from raw satellite signals. It reads the serial data and a parser such as <a href="https://github.com/mikalhart/TinyGPSPlus">TinyGPSPlus</a> extracts the fields from the NMEA stream. TinyGPSPlus supports location, date, time, altitude, speed and course data.</p>
+<div class="note"><strong>GPS is receive-only for this example.</strong> The Arduino only needs to read the module's TX output. The module's RX input is optional unless you plan to send configuration commands.</div>
+
+<h2 id="pins">NEO-6M pins and key specifications</h2>
+<p>Most breakout boards expose four main connections. The names are usually printed beside the header, but the order can differ between boards.</p>
+<div class="table-wrap"><table><thead><tr><th>Pin</th><th>Purpose</th><th>Arduino connection</th></tr></thead><tbody>
+<tr><td>VCC</td><td>Power input for the breakout board.</td><td>Use the voltage specified for your exact board.</td></tr>
+<tr><td>GND</td><td>Common electrical ground.</td><td>Arduino GND.</td></tr>
+<tr><td>TX</td><td>Serial data transmitted by the GPS receiver.</td><td>Arduino D4 (SoftwareSerial RX).</td></tr>
+<tr><td>RX</td><td>Serial data received by the GPS receiver.</td><td>Optional: Arduino D3 through suitable 3.3V logic-level protection.</td></tr>
+</tbody></table></div>
+<p>The u-blox NEO-6M receiver module itself has a 2.7–3.6V supply range. Many hobby breakout boards add a regulator and may accept a wider input range, but that is a board-level feature, not a property to assume for every NEO-6M board. Check the board's VCC rating before connecting it to 5V.</p>
+<p>The NEO-6 family supports UART and NMEA output. Common NEO-6M breakout configurations use 9600 baud by default, but the configured baud rate can be changed. If your module sends no readable data, confirm its actual baud rate rather than assuming every board is configured identically.</p>
+
+<h2 id="wiring">NEO-6M GPS module to Arduino Uno wiring</h2>
+<figure class="figure">
+<img src="../assets/neo-6m-gps-arduino-wiring.svg" alt="Original wiring diagram showing NEO-6M GPS VCC and GND connections, GPS TX to Arduino Uno D4, and optional Arduino D3 to GPS RX through a logic-level shifter." width="1200" height="650" loading="lazy" decoding="async">
+<figcaption>Original NEO-6M to Arduino Uno UART wiring. The module's TX connects to the Arduino's software-serial RX pin.</figcaption>
+</figure>
+<p>For the receive-only sketch below, make these three connections:</p>
+<ol>
+<li>Connect the GPS board's <strong>GND</strong> to Arduino <strong>GND</strong>.</li>
+<li>Connect GPS <strong>TX</strong> to Arduino digital pin <strong>D4</strong>.</li>
+<li>Connect GPS <strong>VCC</strong> to a supply that matches the breakout board's stated input range.</li>
+</ol>
+<p>In the code, D4 is the Arduino's software-serial receive pin. This is why GPS TX goes to D4. UART transmit and receive lines cross: one device's TX feeds the other device's RX.</p>
+<div class="warning"><strong>Do not assume the GPS RX pin is 5V tolerant.</strong> If you connect Arduino D3 (a 5V logic output on an Uno) to a 3.3V-only GPS RX input, use a suitable logic-level shifter or resistor divider. That wire is not needed for the receive-only example, so you can leave GPS RX disconnected.</div>
+<p>Keep the GPS antenna facing upward and away from large metal surfaces where practical. For the first location fix, test outdoors with a clear view of the sky rather than expecting a reliable fix beside a window or deep inside a building.</p>
+
+<h2 id="library">Install the TinyGPSPlus library</h2>
+<ol>
+<li>Open Arduino IDE and choose <strong>Sketch → Include Library → Manage Libraries</strong>.</li>
+<li>Search for <strong>TinyGPSPlus</strong>.</li>
+<li>Install the library by Mikal Hart.</li>
+<li>Keep the Arduino Uno connected to the computer for code upload and Serial Monitor output.</li>
+</ol>
+<p>The sketch uses the built-in <code>SoftwareSerial</code> library to keep the Uno's hardware serial port free for USB communication with the Serial Monitor. This lets the GPS module use D4 and D3 while the monitor remains available on the USB connection.</p>
+
+<h2 id="code">Arduino code for NEO-6M GPS latitude and longitude</h2>
+<p>This example reads NMEA characters from the GPS receiver and prints a new location when the parser receives an updated position. It also reports the satellite count when that field is available.</p>
+<pre><code>#include &lt;TinyGPSPlus.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+
+static const uint8_t GPS_RX_PIN = 4;  // Arduino receives from GPS TX
+static const uint8_t GPS_TX_PIN = 3;  // Optional Arduino-to-GPS line
+static const uint32_t GPS_BAUD = 9600;
+
+TinyGPSPlus gps;
+SoftwareSerial gpsSerial(GPS_RX_PIN, GPS_TX_PIN);
+
+bool noDataWarningShown = false;
+
+void setup() {
+  Serial.begin(115200);
+  gpsSerial.begin(GPS_BAUD);
+
+  Serial.println(F("NEO-6M GPS receiver test"));
+  Serial.println(F("Waiting for NMEA data..."));
+}
+
+void loop() {
+  while (gpsSerial.available() &gt; 0) {
+    gps.encode(gpsSerial.read());
+  }
+
+  if (gps.location.isUpdated()) {
+    Serial.print(F("Latitude: "));
+    Serial.println(gps.location.lat(), 6);
+
+    Serial.print(F("Longitude: "));
+    Serial.println(gps.location.lng(), 6);
+
+    if (gps.altitude.isValid()) {
+      Serial.print(F("Altitude (m): "));
+      Serial.println(gps.altitude.meters(), 1);
+    }
+
+    if (gps.speed.isValid()) {
+      Serial.print(F("Speed (km/h): "));
+      Serial.println(gps.speed.kmph(), 1);
+    }
+
+    if (gps.satellites.isValid()) {
+      Serial.print(F("Satellites: "));
+      Serial.println(gps.satellites.value());
+    }
+
+    Serial.println();
+  }
+
+  if (millis() &gt; 5000 &amp;&amp; gps.charsProcessed() &lt; 10 &amp;&amp; !noDataWarningShown) {
+    Serial.println(F("No GPS data received. Check power, TX/RX wiring and baud rate."));
+    noDataWarningShown = true;
+  }
+}</code></pre>
+<p>Upload the sketch, open Serial Monitor and set its baud rate to <strong>115200</strong>. The GPS serial link in this example is set to <strong>9600</strong>; these are two separate baud rates. If your board is configured for a different GPS baud rate, change <code>GPS_BAUD</code> to match it.</p>
+<p>The first valid position may take longer than later updates. Until the receiver has a valid fix, the sketch will not print latitude and longitude. A blank location is not proof that the UART wiring is wrong; check whether NMEA characters are arriving and whether the receiver can see enough satellites.</p>
+
+<h2 id="first-fix">How to get the first GPS fix</h2>
+<ul>
+<li>Test outdoors with the antenna facing the open sky.</li>
+<li>Keep the receiver still while it searches for satellites.</li>
+<li>Allow extra time after a cold start or after the module has been moved a long distance.</li>
+<li>Keep the antenna away from metal plates, large batteries and noisy switching electronics where possible.</li>
+<li>Check that the module is receiving power within its board's specified range.</li>
+</ul>
+<p>Position accuracy depends on satellite geometry, antenna quality, signal conditions and the receiver configuration. Treat the coordinates as an estimate, not as survey-grade positioning. The NEO-6M product summary lists a nominal position accuracy figure under specified test conditions; real results can be worse in obstructed environments.</p>
+
+<h2 id="troubleshooting">NEO-6M GPS troubleshooting</h2>
+<h3>1. No characters or data in Serial Monitor</h3>
+<p>Check that GPS TX goes to Arduino D4, the grounds are connected, the board is powered correctly and the GPS baud rate matches the sketch. If you have a USB-to-UART adapter, you can use it to inspect the receiver's serial output separately; see the <a href="../usb-to-uart-converter-pinout-wiring-loopback-test/">USB-to-UART pinout and loopback test guide</a>.</p>
+<h3>2. Random symbols or unreadable characters</h3>
+<p>The serial baud rates do not match. Try the module's documented default, commonly 9600 baud on NEO-6M breakout boards, then confirm the setting for your particular board. Also make sure the Serial Monitor is set to 115200 for this sketch.</p>
+<h3>3. NMEA data appears, but latitude and longitude stay blank</h3>
+<p>The receiver may not have a valid satellite fix yet. Move outdoors, give the antenna a clear view and wait. The parser only prints coordinates after <code>gps.location.isUpdated()</code> becomes true.</p>
+<h3>4. The module repeatedly resets or disconnects</h3>
+<p>Check the supply voltage and available current for the breakout board. Avoid powering the module from an unsuitable pin or a weak supply. Confirm that the board's regulator is present before using a 5V input.</p>
+<h3>5. The Arduino uploads code but the GPS stops responding</h3>
+<p>Keep the GPS serial pins separate from the Uno's USB hardware serial pins D0 and D1. In this example, the GPS uses D4 and D3 through <code>SoftwareSerial</code>, leaving the USB serial connection available for uploads and monitoring.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Can I connect a NEO-6M GPS module directly to Arduino Uno?</h3>
+<p>You can connect a compatible breakout board to an Uno using UART, provided its power input and signal-level requirements are respected. Do not assume a bare NEO-6M receiver can be powered from 5V.</p>
+<h3>Why does GPS TX connect to Arduino RX?</h3>
+<p>UART transmit and receive lines cross between devices. The GPS sends data from its TX pin, so that signal must reach the Arduino's RX pin.</p>
+<h3>Does the NEO-6M need internet access?</h3>
+<p>No. It receives satellite signals directly. Internet access is not required to calculate a position, although external assistance data can affect acquisition time on some systems.</p>
+<h3>Can the NEO-6M work indoors?</h3>
+<p>It may receive weak or intermittent signals near windows, but buildings and roofs can block or weaken satellite signals. For initial testing, use an outdoor location with a clear sky view.</p>
+<h3>What is the default baud rate of a NEO-6M module?</h3>
+<p>Many NEO-6M breakout boards use 9600 baud by default. The receiver can be configured for other rates, so check the board documentation or inspect its serial output if the expected data does not appear.</p>
+
+<h2>Related Arduino and sensor guides</h2>
+<div class="related">
+<a href="../arduino-uno-sensor-interfacing/"><strong>Arduino Uno Sensor Interfacing</strong><span>Understand Uno input pins, sensor signals and practical wiring checks.</span></a>
+<a href="../usb-to-uart-converter-pinout-wiring-loopback-test/"><strong>USB-to-UART Converter Guide</strong><span>Identify serial pins and test a UART adapter before debugging a module.</span></a>
+<a href="../sensors/"><strong>Sensor Guides</strong><span>Browse Arduino sensor wiring, measurement and troubleshooting tutorials.</span></a>
+<a href="../arduino/"><strong>Arduino Guides</strong><span>Explore beginner setup, interfacing and project tutorials.</span></a>
+</div>
+
+<div class="note"><strong>Explore the module:</strong> If you need the hardware for a location-tracking project, see the <a href="https://vayuyaan.com/shop/electronic-modules/neo-6m-gps-module-geographic-positioning-system-with-eprom/">NEO-6M GPS module listing</a>. For the board and pin basics used in this tutorial, read the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">Arduino Uno R3 beginner guide</a>.</div>
+
+<div class="sources"><strong>Technical references</strong>
+<ul>
+<li><a href="https://content.u-blox.com/sites/default/files/products/documents/NEO-6_ProductSummary_%28GPS.G6-HW-09003%29.pdf">u-blox NEO-6 Product Summary</a> — receiver interfaces, electrical limits and published performance figures.</li>
+<li><a href="https://www.waveshare.com/wiki/UART_GPS_NEO-6M">Waveshare UART GPS NEO-6M documentation</a> — example breakout-board pinout, serial defaults and board-level specifications. Check your own board before applying its input-voltage details.</li>
+<li><a href="https://github.com/mikalhart/TinyGPSPlus">TinyGPSPlus library documentation</a> — NMEA parsing and the location, altitude, speed and course APIs used in the sketch.</li>
+</ul>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="260" height="72" loading="lazy"></a><p>Practical electronics, Arduino, IoT and robotics learning resources from Vayuyaan.</p></div>
+<div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics</a><a href="../motor-drivers/">Motor Drivers</a></div>
+<div class="footer-column"><h2>Resources</h2><a href="../write-for-us/">Write for Us</a><a href="https://vayuyaan.com/blog/">Electronics blog</a><a href="https://vayuyaan.com/shop/">Shop</a></div>
+<div class="footer-column"><h2>Vayuyaan</h2><a href="https://vayuyaan.com/">Main website</a><a href="https://vayuyaan.com/contact/">Contact</a></div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>
