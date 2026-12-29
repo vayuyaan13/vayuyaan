@@ -6,7 +6,6 @@
 <title>HC-SR04 Wrong Readings: Arduino Troubleshooting Guide | Vayuyaan</title>
 <meta name="description" content="Diagnose HC-SR04 distance errors on Arduino. Check power, TRIG and ECHO wiring, target angle, echo timing, timeout and repeatability.">
 <meta name="excerpt" content="Use a controlled test, timing checks and a measurement log to find why an HC-SR04 returns unstable or incorrect readings.">
-<meta name="excerpt" content="Use a controlled test, timing checks and a measurement log to find why an HC-SR04 returns unstable or incorrect readings.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/hc-sr04-wrong-readings-arduino/">
 <meta property="og:locale" content="en_IN">
@@ -171,6 +170,15 @@ float readings[5] = {
   49.8, 50.2, 83.1, 50.0, 49.9
 };
 // Sort the five values in ascending order before using:
+for (int i = 1; i &lt; 5; i++) {
+  float value = readings[i];
+  int j = i - 1;
+  while (j &gt;= 0 &amp;&amp; readings[j] &gt; value) {
+    readings[j + 1] = readings[j];
+    j--;
+  }
+  readings[j + 1] = value;
+}
 float medianCm = readings[2]; // 50.0 cm for this illustrative sorted set</code></pre>
 <p>The values above are an illustrative example, not measured sensor results. In a real sketch, check that five valid samples were collected and sort the array before selecting its middle element.</p>
 
@@ -184,7 +192,7 @@ float medianCm = readings[2]; // 50.0 cm for this illustrative sorted set</code>
 <tr><td>50 cm</td><td>Record your result</td><td>Reading − 50 cm</td><td>Any nearby reflectors?</td></tr>
 <tr><td>100 cm</td><td>Record your result</td><td>Reading − 100 cm</td><td>Target large enough?</td></tr>
 </tbody></table></div>
-<p>If the error grows with distance, review the measurement setup and the assumed speed of sound. If the readings are consistently offset by a similar amount, check where the ruler starts and where the sensor's transducer face is positioned. These are different patterns and should not be treated with the same software adjustment.</p>
+<p>If the error grows with distance, review the measurement setup and the assumed speed of sound. If the readings are consistently offset by a similar amount, check where the ruler starts and where the sensor's transducer face is positioned. These are different patterns and should not be treated with the same software adjustment. For a more detailed measurement procedure, see the <a href="https://vayuyaan.wordpress.com/2026/09/08/hc-sr04-ultrasonic-sensor-calibration-accuracy-test/">HC-SR04 calibration and accuracy test guide</a>.</p>
 
 <h2 id="project-use">6. Make the reading safer to use in a project</h2>
 <p>A distance sensor should not be the only safeguard for a moving mechanism. For a robot or automatic lid, decide what the program should do when there is no echo, an out-of-range value or a sudden implausible jump. Do not interpret a timeout as “object is at zero centimetres,” and do not let one bad sample trigger a motor.</p>

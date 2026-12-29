@@ -124,7 +124,7 @@
 <h2 id="formula">5. HC-SR04 distance formula</h2>
 <p>Use the echo pulse duration to estimate distance. If the measured round-trip time is in microseconds and the speed of sound is approximated as 0.0343 cm per microsecond at around room temperature, calculate:</p>
 <pre><code>distance_cm = echo_time_us * 0.0343 / 2;</code></pre>
-<p>The division by two matters because the pulse travels from the sensor to the target and back. For example, an echo duration of 1,000 microseconds gives an approximate distance of 17.15 cm using this simplified calculation. This example illustrates the formula; it is not a measured test result.</p>
+<p>The division by two matters because the pulse travels from the sensor to the target and back. For example, an echo duration of 1,000 microseconds gives an approximate distance of 17.15 cm using this simplified calculation. This example illustrates the formula; it is not a measured test result. For a visual explanation of the round trip, see <a href="https://vayuyaan.webflow.io/articles/how-ultrasonic-distance-measurement-works">how ultrasonic distance measurement works</a>.</p>
 
 <h2 id="arduino-code">6. HC-SR04 Arduino code</h2>
 <p>This sketch uses TRIG on digital pin 9 and ECHO on digital pin 10, matching the wiring table. It prints a distance in centimetres to Serial Monitor. The timeout prevents the program from waiting indefinitely if the sensor does not return an echo.</p>
@@ -200,9 +200,9 @@ void loop() {
 <p>The HC-SR04 works well for learning projects that need basic, non-contact distance sensing. Common examples include:</p>
 <ul>
 <li><strong>Smart dustbin:</strong> detect a hand or object near the lid and trigger a mechanism, with suitable safeguards against false triggers.</li>
-<li><strong>Obstacle-avoiding robot:</strong> detect some obstacles ahead and change direction based on the measured distance.</li>
+<li><strong>Obstacle-avoiding robot:</strong> detect some obstacles ahead and change direction based on the measured distance. Compare <a href="../ir-vs-ultrasonic-obstacle-detection/">IR and ultrasonic obstacle detection</a> before choosing the sensor.</li>
 <li><strong>Parking distance indicator:</strong> show an approximate distance to a suitable target.</li>
-<li><strong>Level indicator:</strong> estimate the distance to a liquid surface when the sensor is mounted safely above it and the surface returns a useful echo.</li>
+<li><strong>Level indicator:</strong> estimate the distance to a liquid surface when the sensor is mounted safely above it and the surface returns a useful echo. Standard exposed HC-SR04 modules are not waterproof; use a suitably rated sensor in wet or condensing environments.</li>
 <li><strong>Servo scanning demonstration:</strong> rotate the sensor on a servo to sample distances at different directions; this does not by itself produce a precise 3D map.</li>
 </ul>
 <p>One beginner-friendly application is a <a href="https://vayuyaan.com/blog/smart-dustbin-using-arduino-and-ultrasonic-sensor/">smart dustbin using Arduino and an ultrasonic sensor</a>, where the reading can help detect a hand or object near the lid. For a mobile build, explore our <a href="https://vayuyaan.com/blog/ultrasonic-sensor-in-robotics/">ultrasonic sensor robotics guide</a> to see how distance readings can support obstacle detection.</p><p>Not sure what to build next? These <a href="https://vayuyaan.com/blog/top-10-ultrasonic-sensor-projects-for-engineering-students/">ultrasonic sensor project ideas</a> offer several directions, from simple demonstrations to more involved builds.</p>
