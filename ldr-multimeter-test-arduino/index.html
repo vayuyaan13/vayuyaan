@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Test an LDR with a Multimeter and Arduino | Vayuyaan</title>
+<meta name="description" content="Test an LDR safely with a multimeter, compare dark and bright resistance, wire an Arduino voltage divider, read A0 and troubleshoot common faults.">
+<meta name="excerpt" content="A practical LDR testing guide covering resistance checks with a multimeter, Arduino voltage-divider wiring, analog readings, threshold calibration and troubleshooting.">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/ldr-multimeter-test-arduino/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Test an LDR with a Multimeter and Arduino | Vayuyaan"><meta property="og:description" content="Test an LDR safely with a multimeter, compare dark and bright resistance, wire an Arduino voltage divider, read A0 and troubleshoot common faults."><meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/ldr-multimeter-test-arduino/"><meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ldr-multimeter-test-arduino.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LDR photoresistor resistance testing with a digital multimeter and Arduino voltage-divider circuit.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Test an LDR with a Multimeter and Arduino | Vayuyaan"><meta name="twitter:description" content="Test an LDR safely with a multimeter, compare dark and bright resistance, wire an Arduino voltage divider, read A0 and troubleshoot common faults."><meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/social/ldr-multimeter-test-arduino.jpg">
+<meta name="twitter:image:alt" content="LDR photoresistor resistance testing with a digital multimeter and Arduino voltage-divider circuit.">
+
+<link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"How to Test an LDR","item":"https://vayuyaan13.github.io/vayuyaan/ldr-multimeter-test-arduino/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Sensor Guides","item":"https://vayuyaan13.github.io/vayuyaan/sensors/"},{"@type":"ListItem","position":3,"name":"How to Test an LDR","item":"https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/"}]}</script>
+<style>
+.article-shell{max-width:1160px;margin:0 auto;padding:28px 28px 84px}.article-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;color:#77818a;font-size:.84rem;margin:8px 0 30px}.article-breadcrumb a{color:#64717d;text-decoration:none}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:34px;align-items:start}.article-content{min-width:0;background:#fff;border:1px solid #e3e8ec;border-radius:14px;padding:clamp(22px,4vw,48px);box-shadow:0 8px 30px rgba(20,30,40,.035)}.article-content h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.12;letter-spacing:-.035em;color:#101820;margin:0 0 20px}.article-content h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;margin:38px 0 14px;color:#17212a}.article-content h3{font-size:1.17rem;margin:25px 0 10px;color:#202b34}.article-content p,.article-content li{color:#45525d;line-height:1.8;font-size:1rem}.article-content p{margin:0 0 17px}.article-content ul,.article-content ol{padding-left:24px}.article-content a{color:#705300;text-decoration:underline;text-underline-offset:3px}.article-content strong{color:#202830}.article-content code{background:#f1f4f6;padding:2px 5px;border-radius:4px}.article-figure{margin:24px 0 30px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e2e7eb;border-radius:12px;background:#fff}.article-figure figcaption{margin-top:9px;color:#687580;font-size:.88rem;line-height:1.6}.table-wrap{overflow-x:auto;margin:20px 0 28px}.article-content table{width:100%;border-collapse:collapse;min-width:520px;font-size:.93rem}.article-content th,.article-content td{padding:12px 14px;border:1px solid #e2e7eb;text-align:left;vertical-align:top;line-height:1.55}.article-content th{background:#fff5cc;color:#202830}.article-aside{position:sticky;top:20px;background:#f7f8f9;border:1px solid #e3e8ec;border-radius:12px;padding:21px}.article-aside h2{font-size:1rem;margin:0 0 12px}.article-aside p{font-size:.9rem;line-height:1.65;color:#596672}.article-aside a{color:#493900;font-weight:700}.article-callout{margin-top:26px;background:#fff8df;border-left:4px solid #ffd23f;padding:18px 20px;border-radius:0 10px 10px 0}.article-callout p{margin:0}.article-content h2{scroll-margin-top:20px}.article-meta{font-size:.86rem!important;color:#71808b!important;border-bottom:1px solid #e7ebee;padding-bottom:14px;margin-bottom:22px!important}
+@media(max-width:820px){.article-layout{grid-template-columns:1fr}.article-aside{position:static;order:-1}.article-shell{padding:22px 18px 60px}.article-content{padding:24px 20px}}
+.content-figure{margin:26px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:14px;background:#f8fafb}.content-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:8px}.content-figure figcaption{font-size:.84rem;color:#65717b;padding:9px 4px 2px;line-height:1.5}
+</style>
+<style id="vayuyaan-site-footer">
+.site-footer{display:grid;grid-template-columns:minmax(220px,1.35fr) repeat(3,minmax(130px,1fr));gap:38px;padding:54px max(5vw,24px) 42px;background:#0b0d10;color:#d9e0e5;border-top:1px solid #26313a}
+.site-footer a{color:#d9e0e5;text-decoration:none}.site-footer a:hover,.site-footer a:focus-visible{color:#ffd700;text-decoration:underline}
+.footer-about{max-width:340px}.footer-logo{display:inline-block;margin-bottom:20px}.footer-logo img{display:block;max-width:100%;height:auto;width:260px;object-fit:contain}.footer-about p{line-height:1.65;color:#c3cbd1}.footer-email{margin-top:24px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:15px}.footer-column h2{font-size:1rem;line-height:1.3;margin:0 0 6px;color:#fff;font-weight:700}.footer-column a{line-height:1.45}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding:17px max(5vw,24px);background:#07090b;color:#9aa6ae;font-size:.85rem}
+@media(max-width:850px){.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+@media(max-width:520px){.site-footer{grid-template-columns:1fr;gap:26px;padding:38px 22px}.footer-about{max-width:none}.footer-bottom{flex-direction:column;gap:7px;padding:16px 22px}}
+</style>
+<style id="vayuyaan-footer-contrast">
+.footer-logo{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:8px 12px;max-width:100%}
+.footer-logo img{width:260px;max-width:100%;height:auto;object-fit:contain}
+.site-footer .footer-social a{color:#e4e9ed!important;opacity:1!important}
+.site-footer .footer-social a:hover,.site-footer .footer-social a:focus-visible{color:#ffd700!important}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/" aria-current="page">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog & tutorials</a><a href="https://vayuyaan.com/shop/">Shop electronic components</a><a class="nav-cta" href="https://vayuyaan.com/">Vayuyaan.com ↗</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content"><div class="article-shell">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><a href="../sensors/">Sensor Guides</a><span>›</span><span aria-current="page">How to Test an LDR</span></nav>
+<div class="article-layout">
+<article class="article-content">
+<h1>How to Test an LDR with a Multimeter and Arduino</h1>
+<p class="article-meta"><strong>By Vayuyaan Editorial Team</strong> · Published 19 June 2026, 11:15 PM IST · Practical electronics guide</p>
+<figure class="content-figure"><img src="../assets/ldr-multimeter-test-featured.svg" alt="Illustration of a light dependent resistor being tested with a digital multimeter beside an Arduino voltage divider" title="How to test an LDR with a multimeter and Arduino" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>Two useful checks: measure the LDR's resistance directly, then test how it changes the voltage read by an Arduino.</figcaption></figure>
+<p>If an automatic light circuit stays on in daylight, never switches on in darkness, or gives readings that barely change, the LDR may be faulty—or the problem may be in the wiring. A quick resistance test with a multimeter helps separate those possibilities.</p>
+<p>This guide shows how to test a bare light-dependent resistor safely, check it in an Arduino voltage-divider circuit, interpret the readings and find common faults. If you need the component basics first, see Vayuyaan's <a href="https://vayuyaan.com/blog/what-is-ldr-sensor/">LDR sensor guide</a>.</p>
+
+<h2 id="how-ldr-should-respond">What should a working LDR do?</h2>
+<p>A typical LDR (photoresistor) changes resistance according to the light reaching its sensitive surface. Its resistance is usually high in darkness and falls as illumination increases. The exact resistance depends on the part number, light spectrum, intensity, temperature and age, so there is no single resistance value that proves every LDR is good.</p>
+<figure class="article-figure"><img src="../assets/ldr-multimeter-resistance-test.svg" alt="Digital multimeter measuring an isolated LDR in ohms, with the sensor covered for the dark reading and illuminated for the bright reading" title="Measure LDR resistance in darkness and bright light" width="1200" height="650" loading="lazy" decoding="async"><figcaption>Compare the same LDR in two repeatable lighting conditions. A typical working photoresistor should show lower resistance when more light reaches its face.</figcaption></figure>
+<p>The useful test is a change in the expected direction, not a particular number on the meter.</p>
+
+<h2 id="tools">Tools and preparation</h2>
+<ul>
+<li>Digital multimeter with an ohms (Ω) range.</li>
+<li>The LDR you want to check.</li>
+<li>A phone torch or steady lamp for the bright-light test.</li>
+<li>An opaque cover, such as your hand or a small piece of card, for the dark test.</li>
+<li>For the Arduino check: an Arduino Uno, breadboard, jumper wires and a fixed resistor (10 kΩ is a common starting point).</li>
+</ul>
+<div class="article-callout"><p><strong>Safety first:</strong> Never measure resistance on a powered circuit. Disconnect the supply before using the ohms range. If the LDR is installed in equipment, isolate at least one lead for a more reliable measurement. Discharge capacitors safely and do not probe a mains-powered circuit unless you are qualified to do so.</p></div>
+
+<h2 id="multimeter-test">How to test an LDR with a multimeter</h2>
+<ol>
+<li><strong>Disconnect power.</strong> Remove the LDR from any powered circuit. For an in-circuit check, disconnect one lead so other components do not create parallel paths that distort the reading.</li>
+<li><strong>Select resistance mode.</strong> Set the multimeter to Ω. If it is not autoranging, begin with a high range because an LDR can have high resistance in low light.</li>
+<li><strong>Connect the probes.</strong> Place one probe on each LDR lead. A bare LDR is not polarised, so probe direction does not matter.</li>
+<li><strong>Record the dark reading.</strong> Cover the LDR's light-sensitive face and allow the reading to settle. If the display shows OL or an over-range indication, select a higher resistance range if your meter provides one.</li>
+<li><strong>Record the bright reading.</strong> Uncover the sensor and illuminate it with a torch from a consistent distance. Give the reading time to settle.</li>
+<li><strong>Compare the readings.</strong> The bright-light resistance should normally be lower than the covered/dark resistance. Repeat the test to make sure the change is consistent.</li>
+</ol>
+<p>Do not compare your reading with a random internet value unless it is specified for the same LDR model and test illumination. A GL5528, for example, does not necessarily have the same resistance curve as another photoresistor.</p>
+
+<h2 id="interpret-readings">Interpret the multimeter readings</h2>
+<div class="table-wrap"><table><thead><tr><th>Meter behaviour</th><th>Possible explanation</th><th>Next check</th></tr></thead><tbody>
+<tr><td>Resistance falls clearly under light</td><td>Expected response for a typical LDR.</td><td>Test it in the voltage divider and calibrate the threshold.</td></tr>
+<tr><td>Reading stays OL in both conditions</td><td>Open component, poor probe contact or wrong meter range.</td><td>Check probe sockets, contact and range; inspect the LDR leads.</td></tr>
+<tr><td>Reading stays near zero</td><td>Shorted component, damaged lead or a measurement made without isolating the LDR.</td><td>Disconnect one lead and repeat with the correct range.</td></tr>
+<tr><td>Reading changes only slightly</td><td>Weak lighting contrast, slow response, poor contact or a degraded sensor.</td><td>Use a brighter steady light, cover the face fully and wait for the reading to settle.</td></tr>
+<tr><td>Reading jumps or drifts</td><td>Loose probes, changing light, electrical noise or an unstable component.</td><td>Secure the probes and repeat under steady conditions.</td></tr>
+</tbody></table></div>
+<p>Some LDRs respond more slowly than others. Allow a short settling period after changing the light, and use the component datasheet when available.</p>
+
+<h2 id="arduino-divider">Check an LDR with an Arduino</h2>
+<p>A bare LDR cannot be read directly as a resistance by an Arduino analog input. Use it with a fixed resistor as a voltage divider. In the wiring below, the LDR connects to 5V, the fixed resistor connects from the junction to GND, and the junction goes to A0.</p>
+<figure class="article-figure"><img src="../assets/ldr-arduino-test-voltage-divider.svg" alt="Arduino Uno LDR test circuit with 5V connected to the LDR, the junction connected to A0, and a 10 kilo-ohm resistor from the junction to ground" title="Arduino Uno wiring for testing an LDR voltage divider" width="1200" height="700" loading="lazy" decoding="async"><figcaption>Voltage-divider wiring for the example sketch. Keep the circuit at the board's supported logic voltage; do not connect an external high-voltage load to an Arduino input.</figcaption></figure>
+<p>With the LDR on the 5V side and the fixed resistor on the ground side, brighter light generally raises the voltage at A0. If you swap the two components, the reading moves in the opposite direction.</p>
+<h3>Arduino code to read the LDR</h3>
+<pre><code>const int ldrPin = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  long total = 0;
+
+  // Average a few samples to reduce small fluctuations.
+  for (int i = 0; i &lt; 10; i++) {
+    total += analogRead(ldrPin);
+    delay(5);
+  }
+
+  int reading = total / 10;
+
+  Serial.print("LDR analog value: ");
+  Serial.println(reading);
+
+  delay(250);
+}</code></pre>
+<p>Open the Serial Monitor at 9600 baud. Cover the LDR, note the reading, then shine a torch on it and note the new value. On a standard 10-bit Arduino Uno ADC with the default reference, readings range from 0 to 1023. The actual values depend on the LDR, fixed resistor, supply and lighting.</p>
+
+<h2 id="add-threshold">Set a practical dark/light threshold</h2>
+<p>For an automatic night light, do not copy a threshold from another circuit. First record several readings in the brightest and darkest conditions where the project must operate. Choose a switching point between those measured ranges.</p>
+<p>A small gap between the ON and OFF thresholds (hysteresis) helps prevent rapid switching when the light level hovers near the boundary. In the example below, the LDR-on-5V divider gives lower readings in darkness. Adjust both values after observing your own circuit.</p>
+<pre><code>const int ldrPin = A0;
+const int ledPin = 9;
+
+const int darkOn = 350;     // Example only: switch on below this
+const int brightOff = 450;  // Example only: switch off above this
+
+bool lampOn = false;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lightValue = analogRead(ldrPin);
+
+  if (!lampOn && lightValue &lt;= darkOn) {
+    lampOn = true;
+  } else if (lampOn && lightValue &gt;= brightOff) {
+    lampOn = false;
+  }
+
+  digitalWrite(ledPin, lampOn ? HIGH : LOW);
+
+  Serial.println(lightValue);
+  delay(100);
+}</code></pre>
+<p>This sketch controls only a low-current LED connected with a suitable series resistor. Do not connect a lamp, motor or other high-current load directly to an Arduino output pin; use an appropriately rated driver and supply.</p>
+
+<h2 id="troubleshooting">If the LDR test does not work</h2>
+<ul>
+<li><strong>No resistance change:</strong> Confirm that the LDR is isolated from the circuit, the probes make contact and the meter is in Ω mode. Try a steady light source.</li>
+<li><strong>Arduino value is always near 0 or 1023:</strong> Check that the divider midpoint is connected to A0, the fixed resistor reaches GND and the LDR reaches 5V. Check for a short or open connection.</li>
+<li><strong>Reading moves in the opposite direction:</strong> The LDR and fixed resistor may be swapped. This is not necessarily a fault; update the expected threshold logic.</li>
+<li><strong>Reading fluctuates:</strong> Secure the breadboard connections, shield the sensor from changing ambient light and average a few readings.</li>
+<li><strong>Works on the desk but not in the project:</strong> Test at the actual mounting position. Enclosures, shadows, reflections and nearby indicator LEDs can change the light reaching the sensor.</li>
+</ul>
+
+<h2 id="limits">What an LDR test cannot tell you</h2>
+<p>A multimeter test confirms that resistance responds to light; it does not calibrate the component as a lux meter. LDR response varies between units and depends on wavelength, temperature and exposure history. For accurate illuminance measurement, use a calibrated light sensor with a documented measurement range and spectral response.</p>
+<p>For the basic operating principle and common uses, see the <a href="../ldr-sensor-working-principle/">LDR voltage-divider and working-principle guide</a>. For a complete project using a light-dependent resistor, continue with the <a href="../arduino-ldr-automatic-street-light/">Arduino automatic street-light build</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>What resistance should a good LDR show?</h3>
+<p>There is no single universal value. It should generally show higher resistance when covered and lower resistance when illuminated. Compare it with the datasheet for its exact model and specified light level.</p>
+<h3>Can I test an LDR without removing it from the circuit?</h3>
+<p>You can check whether the circuit responds to light, but an in-circuit resistance reading may be affected by other components. Disconnect power and isolate at least one LDR lead for a more dependable ohms measurement.</p>
+<h3>Does an LDR have positive and negative pins?</h3>
+<p>No. A bare LDR is a passive, non-polarised component. Its leads can be swapped in a simple divider; swapping its position with the fixed resistor changes the direction of the output-voltage response.</p>
+<h3>Why does my Arduino reading decrease when I shine a torch on the LDR?</h3>
+<p>Your divider may have the fixed resistor connected to 5V and the LDR connected to ground. In that arrangement, brighter light can lower the midpoint voltage. Check the actual wiring before changing the code.</p>
+
+<h2 id="conclusion">Key takeaways</h2>
+<p>To test an LDR, measure its resistance with the circuit unpowered, compare a covered reading with one under steady light, and confirm that resistance falls as illumination increases. Then use a voltage divider to check its response with an Arduino. Calibrate thresholds using readings from the real installation rather than relying on fixed example values.</p>
+<div class="article-callout"><p><strong>Editorial note:</strong> This is a general diagnostic procedure, not a claim that a particular LDR or circuit has been physically tested. Confirm the component's datasheet, board voltage limits and wiring before applying power.</p></div>
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://startingelectronics.org/beginners/arduino-tutorial-for-beginners/arduino-LDR-tutorial/">Starting Electronics: Arduino LDR tutorial and multimeter check</a></li>
+<li><a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/">Arduino documentation: analogRead()</a></li>
+<li><a href="https://www.lcsc.com/blog/the-photosensitive-resistor-ldr-in-depth-principles-testing-procedures-and-applications/">LCSC: LDR principles and testing procedure</a></li>
+</ul>
+</article>
+<aside class="article-aside"><h2>Continue learning</h2>
+<p><a href="../sensors/">Browse all sensor guides →</a></p>
+<p><a href="../arduino-ldr-automatic-street-light/">Build an Arduino LDR street light →</a></p>
+<p><a href="../ldr-vs-photodiode/">Compare LDR and photodiode →</a></p>
+<p><a href="../arduino/">Explore Arduino tutorials →</a></p>
+
+</aside>
+</div></div></main>
+<footer class="site-footer mobile-reference-footer">
+  <div class="footer-about">
+    <a class="footer-logo" href="../" aria-label="Vayuyaan home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan — Let's fly together" width="394" height="109"></a>
+    <p>Explore practical electronics tutorials, Arduino and ESP32 projects, sensor guides, and robotics ideas for makers, students, and hobbyists.</p>
+    <p class="footer-email">Email: <a href="mailto:support@vayuyaan.com">support@vayuyaan.com</a></p>
+  </div>
+  <div class="footer-accordion-grid">
+    <section class="footer-group">
+      <h2 class="footer-group-title">Recent Posts</h2>
+      <div class="footer-group-links">
+        <a href="https://vayuyaan13.github.io/vayuyaan/arduino-uno-sensor-interfacing/">Arduino Uno Sensor Interfacing</a>
+        <a href="https://vayuyaan13.github.io/vayuyaan/hc-sr04-ultrasonic-sensor-guide/">HC-SR04 Ultrasonic Sensor Guide</a>
+        <a href="https://vayuyaan13.github.io/vayuyaan/ldr-sensor-working-principle/">LDR Sensor Working Principle</a>
+        <a href="https://vayuyaan13.github.io/vayuyaan/arduino-ldr-automatic-street-light/">Arduino LDR Automatic Street Light</a>
+        <a href="https://vayuyaan13.github.io/vayuyaan/hc-sr04-wrong-readings-arduino/">HC-SR04 Troubleshooting Guide</a>
+        <a href="https://vayuyaan13.github.io/vayuyaan/arduino-line-follower-ir-sensor-calibration/">Line Follower IR Sensor Calibration</a>
+      </div>
+    </section>
+    <section class="footer-group">
+      <h2 class="footer-group-title">Links</h2>
+      <div class="footer-group-links footer-main-links">
+        <a href="https://vayuyaan.com/blog/">Electronics blog & tutorials</a>
+        <a href="https://vayuyaan.com/privacy-policy/">Privacy policy</a>
+        <a href="https://vayuyaan.com/return-policy/">Returns & refund policy</a>
+        <a href="https://vayuyaan.com/shipping-policy/">Shipping policy</a>
+        <a href="https://vayuyaan.com/shop/">Shop electronic components</a>
+        <a href="https://vayuyaan.com/faqs/">Vayuyaan FAQs</a>
+        <a href="https://vayuyaan.com/">Vayuyaan website</a>
+      </div>
+    </section>
+    <section class="footer-group"><h2 class="footer-group-title">Categories</h2><div class="footer-group-links"><a href="../arduino/">Arduino</a><a href="../sensors/">Sensors</a><a href="../robotics/">Robotics</a><a href="../what-is-esp32/">ESP32</a><a href="../motor-drivers/">Motor drivers</a></div></section>
+    <section class="footer-group"><h2 class="footer-group-title">Socials</h2><div class="footer-group-links"><a href="mailto:support@vayuyaan.com">E-Mail</a><a href="https://www.instagram.com/vayuyaan_official/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/Vayuyaan.official/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/vayuyaan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://in.pinterest.com/vayuyaan/" target="_blank" rel="noopener noreferrer">Pinterest</a><a href="https://www.threads.com/@vayuyaan_official" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://x.com/TechVayuyaan" target="_blank" rel="noopener noreferrer">Twitter / X</a><a href="https://www.youtube.com/@vayuyaan" target="_blank" rel="noopener noreferrer">YouTube</a></div></section>
+  </div>
+</footer>
+<div class="footer-bottom mobile-reference-footer-bottom"><span>VAYUYAAN © 2026 ALL RIGHTS RESERVED</span></div>
+<script>
+(()=>{const menuButton=document.querySelector('.menu');const navigation=document.querySelector('.navlinks');if(!menuButton||!navigation)return;const closeMenu=()=>{navigation.classList.remove('mobile-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation menu');};menuButton.addEventListener('click',()=>{const opened=navigation.classList.toggle('mobile-open');menuButton.setAttribute('aria-expanded',String(opened));menuButton.setAttribute('aria-label',opened?'Close navigation menu':'Open navigation menu');});navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('mobile-open')){closeMenu();menuButton.focus();}});})();
+</script>
+</body></html>
