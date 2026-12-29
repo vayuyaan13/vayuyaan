@@ -402,3 +402,18 @@ Anchors describe the destination and its practical purpose. Links were added onl
 GitHub Actions site check passed on 29 December 2026: **46 HTML files, 43 indexable pages and 43 sitemap URLs**. Metadata, canonical URLs, JSON-LD and local links/fragments passed. The GitHub Pages deployment and social-preview workflow also completed successfully.
 
 This automated validation checks repository-local links and fragment targets. It does not claim that every third-party or main-site external URL was live-tested. Main-site URLs were left untouched under the existing access restriction.
+
+
+## 58mm Bluetooth thermal printer setup and troubleshooting (14 July 2026)
+
+- New GitHub Pages URL: `58mm-bluetooth-thermal-printer-setup-troubleshooting/`.
+- Search intent: pair a compact Bluetooth receipt printer with Android or Windows, choose a compatible app or driver, run a controlled test receipt and diagnose common blank, faint, garbled or incomplete output.
+- Topic selection: no thermal-printer article existed in the current GitHub Pages tree. The cleaned workbook lists several thermal-printer articles on other platforms, so this article deliberately takes a distinct troubleshooting angle instead of repeating a general product overview, mobile-pairing walkthrough or Windows driver installation article.
+- Search Console signal from the connected Windsor.ai property `https://vayuyaan.com/`, last 30 days: the main-site Bluetooth thermal printer product page recorded 641 impressions for the query `bluetooth thermal printer` (2 clicks; 0.31% CTR; average position 3.32). The main-site 58mm Bluetooth thermal printer guide had 151 impressions overall; the main-site driver installation guide had 625 impressions overall. These are main-site metrics, not GitHub Pages performance. GA4 was not available as a connected Windsor.ai account in this research pass.
+- Main-site contextual links selected from the cleaned workbook: the 58mm Bluetooth thermal printer product page; the existing mobile connection guide; and the 58mm thermal printer driver installation guide. The main website was not opened, crawled or modified.
+- Supporting Web 2.0 references: Wix mobile-pairing walkthrough and Medium 58mm thermal printer installation guide. They are used as supporting references only; no content was copied or republished.
+- Original visuals: one 1200×630 featured SVG illustration and one 1200×675 troubleshooting flow SVG. The social-preview workflow now renders a unique 1200×630 JPEG for Open Graph and Twitter cards. Article images include descriptive alt text, title, dimensions and captions.
+- SEO implementation: unique title, meta description, excerpt, keywords, canonical URL, index/follow robots directive, Open Graph, Twitter Card, article publication/modified timestamps, TechArticle and BreadcrumbList JSON-LD, H1/H2/H3 hierarchy, responsive layout and sitemap entry. The homepage's practical-guides collection links to the new article.
+- Date handling: visible byline, Open Graph article timestamps and structured `datePublished` use 14 July 2026, 11:15 AM IST as requested. GitHub Pages does not provide a native backdated publication timestamp through the standard repository publishing workflow; the actual commit and deployment are dated 29 December 2026.
+- Technical references: Microsoft Bluetooth pairing support and Epson's TM-T20II ESC/POS technical reference. Epson documentation is identified as model-specific rather than treated as a universal specification for all generic 58mm printers. No physical printer test is claimed.
+- Main website restriction observed: only the connected Windsor.ai Search Console report and the user's cleaned workbook were used for research. The main website itself was not accessed or modified.
