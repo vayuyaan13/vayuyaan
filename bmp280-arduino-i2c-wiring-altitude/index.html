@@ -70,7 +70,7 @@
 <div class="note"><strong>Voltage matters.</strong> The BMP280 chip itself uses a low-voltage supply and I/O. Some breakout boards add a regulator and level shifting; others do not. Check the board documentation. Never connect a bare 3.3 V sensor's I/O directly to 5 V logic unless the board explicitly supports it.</div>
 
 <h2 id="address">Find the BMP280 I2C address</h2>
-<p>Common BMP280 breakout boards use address <code>0x76</code> or <code>0x77</code>. The SDO pin usually selects between them: low commonly selects <code>0x76</code>, while high commonly selects <code>0x77</code>. Board layouts can differ, so scan the bus rather than assuming the address.</p>
+<p>Common BMP280 breakout boards use address <code>0x76</code> or <code>0x77</code>. The SDO pin usually selects between them: low commonly selects <code>0x76</code>, while high commonly selects <code>0x77</code>. Board layouts can differ, so scan the bus rather than assuming the address. For additional bus diagnostics, see this <a href="https://vayuyaan.wordpress.com/2026/07/16/arduino-i2c-scanner-find-device-addresses/">Arduino I2C scanner troubleshooting guide</a>.</p>
 <p>Upload this scanner with the BMP280 connected to SDA, SCL, power and ground. Open Serial Monitor at 9600 baud.</p>
 <pre><code>#include &lt;Wire.h&gt;
 
@@ -168,7 +168,7 @@ Serial.println(" m");</code></pre>
 <h3>Can BMP280 give exact altitude?</h3>
 <p>No. It provides a pressure-based estimate. Accuracy depends on reference sea-level pressure, weather, temperature effects, sensor quality and the installation. Recalibrate the reference when conditions change.</p>
 
-<p>If you are sourcing a breakout for a prototype, check the pin labels and voltage details before choosing a <a href="https://vayuyaan.com/shop/electronic-modules/bmp280-sensor-barometric-pressure-and-altitude-sensor-module/">BMP280 barometric pressure and altitude sensor module</a>. The exact breakout design—not just the sensor-chip name—determines how it should be powered and wired.</p>
+<p>If you are sourcing a breakout for a prototype, check the pin labels and voltage details before choosing a <a href="https://vayuyaan.com/shop/sensor/bmp280-sensor-barometric-pressure-and-altitude-sensor-module/">BMP280 barometric pressure and altitude sensor module</a>. The exact breakout design—not just the sensor-chip name—determines how it should be powered and wired.</p>
 <div class="sources"><strong>Technical references</strong><ol><li><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf">Bosch Sensortec — BMP280 datasheet</a> (pressure range, accuracy and digital interfaces).</li><li><a href="https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout/arduino-test">Adafruit — BMP280 Arduino test</a> (I2C/SPI setup and Arduino example).</li><li><a href="https://github.com/adafruit/Adafruit_BMP280_Library">Adafruit BMP280 Library</a> (library source and API).</li></ol><p>This is an educational wiring guide. Module revisions differ; verify the markings and electrical specifications of your exact breakout before connecting power.</p></div>
 </article>
 </div>
