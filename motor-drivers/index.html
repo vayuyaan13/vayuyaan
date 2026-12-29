@@ -201,6 +201,7 @@ void loop() {
 <p><strong>Important:</strong> This example assumes the driver accepts the indicated logic levels and PWM on its enable input. Follow the board's instructions about enable jumpers and logic voltage. On some boards, a PWM pin must be connected differently or a jumper must be removed before speed control works.</p>
 <h3>What does the PWM value do?</h3>
 <p>On a standard Arduino Uno, <code>analogWrite()</code> commonly accepts values from 0 to 255. A value of 0 requests no PWM output; larger values increase the duty cycle. The motor's actual speed also depends on its load, supply voltage, driver voltage drop and motor characteristics, so PWM values do not translate directly into a fixed RPM.</p>
+<p>The sketch disables the bridge for one second before reversing. A heavy wheel may still be turning when that delay ends. Test with the drive wheels raised and increase the pause until the wheels have stopped before each reversal.</p>
 <h2 id="test">Test the motor safely</h2>
 <ol>
 <li>Check the motor rating and the driver's voltage/current limits.</li>
@@ -225,8 +226,8 @@ void loop() {
 <p>Once you can control motor direction and speed separately, use the same building blocks in a simple robot. Add sensors only after motor control works reliably.</p>
 <div class="related-links">
 <a href="https://vayuyaan.com/blog/line-follower-robot-using-arduino/"><strong>Arduino line follower robot</strong><span>Combine motor control with IR sensor logic.</span></a>
-<a href="https://vayuyaan.com/blog/smart-dustbin-using-arduino-and-ultrasonic-sensor/"><strong>Smart dustbin project</strong><span>Explore sensor-triggered automation.</span></a>
-<a href="https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/"><strong>HC-SR04 ultrasonic sensor</strong><span>Review distance sensing before building an obstacle-avoiding robot.</span></a>
+<a href="https://vayuyaan.wordpress.com/2026/11/17/how-h-bridge-motor-drivers-work/"><strong>How an H-bridge reverses a motor</strong><span>Follow current through the bridge for each direction.</span></a>
+<a href="../hc-sr04-ultrasonic-sensor-guide/"><strong>HC-SR04 ultrasonic sensor</strong><span>Review distance sensing before building an obstacle-avoiding robot.</span></a>
 <a href="../robotics/"><strong>Robotics learning hub</strong><span>Follow the broader sensing and motion checklist.</span></a>
 </div>
 <h2 id="faqs">Frequently asked questions</h2>
@@ -257,7 +258,7 @@ void loop() {
 <section class="section" style="padding-top:0">
 <div class="section-top"><div><span class="kicker">KEEP LEARNING</span><h2>Related Arduino and robotics guides</h2></div><p>Build from board basics to sensors and motion one step at a time.</p></div>
 <div class="guide-grid">
-<a class="guide" href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/"><span>ARDUINO BASICS</span><h3>Arduino Uno R3 Guide for Beginners</h3><p>Review board pins and basic connections before you start.</p><strong>Read the beginner guide →</strong></a>
+<a class="guide" href="../arduino-uno-r3-power-supply-guide/"><span>POWER</span><h3>Arduino Uno power supply</h3><p>Check the board supply when a motor starts and the Uno resets.</p><strong>Check power connections →</strong></a>
 <a class="guide" href="../arduino/"><span>ARDUINO LEARNING HUB</span><h3>Arduino Guides</h3><p>Explore board setup, sensors, motor control and projects.</p><strong>Explore Arduino guides →</strong></a>
 <a class="guide" href="../robotics/"><span>ROBOTICS</span><h3>Build with Sensors and Motors</h3><p>Follow practical checks for reliable beginner robot builds.</p><strong>Explore robotics →</strong></a>
 <a class="guide" href="../a4988-stepper-motor-driver-arduino-guide/"><span>STEPPER MOTOR DRIVER</span><h3>A4988 Driver with Arduino</h3><p>Learn bipolar motor wiring, STEP/DIR control, microstepping and current-limit setup.</p><strong>Read the A4988 stepper driver guide →</strong></a>

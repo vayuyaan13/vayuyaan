@@ -195,7 +195,7 @@
         <h2 id="esp32-vs-arduino">ESP32 vs Arduino Uno: what is the difference?</h2>
         <p>Arduino Uno is a development board built around a different microcontroller platform and ecosystem. ESP32 boards often offer more processing capability and built-in wireless connectivity, while the Uno is a straightforward option for learning basic electronics and digital I/O.</p>
         <table class="article-table"><thead><tr><th>Consideration</th><th>ESP32 development board</th><th>Arduino Uno R3</th></tr></thead><tbody><tr><td>Wireless</td><td>Wi-Fi/Bluetooth on supported variants</td><td>No built-in Wi-Fi or Bluetooth on the classic Uno R3</td></tr><tr><td>Best fit</td><td>Connected sensors, IoT and wireless control</td><td>Foundational electronics and simple control projects</td></tr><tr><td>Pin details</td><td>Model-specific; some pins have restrictions</td><td>Defined Uno R3 layout and familiar beginner examples</td></tr><tr><td>Logic voltage</td><td>GPIO is generally 3.3 V logic; do not assume 5 V tolerance</td><td>Classic Uno R3 uses 5 V logic</td></tr></tbody></table>
-        <p>Choose based on the project, not on a claim that one board is always better. If you are new to microcontrollers, read the <a href="https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/">What is Arduino</a> as well, then compare the wiring and programming requirements for your project.</p>
+        <p>List the interfaces your project needs before choosing a board. For a Wi-Fi sensor, check the exact ESP32 variant and the sensor’s logic voltage. For an existing Uno shield, check its pin layout and voltage requirements first. This <a href="https://vayuyaan.wordpress.com/2026/09/20/esp32-vs-arduino-which-board-is-best-for-beginners/">ESP32 and Arduino Uno comparison</a> covers the beginner trade-offs.</p>
         <h2 id="choose-board">How to choose an ESP32 development board</h2>
         <p>Before ordering, check the board's exact name and documentation. Boards can use different ESP32 variants, USB-to-serial chips, pin layouts and power arrangements. A pinout from one board may not match another even if both are sold as ESP32 boards.</p>
         <ul>
@@ -215,7 +215,8 @@
           <li><strong>Verify before adding hardware.</strong> Check the upload result and serial output. Once that works, connect a single sensor or output and test again.</li>
         </ol>
         <p>Once you understand the core features and have chosen a board, prepare the development environment and upload a first sketch. Start with a simple example, then add one component at a time.</p>
-        <h2 id="safety">Power and wiring precautions</h2>
+        <p>If the IDE compiles your sketch but cannot transfer it, unplug the board and check which port disappears. Reconnect it, select that port and retry with a USB data cable. The <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/esp32-not-uploading-arduino-ide-fixes">ESP32 upload troubleshooting guide</a> covers errors that persist after this check.</p>
+<h2 id="safety">Power and wiring precautions</h2>
         <p>ESP32 GPIO is generally designed for 3.3 V logic and should not be treated as 5 V-tolerant. A sensor powered from 5 V may produce a 5 V signal even if its data sheet lists a lower operating voltage for some pins. Check the sensor's output specification and use a suitable level shifter or interface when needed.</p>
         <p>Never power a motor, servo or other high-current load directly from a GPIO pin. Use an appropriate driver and a power supply sized for the load. Follow the circuit design for grounding, and disconnect power before changing wiring. Always check the documentation for your exact board and component.</p>
         <h2 id="faq">Frequently asked questions</h2>
@@ -225,7 +226,7 @@
         <h3>Can I connect a 5 V sensor directly?</h3><p>Do not assume it is safe. Check the sensor's signal voltage and the board's electrical limits. Use a level shifter or a compatible interface if the sensor output exceeds the ESP32's GPIO limits.</p>
         <h3>Should I choose ESP32 or Arduino Uno?</h3><p>Choose ESP32 when wireless connectivity or its additional capabilities help your project. Choose the classic Uno when its simpler setup and 5 V ecosystem suit the circuit and learning goal.</p>
         <div class="article-end-cta"><p class="note-label">PUT THE BASICS INTO PRACTICE</p><h2>Ready to set up your ESP32 board?</h2><p>Follow the step-by-step setup guide to identify your board, configure the development environment and upload your first test sketch.</p></div>
-        <p class="article-sources">Technical reference: <a href="https://www.espressif.com/">Espressif Systems</a> · <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/">Arduino-ESP32 documentation</a> · <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/">ESP-IDF getting started</a>.</p>
+        <p class="article-sources">Technical reference: <a href="https://www.espressif.com/">Espressif Systems</a> · <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/getting_started.html">Arduino-ESP32 documentation</a> · <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/">ESP-IDF getting started</a>.</p>
       </div>
     </div>
   </article>
