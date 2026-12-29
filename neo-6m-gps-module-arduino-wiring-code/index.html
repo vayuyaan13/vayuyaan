@@ -212,6 +212,6 @@ void loop() {
 <div class="footer-column"><h2>Resources</h2><a href="../write-for-us/">Write for Us</a><a href="https://vayuyaan.com/blog/">Electronics blog</a><a href="https://vayuyaan.com/shop/">Shop</a></div>
 <div class="footer-column"><h2>Vayuyaan</h2><a href="https://vayuyaan.com/">Main website</a><a href="https://vayuyaan.com/contact/">Contact</a></div>
 </footer>
-<script src="../script.js" defer></script>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu');};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus();}});})();</script>
 </body>
 </html>
