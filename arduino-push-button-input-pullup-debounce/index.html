@@ -71,7 +71,7 @@ void loop() {
 
   lastButtonState = buttonState;
 }</code></pre>
-<p>Open the Arduino IDE, select the correct board and port, then upload the sketch. The built-in LED should change state once when you press the button. Release the button and press it again to toggle the LED back.</p>
+<p>Open the Arduino IDE, select the correct board and port, then upload the sketch. Ideally the built-in LED changes state once per press, but mechanical bounce can cause extra toggles in this unfiltered example. Release the button and press it again to toggle the LED back.</p>
 <p>This first sketch explains the logic, but it does not filter mechanical contact bounce. Add the next version if you need reliable event counting or a button that controls a real project action.</p>
 <h2 id="debounce">Why a push button needs debouncing</h2>
 <p>A mechanical button does not always make one clean electrical transition. Its metal contacts can briefly connect and disconnect several times as they touch. The Arduino may read those rapid changes as multiple presses, even though your finger pressed the button only once.</p>
@@ -115,11 +115,11 @@ void loop() {
     }
   }
 }</code></pre>
-<p>The sketch records the latest raw reading and restarts the timer whenever that reading changes. It updates the stable state only after the input remains unchanged for 35 milliseconds. The LED toggles only when the confirmed state becomes LOW.</p>
+<p>The sketch records the latest raw reading and restarts the timer whenever that reading changes. It updates the stable state only after the input remains unchanged for 35 milliseconds. The LED toggles only when the confirmed state becomes LOW. Because the initial state is HIGH, a button held down during startup also triggers after the debounce interval. If startup must not trigger an action, require a confirmed release before accepting the first press.</p>
 <h2 id="troubleshoot">Common Arduino push button problems</h2>
 <h3>The input changes randomly without pressing the button</h3><p>Check that you enabled <code>INPUT_PULLUP</code> in <code>setup()</code>. Also confirm that the GND wire and button connections are secure. If you use <code>INPUT</code> without an external resistor, the pin can float.</p>
 <h3>The button always reads LOW</h3><p>D2 may be shorted to ground, or both wires may be connected to the same electrical side of the tactile switch. Remove the button and inspect the breadboard placement. Then test the pin again with the button disconnected.</p>
-<h3>The button always reads HIGH</h3><p>The switch may not bridge the two sides, or the GND wire may be missing. Check the button orientation and use a continuity test if you have a multimeter.</p>
+<h3>The button always reads HIGH</h3><p>The switch may not bridge the two sides, or the GND wire may be missing. Check the button orientation and use a continuity test with the circuit disconnected from power if you have a multimeter.</p>
 <h3>One press triggers two or more actions</h3><p>Add software debouncing and use a state-change check. If the problem remains, try a slightly longer debounce interval and inspect the switch for poor contacts.</p>
 <h3>The board resets when another device is connected</h3><p>A push button should not cause a reset by itself. Check for accidental shorts between 5V and GND, and avoid using an Arduino I/O pin to power motors, relays or other high-current loads. Review the <a href="../arduino-uno-r3-power-supply-guide/">Arduino Uno power supply guide</a> before adding external hardware.</p>
 <h2 id="next">Use the button in a larger Arduino project</h2>
