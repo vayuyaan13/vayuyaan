@@ -94,7 +94,7 @@
 <tr><td>Humidity range</td><td>20 to 90% RH</td><td>Readings outside this range are not a reliable use case.</td></tr>
 <tr><td>Humidity accuracy</td><td>About ±5% RH</td><td>Suitable for basic monitoring, not precision environmental control.</td></tr>
 <tr><td>Supply voltage</td><td>Check the exact sensor/module; common DHT11 variants specify around 3.3–5.5 V</td><td>Follow the datasheet and breakout-board markings.</td></tr>
-<tr><td>Sampling interval</td><td>More than 2 seconds in the cited Aosong specification</td><td>Use a two-second or slower interval; do not poll it continuously.</td></tr>
+<tr><td>Sampling interval</td><td>More than 2 seconds in the cited Aosong specification</td><td>Use an interval longer than two seconds; do not poll it continuously.</td></tr>
 </tbody></table></div>
 <p>These are commonly published DHT11 values, not a guarantee for every clone or breakout. The manufacturer datasheet for the exact part takes priority. If a project needs wider operating limits or tighter accuracy, compare the DHT11 with a more capable sensor before designing around it.</p>
 <div class="note"><strong>Important:</strong> the DHT11 is relatively slow. It is not a suitable choice for fast control loops, precision laboratory measurements or applications that need dependable readings outside its specified range.</div>
@@ -115,7 +115,7 @@
 <li>Connect GND or - to an Arduino GND pin.</li>
 <li>Check for a short between power and ground before reconnecting USB.</li>
 </ol>
-<p>The sensor's digital output is not a motor or relay output. Connect it only to a suitable microcontroller input. Do not power a separate high-current load from the sensor pin or an Arduino I/O pin.</p>
+<p>The sensor's digital output is not a motor or relay output. Connect it to a suitable bidirectional digital GPIO; the library drives the line briefly to initiate communication and then reads the response. Do not power a separate high-current load from the sensor pin or an Arduino I/O pin.</p>
 
 <h2 id="bare-sensor">Wiring the bare four-pin DHT11</h2>
 <p>A bare DHT11 package is different from a three-pin module. Viewed from the front grille with the pins pointing down, the commonly documented four-pin order is VDD, DATA, NC and GND. The third pin is not connected. Confirm orientation against the manufacturer's drawing because looking at the package from the back reverses the apparent order.</p>
@@ -130,10 +130,10 @@
 <li>Install <strong>Adafruit Unified Sensor</strong> as its dependency if the Library Manager does not install it automatically.</li>
 <li>Select the correct Arduino Uno board and COM port.</li>
 </ol>
-<p>The library supports multiple DHT-family sensors. The type in the code must match the physical sensor. Selecting DHT22 for a DHT11 can produce incorrect or failed readings.</p>
+<p>The library supports multiple DHT-family sensors. The type in the code must match the physical sensor. Selecting DHT22 for a DHT11 can produce incorrect or failed readings. For persistent failures, see the <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/dht11-dht22-sensor-nan-arduino-troubleshooting">DHT11 and DHT22 NaN troubleshooting guide</a>.</p>
 
 <h2 id="code">DHT11 Arduino code example</h2>
-<p>This sketch reads humidity and temperature every two seconds. It checks for a failed read before printing values, so a communication error is not displayed as a real temperature.</p>
+<p>This sketch reads humidity and temperature every 2.5 seconds. It checks for a failed read before printing values, so a communication error is not displayed as a real temperature.</p>
 <pre><code>#include &lt;DHT.h&gt;
 
 #define DHTPIN 2
@@ -147,7 +147,7 @@ void setup() {
 }
 
 void loop() {
-  delay(2000);
+  delay(2500);
 
   float humidity = dht.readHumidity();
   float temperatureC = dht.readTemperature();
@@ -163,7 +163,7 @@ void loop() {
   Serial.print(temperatureC, 1);
   Serial.println(" C");
 }</code></pre>
-<p>Upload the sketch, then open Serial Monitor at <strong>9600 baud</strong>. You should see one humidity and temperature line approximately every two seconds. The values in the featured illustration are examples only; they are not a measurement from your room.</p>
+<p>Upload the sketch, then open Serial Monitor at <strong>9600 baud</strong>. You should see one humidity and temperature line approximately every 2.5 seconds. The values in the featured illustration are examples only; they are not a measurement from your room.</p>
 
 <h2 id="troubleshooting">DHT11 troubleshooting: common reading problems</h2>
 <h3>Serial Monitor shows “DHT11 read failed” or NaN</h3>
@@ -172,7 +172,7 @@ void loop() {
 <li>Confirm <code>DHTTYPE</code> is set to <code>DHT11</code>, not DHT22 or another model.</li>
 <li>Check VCC and GND polarity, then inspect for loose jumper wires.</li>
 <li>If using the bare sensor, confirm the pull-up resistor is fitted between DATA and VDD.</li>
-<li>Wait at least two seconds between reads and avoid repeated calls in a tight loop.</li>
+<li>Wait longer than two seconds between reads and avoid repeated calls in a tight loop.</li>
 </ul>
 <h3>Readings stay fixed or barely change</h3>
 <p>First allow the sensor time to respond; humidity and temperature do not change instantly at the sensing element. Check that the sensor is not pressed against a warm voltage regulator, a laptop exhaust, a lamp or another heat source. Test it in a different location and compare it with a reference instrument, keeping in mind the DHT11's stated accuracy.</p>
@@ -186,7 +186,7 @@ void loop() {
 <li><strong>Use a stable supply:</strong> avoid powering the sensor from a noisy rail shared with motors or relays.</li>
 <li><strong>Keep it away from heat sources:</strong> the Arduino regulator, display backlight and nearby power components can warm the sensor.</li>
 <li><strong>Allow airflow:</strong> do not seal the sensor inside a case with no ventilation if you want it to represent room air.</li>
-<li><strong>Respect the sampling interval:</strong> use a two-second or slower reading interval.</li>
+<li><strong>Respect the sampling interval:</strong> use a reading interval longer than two seconds.</li>
 <li><strong>Compare over time:</strong> log several readings and look for a consistent trend instead of reacting to one sample.</li>
 <li><strong>Know the accuracy:</strong> a few percentage points of humidity difference can be within the sensor's tolerance.</li>
 </ul>
@@ -198,7 +198,7 @@ void loop() {
 <h3>Which Arduino pin should I use for DHT11?</h3>
 <p>This example uses digital pin 2. You can choose another suitable digital pin, but update <code>DHTPIN</code> to match the physical connection.</p>
 <h3>Why does the DHT11 need a delay?</h3>
-<p>The DHT11 has a slow measurement cycle. Its datasheet specifies a sampling period longer than two seconds, so the sketch waits two seconds before taking another reading.</p>
+<p>The DHT11 has a slow measurement cycle. Its datasheet specifies a sampling period longer than two seconds, so the sketch waits 2.5 seconds before taking another reading.</p>
 <p>If you only need temperature readings from a sealed probe, compare this humidity-and-temperature module with the <a href="../ds18b20-arduino-waterproof-temperature-sensor/">DS18B20 waterproof temperature probe guide</a>. The DS18B20 measures temperature only; it does not replace the DHT11 for humidity readings.</p>
 <h3>Is DHT11 accurate enough for weather monitoring?</h3>
 <p>It can demonstrate basic indoor temperature and humidity logging, but its limited range and approximate ±2 °C and ±5% RH accuracy are not suitable for precision weather measurement. Choose a sensor with specifications that match the required accuracy and environment.</p>
