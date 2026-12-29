@@ -32,6 +32,8 @@ on:
       - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
       - '58mm-bluetooth-thermal-printer-setup-troubleshooting/index.html'
       - 'assets/58mm-bluetooth-thermal-printer-featured.svg'
+      - 'nrf24l01-arduino-wireless-communication-wiring-code/index.html'
+      - 'assets/nrf24l01-arduino-featured.svg'
   workflow_dispatch:
 
 permissions:
@@ -73,6 +75,7 @@ jobs:
               ("assets/sound-sensor-arduino-featured.svg", "assets/social/sound-sensor-arduino-wiring-code-calibration.jpg", "Sound Sensor with Arduino", "Wiring • Analog & Digital Output • Calibration", "Sound sensor module with Arduino: wiring, analog and digital outputs, sensitivity adjustment and practical limitations. Original Vayuyaan guide."),
               ("assets/arduino-4-channel-relay-featured.svg", "assets/social/arduino-4-channel-relay-module-arduino-wiring-code.jpg", "4-Channel Relay Module with Arduino", "Wiring • Four Inputs • Safe Testing", "Four-channel relay module with Arduino: IN1–IN4 wiring, active-LOW code, relay power and safe low-voltage testing. Original Vayuyaan guide."),
               ("assets/58mm-bluetooth-thermal-printer-featured.svg", "assets/social/58mm-bluetooth-thermal-printer-setup-troubleshooting.jpg", "58mm Bluetooth Thermal Printer", "Pairing • Printing • Troubleshooting", "58mm Bluetooth thermal printer setup and troubleshooting guide. Original Vayuyaan illustration."),
+              ("assets/nrf24l01-arduino-featured.svg", "assets/social/nrf24l01-arduino-wireless-communication-wiring-code.jpg", "nRF24L01 with Arduino", "SPI Wiring • RF24 Library • Wireless Test", "nRF24L01+ Arduino wireless communication wiring, RF24 library and two-node test. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
