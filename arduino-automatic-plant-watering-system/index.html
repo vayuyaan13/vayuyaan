@@ -136,7 +136,7 @@ void loop() {
 <p>Different soil mixes have different electrical properties. Calibrate in the actual potting mix instead of copying a potentiometer position from another project. Avoid leaving a resistive probe continuously powered in wet soil because this can accelerate corrosion.</p>
 
 <h2>Test the pump safely</h2>
-<p>Use a small container of water and keep the pump fully submerged only to the extent specified by its manufacturer. Secure the tubing so water cannot splash onto the electronics. Test the pump separately with its correctly rated supply, then test relay switching without water, and finally combine the two while supervising the setup.</p>
+<p>Use a small container of water and keep the pump fully submerged only to the extent specified by its manufacturer. Secure the tubing so water cannot splash onto the electronics. Test the pump separately with its correctly rated supply, then test relay switching without water, and finally combine the two while supervising the setup. To estimate how much water each cycle delivers, follow this <a href="https://infovayuyaan.wixsite.com/vayuyaan/post/arduino-dc-water-pump-flow-rate-test">pump flow rate measurement guide</a>.</p>
 <p>A basic threshold loop can switch repeatedly if the soil reading sits near the boundary. For a more dependable build, add hysteresis using an analogue sensor, a minimum off-time, a maximum pump run-time and a manual stop. Do not leave a prototype running unattended or allow a pump to run dry.</p>
 
 <h2>Common issues and fixes</h2>
