@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-Channel Relay Module with Arduino: Wiring, Code &amp; Testing | Vayuyaan</title>
+<meta name="description" content="Wire a 5V 4-channel relay module to Arduino Uno, understand IN1–IN4 and COM/NO/NC, run a four-relay sketch and troubleshoot safely.">
+<meta name="excerpt" content="A practical guide to 5V four-channel relay modules: pin mapping, active-LOW Arduino code, power considerations, contact terminals and low-voltage testing.">
+<meta name="keywords" content="4 channel relay module Arduino, 4 channel relay wiring, 5V relay board, Arduino relay code, IN1 IN2 IN3 IN4, COM NO NC">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/arduino-4-channel-relay-module-arduino-wiring-code/">
+<meta name="theme-color" content="#ffc928">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="4-Channel Relay Module with Arduino: Wiring, Code &amp; Testing">
+<meta property="og:description" content="Understand four relay inputs, Arduino wiring, active-LOW control, power requirements and safe low-voltage tests.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/arduino-4-channel-relay-module-arduino-wiring-code/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-4-channel-relay-featured.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arduino Uno controlling four independent relay channels">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4-Channel Relay Module with Arduino: Wiring, Code &amp; Testing">
+<meta name="twitter:description" content="Four-channel relay wiring, Arduino code and safe low-voltage testing.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/arduino-4-channel-relay-featured.svg">
+<link rel="stylesheet" href="../style.css?v=20261229-relay4">
+<style>
+.article-hero{max-width:1000px;margin:auto;padding:55px 26px 28px}.article-hero h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.08;letter-spacing:-.045em;margin:18px 0}.article-hero .intro{font-size:1.12rem;line-height:1.75;color:#56636d;max-width:850px}.article-meta{font-size:.88rem;color:#6b7780;margin:16px 0}.article-layout{max-width:1180px;margin:auto;padding:0 26px 76px;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:42px;align-items:start}.article-content{min-width:0;color:#394650;line-height:1.8}.article-content h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;margin:40px 0 12px;color:#182431}.article-content h3{font-size:1.15rem;margin:24px 0 8px;color:#182431}.article-content p,.article-content li{line-height:1.8}.article-content a{color:#765500;text-underline-offset:3px}.article-content ul,.article-content ol{padding-left:24px}.article-content li{margin-bottom:7px}.toc{position:sticky;top:110px;border:1px solid #e0e6ea;border-radius:13px;padding:18px;background:#fff}.toc b{display:block;margin-bottom:9px}.toc a{display:block;text-decoration:none;color:#596672;font-size:.86rem;padding:5px 0}.note{padding:17px 19px;background:#fff8df;border:1px solid #f0df9b;border-radius:10px;margin:22px 0}.warning{padding:17px 19px;background:#fff1ec;border:1px solid #edc9bc;border-radius:10px;margin:22px 0}.codebox{overflow-x:auto;background:#121a20;color:#f1f5f7;padding:20px;border-radius:12px;font:.86rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.table-wrap{overflow-x:auto;margin:18px 0}.article-content table{width:100%;border-collapse:collapse;min-width:520px}.article-content th,.article-content td{border:1px solid #e1e6e9;padding:10px 12px;text-align:left;vertical-align:top}.article-content th{background:#f4f7f8}.content-figure{margin:26px 0 30px;padding:10px;border:1px solid #e1e6e9;border-radius:13px;background:#f8fafb}.content-figure img{display:block;width:100%;height:auto}.content-figure figcaption{font-size:.84rem;color:#65717b;padding:9px 4px 2px;line-height:1.5}.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.related a{display:block;padding:16px;border:1px solid #e0e6ea;border-radius:12px;text-decoration:none;background:#fff}.related strong{display:block;color:#182431;margin-bottom:5px}.related span{font-size:.9rem;color:#596672}@media(max-width:800px){.article-layout{grid-template-columns:1fr}.toc{position:static;order:-1}.related{grid-template-columns:1fr}}@media(max-width:560px){.article-hero{padding:38px 19px 20px}.article-layout{padding:0 18px 55px}.article-hero h1{font-size:2.3rem}.codebox{font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-4-channel-relay-module-arduino-wiring-code/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/arduino-4-channel-relay-module-arduino-wiring-code/"},"headline":"4-Channel Relay Module with Arduino: Wiring, Code and Testing","description":"Learn four-channel relay module pin mapping, Arduino Uno wiring, active-low control code, power considerations and safe low-voltage tests.","datePublished":"2026-07-01T11:15:00+05:30","dateModified":"2026-07-01T11:15:00+05:30","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan"},"inLanguage":"en-IN","articleSection":["Arduino","Relay Modules","Electronics Safety"],"keywords":["4 channel relay module Arduino","4 channel relay wiring","5V relay board","Arduino relay code","COM NO NC"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vayuyaan13.github.io/vayuyaan/"},{"@type":"ListItem","position":2,"name":"Arduino Guides","item":"https://vayuyaan13.github.io/vayuyaan/arduino/"},{"@type":"ListItem","position":3,"name":"4-Channel Relay Module with Arduino","item":"https://vayuyaan13.github.io/vayuyaan/arduino-4-channel-relay-module-arduino-wiring-code/"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../write-for-us/">Write for Us</a><a href="../arduino/" aria-current="page">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a><a href="https://vayuyaan.com/blog/">Electronics blog &amp; tutorials</a><a href="https://vayuyaan.com/shop/">Shop electronic components</a><a class="nav-cta" href="https://vayuyaan.com/">Vayuyaan.com ↗</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content">
+<section class="article-hero"><div class="pill"><span></span> Arduino · Relay Modules · Practical Wiring</div><h1>4-Channel Relay Module with Arduino: Wiring, Code and Testing</h1>
+<p class="intro">A four-channel relay board lets one microcontroller switch four separate circuits. The important details are not just the four input pins: you also need to understand the board's trigger logic, relay-coil power, and the COM, NO and NC contacts. This guide uses an Arduino Uno and keeps the example on the low-voltage side.</p>
+<p class="article-meta">Published <time datetime="2026-07-01T11:15:00+05:30">1 July 2026, 11:15 AM IST</time> · Vayuyaan Editorial Team</p>
+<figure class="content-figure"><img src="../assets/arduino-4-channel-relay-featured.svg" alt="Arduino Uno controlling four independent relay channels on a four-channel relay board" title="Arduino and four-channel relay module" width="1200" height="630" fetchpriority="high"><figcaption>One Arduino output controls each relay channel independently. The relay contacts switch the separate load circuit.</figcaption></figure>
+</section>
+<div class="article-layout">
+<article class="article-content">
+<div class="toc" aria-label="Article contents"><b>In this guide</b><a href="#how-it-works">How a four-channel board works</a><a href="#pins">Input pins and output contacts</a><a href="#wiring">Arduino Uno wiring</a><a href="#code">Example sketch</a><a href="#power">Power and JD-VCC</a><a href="#test">Safe testing</a><a href="#troubleshooting">Troubleshooting</a><a href="#safety">Important safety limits</a><a href="#related">Related guides</a></div>
+<h2 id="how-it-works">How a four-channel relay board works</h2>
+<p>A relay is an electrically operated switch. A low-voltage control signal energises a coil; the mechanism moves a set of contacts so a separate circuit can open or close. A four-channel board contains four relays, so the Arduino can control four outputs independently rather than switching all four together.</p>
+<p>The control header normally has <strong>VCC</strong>, <strong>GND</strong> and four inputs labelled <strong>IN1</strong> to <strong>IN4</strong>. Each input maps to one relay. Many common 5V boards are active-LOW: an input driven LOW energises its relay, while HIGH releases it. Do not assume every board uses this logic—check its printed label or documentation before uploading code.</p>
+<p>A relay module does not make an unsafe load safe. The relay contact rating, PCB layout, terminal spacing, enclosure, wiring and load type all matter. A number printed on an individual relay is not a blanket rating for every use or every board.</p>
+<h2 id="pins">Identify the input pins and relay contacts</h2>
+<div class="table-wrap"><table><thead><tr><th>Label</th><th>Purpose</th><th>What to check</th></tr></thead><tbody>
+<tr><td>VCC</td><td>Logic-side supply input</td><td>Usually 5V DC on a 5V board; confirm the board label.</td></tr>
+<tr><td>GND</td><td>Logic-side ground</td><td>Connect to Arduino GND when using a shared supply arrangement.</td></tr>
+<tr><td>IN1–IN4</td><td>Four independent control inputs</td><td>Check whether LOW or HIGH activates each channel.</td></tr>
+<tr><td>JD-VCC</td><td>Relay-coil supply on some boards</td><td>Its jumper and isolation arrangement differ by board design.</td></tr>
+<tr><td>COM</td><td>Moving common contact</td><td>Use a continuity meter with the board fully disconnected.</td></tr>
+<tr><td>NO</td><td>Normally open contact</td><td>Open from COM when relay is idle; closes to COM when energised.</td></tr>
+<tr><td>NC</td><td>Normally closed contact</td><td>Connected to COM when relay is idle; opens when energised.</td></tr>
+</tbody></table></div>
+<figure class="content-figure"><img src="../assets/arduino-4-channel-relay-wiring.svg" alt="Wiring diagram connecting Arduino Uno 5V and GND to a four-channel relay module, with D4 to D7 connected to IN1 to IN4" title="Arduino Uno four-channel relay wiring diagram" width="1200" height="760" loading="lazy"><figcaption>Example control-side wiring: D4–D7 each drive one input. This drawing assumes a board with a shared VCC/GND control arrangement.</figcaption></figure>
+<h2 id="wiring">Connect a 4-channel relay module to Arduino Uno</h2>
+<p>For the example below, use a 5V relay board whose input pins accept Arduino Uno logic levels. Leave the load terminals disconnected while you check the control circuit.</p>
+<div class="table-wrap"><table><thead><tr><th>Relay board</th><th>Arduino Uno</th></tr></thead><tbody>
+<tr><td>VCC</td><td>5V (or a suitable regulated supply as specified by the board)</td></tr>
+<tr><td>GND</td><td>GND</td></tr>
+<tr><td>IN1</td><td>D4</td></tr><tr><td>IN2</td><td>D5</td></tr><tr><td>IN3</td><td>D6</td></tr><tr><td>IN4</td><td>D7</td></tr>
+</tbody></table></div>
+<ol><li>Disconnect USB and all external power before wiring.</li><li>Connect the board's control supply and ground according to its documentation.</li><li>Connect IN1, IN2, IN3 and IN4 to D4, D5, D6 and D7 respectively.</li><li>Check every wire and confirm the board is intended for 5V logic.</li><li>Keep the screw terminals and switched load side disconnected for the first test.</li></ol>
+<h2 id="code">Arduino code for four independent relay channels</h2>
+<p>This example is for a common active-LOW board. It sets each output to the OFF level before enabling output mode, then switches one channel at a time. If your board is active-HIGH, reverse the two logic constants after confirming its documentation.</p>
+<pre class="codebox"><code>const byte relayPins[] = {4, 5, 6, 7};
+const byte relayCount = 4;
+
+// Common active-LOW relay boards: LOW = ON, HIGH = OFF.
+const byte RELAY_ON = LOW;
+const byte RELAY_OFF = HIGH;
+
+void setup() {
+  for (byte i = 0; i &lt; relayCount; i++) {
+    digitalWrite(relayPins[i], RELAY_OFF);
+    pinMode(relayPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (byte i = 0; i &lt; relayCount; i++) {
+    digitalWrite(relayPins[i], RELAY_ON);
+    delay(1000);
+
+    digitalWrite(relayPins[i], RELAY_OFF);
+    delay(500);
+  }
+
+  delay(1500);
+}</code></pre>
+<p>The sketch deliberately activates one channel at a time. To control a channel elsewhere in your project, call <code>digitalWrite(relayPins[channel], RELAY_ON)</code> or <code>RELAY_OFF</code>, using channel indexes 0 to 3. Arduino's <a href="https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/" target="_blank" rel="noopener noreferrer">digitalWrite() reference</a> explains how the HIGH and LOW output states work.</p>
+<h2 id="power">Power supply and the JD-VCC jumper</h2>
+<p>Relay coils draw current while energised. If several channels turn on together, the board's current demand rises. A USB-powered Uno may not be an adequate supply for every four-relay board and load combination. Check the module's coil-current specification and use a regulated supply with enough capacity where required.</p>
+<ul><li><strong>Jumper fitted:</strong> on many boards, the jumper joins VCC and JD-VCC so the same supply powers the logic and relay coils.</li><li><strong>Jumper removed:</strong> some boards allow a separate relay-coil supply. Follow that exact board's diagram; removing a jumper alone does not guarantee galvanic isolation.</li><li><strong>Grounding:</strong> shared-supply wiring generally needs a common ground. A properly isolated arrangement may differ; follow the manufacturer's schematic rather than guessing.</li><li><strong>3.3V controllers:</strong> do not assume an ESP32 or other 3.3V GPIO can trigger a 5V relay board. Verify the input threshold and isolation circuit first.</li></ul>
+<h2 id="test">Test the module before connecting a load</h2>
+<ol><li>Power only the control side using the correct regulated supply.</li><li>Upload the example sketch with the load terminals empty.</li><li>Watch the channel indicator LEDs and listen for each relay's mechanical click.</li><li>Disconnect power and use a continuity meter to check COM–NC and COM–NO in both relay states.</li><li>If needed, test with a separate, isolated low-voltage DC load that stays within the board's verified contact rating.</li></ol>
+<p>Do not use the sound of a click as proof that the contacts are switching correctly. A meter confirms the contact state; an LED only indicates the board's input or relay status circuit.</p>
+<h2 id="troubleshooting">Common four-channel relay problems</h2>
+<h3>All relays turn on as soon as power is connected</h3><p>Many modules are active-LOW, so an input left floating or driven LOW during startup can energise a relay. Confirm the trigger type, initialise outputs to the OFF state early, and avoid leaving IN pins disconnected.</p>
+<h3>One channel does not respond</h3><p>Check the matching IN pin, Arduino pin number, header solder joints and relay indicator. Swap the channel's control wire with a known working input (with power disconnected first) to help separate a wiring fault from a channel fault.</p>
+<h3>The Arduino resets when several relays switch</h3><p>This can indicate supply sag, wiring resistance or electrical noise. Check the supply's current capacity, use suitable wiring and keep coil/load wiring away from sensitive signal wires. Do not solve a power problem by drawing more current from an Arduino I/O pin.</p>
+<h3>Relay LED turns on but the load does not switch</h3><p>Check COM, NO and NC with the load disconnected. Confirm the terminal pair you selected and the relay contact rating for the actual load type. A resistive load and an inductive motor can impose different stresses on contacts.</p>
+<h2 id="safety">Important safety limits</h2>
+<div class="warning"><strong>Do not use this beginner guide to wire household mains.</strong> Mains voltage can cause fatal shock and fire. Do not connect AC mains to a breadboard, handle exposed mains terminals or test a live mains circuit. For mains equipment, use a properly rated, enclosed and certified assembly installed and checked by a qualified electrician.</div>
+<p>For learning, keep the first project on an isolated low-voltage DC circuit. Disconnect every supply before changing wires, protect against inductive load transients as required by the load manufacturer, and never exceed the module's documented contact or coil ratings.</p>
+<p>If you need the matching hardware, the <a href="https://vayuyaan.com/shop/electronic-modules/5v-4-channel-relay-control-board-module/">Vayuyaan 5V four-channel relay control board module</a> is the relevant product reference. Check the specifications printed on the board you receive; relay modules that look similar can use different input logic and power arrangements.</p>
+<h2 id="related">Related Arduino guides</h2>
+<div class="related">
+<a href="../arduino-5v-relay-module-wiring-control/"><strong>Arduino 5V relay module wiring and control</strong><span>Start with a single-channel board to understand COM, NO, NC and active-LOW control.</span></a>
+<a href="../arduino-dc-water-pump-wiring-control/"><strong>Arduino DC water pump control</strong><span>Learn why a pump needs a separate supply and a suitable switching device.</span></a>
+</div>
+<p>A four-channel board is best treated as four independent switches with a shared control interface. Identify the board's logic and supply arrangement first, verify the contacts with a meter, and keep early tests on the low-voltage side.</p>
+</article>
+<aside class="toc"><b>Quick navigation</b><a href="#how-it-works">How it works</a><a href="#wiring">Wiring</a><a href="#code">Code</a><a href="#power">Power</a><a href="#test">Testing</a><a href="#safety">Safety</a></aside>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-about"><a class="footer-logo" href="../"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan" width="260" height="72"></a><p>Practical electronics, Arduino and robotics learning resources from Vayuyaan.</p></div><div class="footer-column"><h2>Explore</h2><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a></div><div class="footer-column"><h2>Resources</h2><a href="../motor-drivers/">Motor Drivers</a><a href="https://vayuyaan.com/blog/">Vayuyaan Blog</a><a href="https://vayuyaan.com/shop/">Electronics Shop</a></div><div class="footer-column"><h2>About</h2><a href="https://vayuyaan.com/">Vayuyaan.com</a><a href="../write-for-us/">Write for Us</a></div></footer>
+<script>(()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('mobile-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu');};b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mobile-open')){close();b.focus();}});})();</script>
+</body></html>
