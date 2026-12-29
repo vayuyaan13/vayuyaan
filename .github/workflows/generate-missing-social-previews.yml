@@ -103,5 +103,12 @@ jobs:
             exit 0
           fi
           git commit -m "Generate unique article social preview JPEGs"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected; fetching the latest main branch (attempt $attempt)."
+          done
+          echo "Could not push the previews after three attempts."
+          exit 1
