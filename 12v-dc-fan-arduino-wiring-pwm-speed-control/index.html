@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12V DC Fan with Arduino: Wiring &amp; PWM Speed Control | Vayuyaan</title>
+<meta name="description" content="Control a 12V DC fan with Arduino using a separate supply and logic-level MOSFET. Learn safe wiring, PWM limits, code and troubleshooting.">
+<meta name="excerpt" content="A practical low-voltage guide to controlling a 12V brushless fan with Arduino, including MOSFET wiring, PWM code, fan-type differences and safe testing.">
+<meta name="keywords" content="12V DC fan Arduino, 12V fan wiring, Arduino fan speed control, DC fan MOSFET, PWM fan control Arduino, 3010 cooling fan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/">
+<meta name="theme-color" content="#fb9320">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
+<meta property="og:title" content="12V DC Fan with Arduino: Wiring &amp; PWM Speed Control">
+<meta property="og:description" content="Use a separate 12V supply and a logic-level MOSFET to control a DC fan. Includes wiring, Arduino code and PWM limitations.">
+<meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
+<meta property="og:image:secure_url" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Original illustration of an Arduino Uno controlling a 12V cooling fan through a logic-level MOSFET">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12V DC Fan with Arduino: Wiring &amp; PWM Speed Control">
+<meta name="twitter:description" content="Safe 12V fan wiring, MOSFET switching, Arduino PWM example code and fan-type differences.">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg">
+<meta name="twitter:image:alt" content="Arduino Uno controlling a 12V DC fan through a logic-level MOSFET">
+<link rel="stylesheet" href="../style.css?v=20261229-fan-guide">
+<style>
+.article-wrap{max-width:900px;margin:0 auto;padding:46px 24px 76px;color:#26313a;line-height:1.78}
+.article-wrap h1{font-size:clamp(2.1rem,5vw,3.35rem);line-height:1.12;letter-spacing:-.035em;margin:12px 0 18px;color:#171d23}
+.article-wrap h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.22;margin:42px 0 13px;color:#1d143e}
+.article-wrap h3{font-size:1.14rem;margin:25px 0 8px;color:#1d143e}
+.article-wrap p,.article-wrap li{font-size:1rem}
+.article-wrap a{color:#765500;text-underline-offset:3px}
+.article-wrap .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;color:#8a6800}
+.article-wrap .intro{font-size:1.13rem;color:#52606b}
+.article-figure{margin:26px auto 30px;max-width:840px}.article-figure img{display:block;width:100%;height:auto;border:1px solid #e1e5e8;border-radius:12px;background:#f7f7f5}.article-figure figcaption{margin:9px 4px 0;color:#5d6972;font-size:.9rem;line-height:1.5}.article-hero{max-width:900px}.article-hero img{border:0}
+.article-wrap .note{background:#fff8e2;border-left:4px solid #fb9320;padding:16px 19px;margin:22px 0;border-radius:0 8px 8px 0}
+.article-wrap .warning{background:#fff1ec;border:1px solid #edc9bc;padding:16px 19px;margin:22px 0;border-radius:8px}
+.article-wrap table{width:100%;border-collapse:collapse;margin:18px 0 24px}
+.article-wrap th,.article-wrap td{border:1px solid #dce2e6;padding:10px 12px;text-align:left;vertical-align:top}
+.article-wrap th{background:#f3f6f7}
+.article-wrap pre{overflow-x:auto;background:#121a20;color:#f1f5f7;padding:18px;border-radius:9px;line-height:1.6;font-size:.88rem}
+.article-wrap code{font-family:ui-monospace,Consolas,monospace}
+.article-nav{max-width:900px;margin:auto;padding:18px 24px;border-bottom:1px solid #e5e9ec}
+.article-nav a{color:#1d143e;text-decoration:none;font-weight:700}
+.article-footer{border-top:1px solid #e3e8eb;margin-top:40px;padding-top:22px;color:#66727c;font-size:.9rem}
+@media(max-width:600px){.article-wrap{padding:34px 18px 56px}.article-wrap table{font-size:.87rem}.article-wrap th,.article-wrap td{padding:8px}}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"TechArticle",
+ "@id":"https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/#article",
+ "mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/12v-dc-fan-arduino-wiring-pwm-speed-control/"},
+ "headline":"12V DC Fan with Arduino: Wiring and PWM Speed Control",
+ "description":"A practical guide to controlling a 12V DC cooling fan with Arduino using a separate supply and logic-level MOSFET, with wiring, PWM code and safety checks.",
+ "image":["https://vayuyaan13.github.io/vayuyaan/assets/12v-dc-fan-arduino-featured.svg"],
+ "datePublished":"2026-06-21T23:15:00+05:30",
+ "dateModified":"2026-12-29T15:30:00+05:30",
+ "author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},
+ "publisher":{"@type":"Organization","name":"Vayuyaan","url":"https://vayuyaan.com/"},
+ "inLanguage":"en-IN",
+ "articleSection":["Arduino","Motor Control","Electronics Projects"],
+ "keywords":["12V DC fan Arduino","12V fan wiring","Arduino fan speed control","DC fan MOSFET","PWM fan control Arduino"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><nav class="nav">
+<a class="brand" href="../" aria-label="Vayuyaan learning hub home"><img src="../assets/vayuyaan-logo.png" alt="Vayuyaan logo" width="394" height="109"></a>
+<div class="navlinks" id="primary-navigation"><a href="../">Home</a><a href="../arduino/">Arduino Guides</a><a href="../sensors/">Sensor Guides</a><a href="../robotics/">Robotics Projects</a><a href="../motor-drivers/">Motor Drivers</a><a href="../what-is-esp32/">ESP32</a></div>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+</nav></header>
+<main id="main-content" class="article-wrap">
+<p class="eyebrow">ARDUINO · MOTOR CONTROL · COOLING</p>
+<h1>12V DC Fan with Arduino: Wiring and PWM Speed Control</h1>
+<p class="intro">An Arduino Uno can switch a 12V cooling fan and, with a compatible fan and driver circuit, vary its speed. The important rule is to keep the fan on its own correctly rated 12V supply. An Arduino GPIO pin is a control signal, not a power output for a fan motor.</p>
+<p>This guide shows a low-side MOSFET circuit for a two-wire 12V brushless fan, a basic on/off test, and a PWM example. It also explains why a four-wire PC fan uses a different control input and why not every small brushless fan responds well to supply-side PWM.</p>
+<figure class="article-figure article-hero"><img src="../assets/12v-dc-fan-arduino-featured.svg" alt="Illustration of an Arduino Uno, a 12V brushless cooling fan, a logic-level MOSFET and a separate 12V supply" title="Arduino and 12V DC fan control" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption>The Arduino provides the control signal; a separate 12V supply powers the fan through a suitably rated MOSFET.</figcaption></figure>
+
+<h2 id="identify-fan">1. Identify the fan before wiring</h2>
+<p>Check the label and wire count. A small 3010 fan is commonly a two-wire fan, but never assume its voltage, current or lead polarity from its size or appearance. Match the supply to the fan label and check its startup current as well as its normal running current.</p>
+<table>
+<thead><tr><th>Fan type</th><th>Connections</th><th>Typical control approach</th></tr></thead>
+<tbody>
+<tr><td>2-wire</td><td>Positive supply and ground</td><td>Switch the supply or use a suitable low-frequency supply-PWM driver if the fan supports it.</td></tr>
+<tr><td>3-wire</td><td>Power, ground and tachometer output</td><td>Control power as supported by the fan; tach output can provide speed feedback.</td></tr>
+<tr><td>4-wire PWM</td><td>Power, ground, tachometer and dedicated PWM input</td><td>Keep the rated supply connected and drive the separate PWM input using the fan's specified interface.</td></tr>
+</tbody>
+</table>
+<p>A four-wire PC fan commonly expects a PWM control signal near 25 kHz on its dedicated control lead. Arduino Uno's ordinary <code>analogWrite()</code> output is not that signal. Do not connect 12V to the PWM lead. See the <a href="https://www.konilabs.net/docs/standards/fan/intel_4wire_pwm_fans_specs_rev1_2.pdf">four-wire fan PWM specification</a> for the control interface, and the <a href="https://www.analog.com/en/resources/analog-dialogue/articles/how-to-control-fan-speed.html">Analog Devices fan-control overview</a> for the differences between two-, three- and four-wire fans.</p>
+
+<h2 id="parts">2. Parts and electrical checks</h2>
+<ul>
+<li>Arduino Uno or compatible 5V board.</li>
+<li>12V DC fan with a clearly marked voltage and current rating.</li>
+<li>Regulated 12V DC supply sized for the fan's running and startup current.</li>
+<li>Logic-level N-channel MOSFET whose on-resistance is specified at the Arduino's gate voltage.</li>
+<li>Gate resistor (for example, 100–220Ω) and gate-to-ground pull-down (for example, 10kΩ).</li>
+<li>Suitable wires, connectors and a secure mounting arrangement.</li>
+</ul>
+<div class="warning"><strong>Safety:</strong> This is a low-voltage DC demonstration. Disconnect the supply before changing wiring. Do not connect a 12V fan to the Arduino 5V or 3.3V pin, and do not connect the fan directly to a GPIO. Keep exposed conductors insulated and the fan blades clear. Do not use this circuit for mains-powered fans.</div>
+<p>Choose the MOSFET by its actual on-resistance at 4.5V or 5V gate drive, not just its advertised threshold voltage. Check drain current, thermal limits and package dissipation. A MOSFET that is only specified at a 10V gate drive may not switch efficiently from an Uno output.</p>
+
+<h2 id="wiring">3. Wire the fan through a low-side MOSFET</h2>
+<p>In this arrangement the MOSFET switches the fan's negative lead. The fan's positive lead goes to +12V. The MOSFET source returns to the 12V supply negative, and the Arduino ground connects to that same negative reference so the gate signal has a defined reference.</p>
+<figure class="article-figure"><img src="../assets/12v-dc-fan-arduino-mosfet-wiring.svg" alt="Wiring diagram: 12V supply positive to fan positive, fan negative to MOSFET drain, MOSFET source to supply negative, Arduino pin 9 through a gate resistor to MOSFET gate, 10k ohm gate pull-down to ground, and common Arduino and supply ground." title="12V fan low-side MOSFET wiring diagram" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Low-side switching for a two-wire fan. Confirm the MOSFET pinout from its datasheet; gate, drain and source positions are not universal.</figcaption></figure>
+<table>
+<thead><tr><th>Connection</th><th>Where it goes</th></tr></thead>
+<tbody>
+<tr><td>Fan positive (red on many models)</td><td>+12V supply positive.</td></tr>
+<tr><td>Fan negative (black on many models)</td><td>MOSFET drain.</td></tr>
+<tr><td>MOSFET source</td><td>12V supply negative.</td></tr>
+<tr><td>Arduino GND</td><td>12V supply negative (shared ground).</td></tr>
+<tr><td>Arduino D9</td><td>MOSFET gate through a small series resistor.</td></tr>
+<tr><td>Gate pull-down</td><td>10kΩ from MOSFET gate to source/ground.</td></tr>
+</tbody>
+</table>
+<p>Wire colours are common conventions, not a substitute for the fan's own markings. If the fan has a third or fourth lead, identify its function before connecting it. Do not connect a tachometer or PWM control wire to the 12V rail.</p>
+<div class="note"><strong>About suppression:</strong> Brushless fans contain electronic commutation circuitry, so do not automatically treat them like a bare brushed motor. Follow the fan manufacturer's recommendations for transient suppression. If the load is actually a brushed DC motor, its inductive kickback protection requirements are different.</div>
+
+<h2 id="on-off">4. Test on/off control first</h2>
+<p>Before trying speed control, verify that the fan starts and stops reliably at full supply voltage. Disconnect the fan while checking the gate circuit, then reconnect it with power off. This simple sketch holds the fan on for three seconds and off for three seconds.</p>
+<pre><code>const byte FAN_PIN = 9;
+
+void setup() {
+  pinMode(FAN_PIN, OUTPUT);
+  digitalWrite(FAN_PIN, LOW); // MOSFET off
+}
+
+void loop() {
+  digitalWrite(FAN_PIN, HIGH); // Fan on
+  delay(3000);
+
+  digitalWrite(FAN_PIN, LOW);  // Fan off
+  delay(3000);
+}</code></pre>
+<p>This sketch assumes a normal N-channel low-side MOSFET circuit: a HIGH gate signal turns the MOSFET on. If the fan does not start, stop and check the supply, fan polarity, MOSFET pinout and common ground before changing code.</p>
+
+<h2 id="pwm">5. Try PWM speed control on a compatible two-wire fan</h2>
+<p>For a two-wire fan that supports supply-side PWM, Arduino Uno can output PWM on pin 9. The following example starts at full duty for one second, then applies a 70% duty-cycle command. It is a starting point, not a guaranteed RPM setting: fan speed is not necessarily linear with duty cycle, and some fans may stall, pulse, click or fail to restart at low duty.</p>
+<pre><code>const byte FAN_PWM_PIN = 9;
+
+void setup() {
+  pinMode(FAN_PWM_PIN, OUTPUT);
+
+  // Give the fan a full-power start.
+  analogWrite(FAN_PWM_PIN, 255);
+  delay(1000);
+}
+
+void loop() {
+  analogWrite(FAN_PWM_PIN, 180); // Approx. 71% duty command
+  delay(5000);
+
+  analogWrite(FAN_PWM_PIN, 255); // Full command
+  delay(5000);
+
+  analogWrite(FAN_PWM_PIN, 0);   // Off
+  delay(3000);
+}</code></pre>
+<p>On a standard Uno, <code>analogWrite()</code> generates a PWM output on supported pins; its default frequency is not the 25 kHz signal required by a typical four-wire PC fan. Read the <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/">Arduino analogWrite reference</a> and your fan's datasheet before selecting a control method.</p>
+<p>If you need dependable speed regulation, use a fan with a documented control input and implement the specified interface. For a four-wire fan, leave its rated supply connected and use a suitable open-collector/open-drain driver for the dedicated PWM lead as required by its specification. Do not use the two-wire MOSFET supply-switching diagram as a four-wire PWM wiring diagram.</p>
+
+<h2 id="troubleshooting">6. Troubleshooting</h2>
+<table>
+<thead><tr><th>Symptom</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td>Fan does not start</td><td>Confirm rated supply voltage, polarity, current capacity, MOSFET pinout and shared ground. Test at full duty first.</td></tr>
+<tr><td>Fan starts only at 100%</td><td>The fan may not support supply-side PWM, or its minimum starting duty may be higher. Use full power or a fan with a documented PWM input.</td></tr>
+<tr><td>Fan pulses or makes noise</td><td>Supply-side PWM may interact with the fan's internal driver. Check the fan documentation and use the specified control method.</td></tr>
+<tr><td>MOSFET becomes hot</td><td>Check gate-drive compatibility, on-resistance, current, wiring and heatsinking. Replace an unsuitable MOSFET.</td></tr>
+<tr><td>Arduino resets when fan starts</td><td>Do not power the fan from the Arduino. Use a separate regulated supply, common reference ground and short, secure power wiring.</td></tr>
+<tr><td>Speed command has little effect</td><td>Check whether the fan is a two-wire, three-wire or four-wire type and whether the chosen control method matches it.</td></tr>
+</tbody>
+</table>
+
+<h2 id="next">7. Where this fits in an Arduino project</h2>
+<p>A controlled fan can provide airflow for an electronics enclosure, a small test rig or a 3D-printer cooling experiment. If your project needs temperature-based fan control, add a temperature sensor and define safe minimum and maximum thresholds rather than assuming a PWM percentage equals a particular temperature.</p>
+<p>For related circuit skills, see the <a href="../motor-drivers/">Arduino motor-driver guide</a> and the <a href="../arduino-uno-sensor-interfacing/">Arduino Uno sensor interfacing guide</a>. For the component itself, review the <a href="https://vayuyaan.com/shop/electronic-modules/12v-dc-fan-3010-fan-cooling-brushless-mini-fan-for-3d-printer/">12V DC 3010 cooling fan listing</a> and verify the exact fan label before choosing a supply or driver.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Can an Arduino Uno run a 12V fan directly?</h3>
+<p>No. The Uno's GPIO pins are low-voltage logic outputs and cannot supply the current a fan needs. Use a separate fan supply and a correctly rated driver.</p>
+<h3>Can I use a 2N2222 transistor?</h3>
+<p>Do not choose a transistor by name alone. Check its current, voltage, power dissipation and drive requirements against the fan's measured or specified load. A suitably rated logic-level MOSFET is often a better low-loss switch for a fan drawing more than a small signal load.</p>
+<h3>Does every 12V fan support Arduino PWM speed control?</h3>
+<p>No. Some two-wire fans tolerate supply-side PWM, while others do not. Four-wire fans use a separate PWM control input with a defined frequency and electrical interface. Follow the exact fan datasheet.</p>
+<h3>Will 70% PWM give 70% fan speed?</h3>
+<p>Not necessarily. Duty cycle is a control command, not a direct RPM measurement. Fan electronics, load and airflow affect the result. Use tachometer feedback if you need measured speed control.</p>
+
+<div class="article-footer">
+<p><strong>Publication date:</strong> 21 June 2026, 11:15 PM IST</p>
+<p>This guide describes a general low-voltage circuit. Component ratings and fan wiring vary by model; check the datasheets for the exact parts used.</p>
+<p><a href="../arduino/">Back to Arduino Guides</a> · <a href="../">Vayuyaan Learning Hub</a></p>
+</div>
+</main>
+<script src="../script.js" defer></script>
+</body>
+</html>
