@@ -6,4 +6,10 @@
   <sitemap>
     <loc>https://vayuyaan13.github.io/vayuyaan/sitemap.txt</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://vayuyaan13.github.io/vayuyaan/sitemap-vayuyaan.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://vayuyaan13.github.io/vayuyaan/sitemap-vayuyaan.txt</loc>
+  </sitemap>
 </sitemapindex>
