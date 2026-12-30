@@ -1,0 +1,27 @@
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+from pathlib import Path
+p=Path("assets")
+im=Image.new("RGB",(1200,630),"#101d32")
+d=ImageDraw.Draw(im)
+font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+def f(n): return ImageFont.truetype(font,n)
+photo=Image.open(p/"a2212-motor-esc-workbench.jpg").convert("RGB")
+photo=ImageOps.contain(photo,(680,500))
+im.paste(photo,(1200-photo.width-24,(630-photo.height)//2))
+d.rounded_rectangle((36,32,310,114),radius=12,fill="white")
+logo=Image.open(p/"vayuyaan-logo.png").convert("RGBA")
+logo.thumbnail((250,65))
+im.paste(logo,(48,40),logo)
+d.text((40,180),"A2212",font=f(78),fill="#ffae48")
+d.text((40,270),"BLDC MOTOR",font=f(45),fill="white")
+d.text((40,340),"+ 30A ESC",font=f(52),fill="white")
+d.text((40,445),"Wiring & setup",font=f(34),fill="#c4d8ed")
+d.rectangle((40,505,410,511),fill="#ffae48")
+im.save(p/"a2212-motor-esc-featured.webp",quality=83,method=6)
+im.save(p/"a2212-motor-esc-featured.jpg",quality=88,optimize=True)
+page=Path("a2212-bldc-motor-30a-esc-wiring-setup/index.html")
+s=page.read_text()
+assert "a2212-motor-esc-workbench.webp" in s
+s=s.replace("a2212-motor-esc-workbench.","a2212-motor-esc-featured.").replace("Illustration of a brushless motor and electronic speed controller on a workbench.","Vayuyaan illustrated guide to A2212 BLDC motor and 30A ESC wiring and setup.").replace("Illustration of a brushless motor and electronic speed controller with disconnected leads on a workbench","Vayuyaan A2212 BLDC motor and 30A ESC wiring guide with illustrated bench setup")
+page.write_text(s)
+for x in p.glob("a2212-motor-esc-featured.*"): print(x,x.stat().st_size)

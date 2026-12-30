@@ -1,0 +1,21 @@
+name: Build A2212 featured image
+on:
+  push:
+    branches: [main]
+    paths: ['tools/build_a2212_featured.py']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: python tools/build_a2212_featured.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/a2212-motor-esc-featured.webp assets/a2212-motor-esc-featured.jpg a2212-bldc-motor-30a-esc-wiring-setup/index.html
+          git commit -m "Publish branded A2212 featured image and metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
