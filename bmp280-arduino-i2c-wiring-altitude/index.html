@@ -9,14 +9,20 @@
 <meta name="keywords" content="BMP280 with Arduino, BMP280 Arduino wiring, BMP280 I2C address, BMP280 sensor code, BMP280 pressure sensor, BMP280 altitude, BMP280 troubleshooting">
 <link rel="canonical" href="https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="vayuyaan:no-social-preview" content="true">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Vayuyaan Electronics &amp; Robotics Guides">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BMP280 with Arduino: I2C Wiring, Code &amp; Altitude">
 <meta property="og:description" content="Wire a BMP280 to Arduino, find its I2C address and read barometric pressure, temperature and estimated altitude.">
 <meta property="og:url" content="https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://vayuyaan13.github.io/vayuyaan/assets/bmp280-arduino-featured.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BMP280 barometric pressure sensor, Arduino Uno R3 and jumper wires for I2C pressure and altitude measurement">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vayuyaan13.github.io/vayuyaan/assets/bmp280-arduino-featured.jpg">
+<meta name="twitter:image:alt" content="BMP280 barometric pressure sensor, Arduino Uno R3 and jumper wires for I2C pressure and altitude measurement">
 <meta name="twitter:title" content="BMP280 with Arduino: I2C Wiring, Code &amp; Altitude">
 <meta name="twitter:description" content="A practical wiring, code and troubleshooting guide for the BMP280 pressure sensor.">
 <link rel="stylesheet" href="../style.css?v=20261123-fontmatch1">
@@ -26,7 +32,7 @@
 @media(max-width:560px){.article-shell{padding:20px 19px 58px}.article-head h1{font-size:2.35rem}.deck{font-size:1.02rem}.body{font-size:.96rem}.body pre{font-size:.76rem}.body table{font-size:.78rem}.body th,.body td{padding:8px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/"},"headline":"BMP280 with Arduino: I2C Wiring, Code & Altitude","description":"Connect a BMP280 barometric pressure sensor to Arduino Uno, scan its I2C address, read pressure and temperature, estimate altitude and troubleshoot connection problems.","image":["https://vayuyaan13.github.io/vayuyaan/assets/bmp280-arduino-featured.svg","https://vayuyaan13.github.io/vayuyaan/assets/bmp280-i2c-wiring-address.svg"],"datePublished":"2026-08-10T11:15:00+05:30","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","Pressure Measurement"],"keywords":["BMP280 with Arduino","BMP280 Arduino wiring","BMP280 I2C address","BMP280 pressure sensor","BMP280 altitude","BMP280 troubleshooting"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://vayuyaan13.github.io/vayuyaan/bmp280-arduino-i2c-wiring-altitude/"},"headline":"BMP280 with Arduino: I2C Wiring, Code & Altitude","description":"Connect a BMP280 barometric pressure sensor to Arduino Uno, scan its I2C address, read pressure and temperature, estimate altitude and troubleshoot connection problems.","image":["https://vayuyaan13.github.io/vayuyaan/assets/bmp280-arduino-featured.webp","https://vayuyaan13.github.io/vayuyaan/assets/bmp280-i2c-wiring-address.svg"],"datePublished":"2026-08-10T11:15:00+05:30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"Vayuyaan Editorial Team"},"publisher":{"@type":"Organization","name":"Vayuyaan","logo":{"@type":"ImageObject","url":"https://vayuyaan13.github.io/vayuyaan/assets/vayuyaan-logo.png"}},"inLanguage":"en-IN","articleSection":["Sensors","Arduino","Pressure Measurement"],"keywords":["BMP280 with Arduino","BMP280 Arduino wiring","BMP280 I2C address","BMP280 pressure sensor","BMP280 altitude","BMP280 troubleshooting"]}
 </script>
 </head>
 <body>
@@ -49,7 +55,7 @@
 <a href="#what-it-measures">What the BMP280 measures</a><a href="#pins">Pins and I2C wiring</a><a href="#address">Find the I2C address</a><a href="#library">Library and Arduino code</a><a href="#altitude">Pressure and altitude</a><a href="#troubleshooting">Troubleshooting</a><a href="#limits">Limits and FAQs</a></aside>
 <article class="body">
 <p class="lead">The BMP280 is a digital barometric pressure sensor. With a suitable breakout board, it can report atmospheric pressure and the temperature measured by the sensor. Arduino projects use those readings for weather logging, pressure trends and approximate altitude calculations.</p>
-<figure class="figure"><img width="1200" height="630" src="../assets/bmp280-arduino-featured.svg" alt="BMP280 barometric pressure sensor connected to an Arduino Uno, with I2C data and pressure readings illustrated." title="BMP280 with Arduino: pressure sensor overview"><figcaption>Figure 1. A BMP280 breakout communicates with Arduino over the I2C bus.</figcaption></figure>
+<figure class="figure"><picture><source srcset="../assets/bmp280-arduino-featured.webp" type="image/webp"><img width="1200" height="630" src="../assets/bmp280-arduino-featured.jpg" alt="BMP280 barometric pressure sensor, Arduino Uno R3 and jumper wires for I2C pressure and altitude measurement" title="BMP280 with Arduino: pressure sensor overview" fetchpriority="high" decoding="async"></picture><figcaption>Figure 1. BMP280 breakout and Arduino Uno R3 for I2C pressure and altitude measurements (illustrative image).</figcaption></figure>
 
 <h2 id="what-it-measures">What does the BMP280 measure?</h2>
 <p>The BMP280, made by Bosch Sensortec, measures absolute air pressure and sensor temperature. It supports I2C and SPI, so it can connect to many microcontroller boards. It is useful in weather stations, data loggers and projects that track changes in elevation or pressure.</p>
