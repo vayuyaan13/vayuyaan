@@ -1,0 +1,21 @@
+name: Build OLED branded featured image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oled-branded-featured.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow cairosvg
+      - run: python tools/build_oled_branded_featured.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-096-oled-branded-featured.webp assets/arduino-096-oled-branded-featured.jpg arduino-096-inch-oled-i2c-wiring-code/index.html
+          git commit -m "Publish OLED featured image and SEO metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
