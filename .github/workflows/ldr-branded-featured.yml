@@ -1,0 +1,48 @@
+name: Build LDR branded featured image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ldr-branded-featured.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow cairosvg
+      - run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          from pathlib import Path
+          import cairosvg, io, re
+          im=Image.new('RGB',(1200,675),'#142238')
+          d=ImageDraw.Draw(im)
+          font=lambda n: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+          d.rounded_rectangle((48,25,320,105),12,fill='white')
+          logo=Image.open('assets/vayuyaan-logo.png').convert('RGBA')
+          logo.thumbnail((246,65))
+          im.paste(logo,(60,33),logo)
+          d.text((48,125),'Arduino LDR',font=font(62),fill='#ffd166')
+          d.text((48,200),'Automatic Street Light',font=font(48),fill='white')
+          src=Image.open(io.BytesIO(cairosvg.svg2png(url='assets/arduino-ldr-street-light-overview.svg'))).convert('RGB')
+          art=ImageOps.contain(src.crop((40,145,1160,545)),(1104,375))
+          im.paste(art,((1200-art.width)//2,280))
+          stem='arduino-ldr-street-light-branded-featured'
+          im.save('assets/'+stem+'.webp',quality=83,method=6)
+          im.save('assets/'+stem+'.jpg',quality=87,optimize=True)
+          p=Path('arduino-ldr-automatic-street-light/index.html')
+          s=p.read_text()
+          alt='Arduino Uno, LDR voltage divider and LED street light model illustrated with Vayuyaan branding'
+          tag=f'<picture><source srcset="../assets/{stem}.webp" type="image/webp"><img src="../assets/{stem}.jpg" alt="{alt}" title="Arduino LDR automatic street light" width="1200" height="675" fetchpriority="high" decoding="async"></picture>'
+          s,n=re.subn(r'<img src="../assets/arduino-ldr-street-light-overview.svg"[^>]*>',lambda m:tag,s,count=1)
+          assert n==1
+          s=s.replace('assets/social/arduino-ldr-automatic-street-light.jpg','assets/'+stem+'.jpg').replace('assets/arduino-ldr-street-light-overview.svg','assets/'+stem+'.webp').replace('property="og:image:height" content="630"','property="og:image:height" content="675"')
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-ldr-street-light-branded-featured.webp assets/arduino-ldr-street-light-branded-featured.jpg arduino-ldr-automatic-street-light/index.html
+          git commit -m "Publish branded LDR featured image and SEO metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
