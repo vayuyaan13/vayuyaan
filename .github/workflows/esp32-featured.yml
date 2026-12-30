@@ -25,4 +25,5 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add assets/what-is-esp32-featured.webp
           git diff --cached --quiet || git commit -m "Add branded ESP32 featured WebP"
+          git pull --rebase origin main
           git push
