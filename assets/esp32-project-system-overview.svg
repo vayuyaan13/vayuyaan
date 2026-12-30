@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">ESP32 project system overview</title>
+<desc id="desc">An ESP32 development board receives input from sensors and buttons, processes the program, controls outputs through suitable driver circuits, and communicates wirelessly with a router or dashboard.</desc>
+<rect width="1200" height="720" rx="28" fill="#f6f7fb"/>
+<text x="600" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#1d143e">How an ESP32 project works</text>
+<text x="600" y="101" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#536070">Inputs → program logic → outputs and wireless communication</text>
+<rect x="420" y="220" width="360" height="280" rx="24" fill="#1d143e"/>
+<rect x="475" y="260" width="250" height="95" rx="12" fill="#263449" stroke="#fb9320" stroke-width="5"/>
+<text x="600" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#fff">ESP32</text>
+<text x="600" y="398" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fff">MICROCONTROLLER</text>
+<text x="600" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#e6e2f3">Reads • processes • communicates</text>
+<g stroke="#fb9320" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M320 300 H420"/><path d="M780 300 H880"/><path d="M600 500 V570"/>
+<path d="M395 288 L420 300 L395 312"/><path d="M855 288 L880 300 L855 312"/><path d="M588 545 L600 570 L612 545"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#1d143e">
+<rect x="65" y="205" width="255" height="190" rx="18" fill="#fff" stroke="#d4d9e2" stroke-width="3"/>
+<text x="192" y="248" text-anchor="middle" font-size="25" font-weight="700">INPUTS</text>
+<text x="192" y="292" text-anchor="middle" font-size="19">Temperature sensor</text><text x="192" y="325" text-anchor="middle" font-size="19">Light sensor</text><text x="192" y="358" text-anchor="middle" font-size="19">Buttons / switches</text>
+<rect x="880" y="205" width="255" height="190" rx="18" fill="#fff" stroke="#d4d9e2" stroke-width="3"/>
+<text x="1007" y="248" text-anchor="middle" font-size="25" font-weight="700">OUTPUTS</text>
+<text x="1007" y="292" text-anchor="middle" font-size="19">LED / display</text><text x="1007" y="325" text-anchor="middle" font-size="19">Relay / motor driver</text><text x="1007" y="358" text-anchor="middle" font-size="19">Buzzer / indicators</text>
+<rect x="420" y="570" width="360" height="95" rx="18" fill="#fff" stroke="#d4d9e2" stroke-width="3"/>
+<text x="600" y="608" text-anchor="middle" font-size="24" font-weight="700">WIRELESS LINK</text><text x="600" y="638" text-anchor="middle" font-size="18">Wi-Fi / Bluetooth on supported models</text>
+</g>
+<text x="600" y="697" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#65717b">Use suitable drivers and power supplies for external loads; never drive motors directly from GPIO.</text>
+</svg>
