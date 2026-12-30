@@ -1,0 +1,21 @@
+name: Build LCD branded featured image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lcd-branded-featured.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow cairosvg
+      - run: python tools/build_lcd_branded_featured.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-16x2-i2c-lcd-branded-featured.webp assets/arduino-16x2-i2c-lcd-branded-featured.jpg arduino-16x2-i2c-lcd-wiring-code/index.html
+          git commit -m "Publish LCD featured image and SEO metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
