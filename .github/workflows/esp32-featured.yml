@@ -1,0 +1,28 @@
+name: Build ESP32 featured WebP
+on:
+  push:
+    paths:
+      - 'assets/what-is-esp32-featured.svg'
+      - 'assets/vayuyaan-logo.png'
+      - 'tools/build_esp32_featured.py'
+      - 'what-is-esp32/index.html'
+      - '.github/workflows/esp32-featured.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow cairosvg
+      - run: python tools/build_esp32_featured.py
+      - name: Commit generated WebP
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add assets/what-is-esp32-featured.webp
+          git diff --cached --quiet || git commit -m "Add branded ESP32 featured WebP"
+          git push
