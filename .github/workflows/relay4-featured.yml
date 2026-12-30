@@ -1,0 +1,31 @@
+name: Generate 4-channel relay branded featured image
+on:
+  push:
+    paths:
+      - '.github/workflows/relay4-featured.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Generate one design in optimized WebP and JPEG
+        run: python tools/build_relay4_featured.py
+      - name: Commit image formats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-4-channel-relay-featured.webp assets/arduino-4-channel-relay-featured.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Add branded 4-channel relay WebP and JPEG"
+            git push origin HEAD:main
+          fi
