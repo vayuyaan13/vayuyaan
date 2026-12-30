@@ -71,7 +71,8 @@
 @media(max-width:700px){#guides.guide-grid{grid-template-columns:1fr}}
 /* The homepage write-for-us section already has its own inner padding; avoid stacking the generic section padding. */
 @media(max-width:760px){.write-for-us-inner{padding:42px 22px;gap:24px}.write-for-us-points{padding:8px 18px}}
-#troubleshoot{scroll-margin-top:96px}
+@media(min-width:1301px){.header .navlinks{flex-wrap:wrap;row-gap:6px;justify-content:flex-end}.header .navlinks a{flex:0 0 auto}.header .navlinks .nav-cta{padding:8px 14px}}
+#troubleshoot{scroll-margin-top:112px}
 .build-help-link,#troubleshoot a{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .build-help-link{font-weight:700;color:inherit}
 #troubleshoot .topic-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-items:start}
