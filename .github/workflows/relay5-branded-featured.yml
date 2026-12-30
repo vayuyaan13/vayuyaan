@@ -1,0 +1,21 @@
+name: Build 5V relay branded featured image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay5-branded-featured.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow cairosvg
+      - run: python tools/build_relay5_branded_featured.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-5v-relay-branded-featured.webp assets/arduino-5v-relay-branded-featured.jpg arduino-5v-relay-module-wiring-control/index.html
+          git commit -m "Publish 5V relay featured image and SEO metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
