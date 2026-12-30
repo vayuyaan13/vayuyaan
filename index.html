@@ -71,6 +71,20 @@
 @media(max-width:700px){#guides.guide-grid{grid-template-columns:1fr}}
 /* The homepage write-for-us section already has its own inner padding; avoid stacking the generic section padding. */
 @media(max-width:760px){.write-for-us-inner{padding:42px 22px;gap:24px}.write-for-us-points{padding:8px 18px}}
+#troubleshoot{scroll-margin-top:96px}
+.build-help-link,#troubleshoot a{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.build-help-link{font-weight:700;color:inherit}
+#troubleshoot .topic-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-items:start}
+#troubleshoot details{border-top:1px solid #ccd4da;min-width:0}
+#troubleshoot summary{padding:20px 6px;cursor:pointer;font-size:1.08rem;line-height:1.45;font-weight:700;color:#101820}
+#troubleshoot summary::marker{color:#996400}
+#troubleshoot details[open] summary{background:#fff6d9}
+#troubleshoot details p{margin:14px 6px 8px;color:#465563;line-height:1.6}
+#troubleshoot ul{padding:0 0 0 1.6rem;margin:0 0 18px}
+#troubleshoot a{display:inline-block;padding:8px 0;line-height:1.5;color:#154f72;overflow-wrap:anywhere}
+#troubleshoot a:hover,#troubleshoot summary:hover{background:#fff6d9}
+#troubleshoot :focus-visible,.build-help-link:focus-visible{outline:3px solid #c58300;outline-offset:2px}
+@media(max-width:800px){#troubleshoot .topic-pairs{grid-template-columns:minmax(0,1fr)}#troubleshoot a{padding:11px 0}}
 </style>
 <meta name="google-site-verification" content="V6Ub0F7xQiZ6AZht1TPbpDEzftl8NoScATR2pZcJCOI">
 <style id="vayuyaan-site-footer">
@@ -100,7 +114,7 @@
 <section class="hero"><div class="hero-inner">
 <div class="hero-copy"><div class="pill"><span></span> Electronics &amp; Robotics Learning Hub</div>
 <h1>Arduino projects and tutorials.<br><em>Learn by building.</em></h1>
-<p>Start with a sensor reading in Serial Monitor, then use it to control a motor or display. Choose an Arduino Uno wiring guide, an ESP32 project or a robotics build below.</p>
+<p>Start with a sensor reading in Serial Monitor, then use it to control a motor or display. Already building? <a class="build-help-link" href="#troubleshoot">Find a fix by symptom</a> or explore the guides below.</p>
 <div class="hero-actions"><a class="primary" href="#guides">Explore electronics guides <b>→</b></a><a class="secondary" href="#projects">See electronics projects</a></div>
 <div class="stats"><div><strong>Arduino</strong><small>Boards &amp; projects</small></div><div><strong>ESP32</strong><small>IoT &amp; development</small></div><div><strong>Robotics</strong><small>Build &amp; experiment</small></div></div>
 </div><div class="hero-visual"><div class="orb"></div><div class="circuit c1">◉ ───── ◉<br><span>GPIO</span></div><div class="circuit c2">◉ ──╱╲── ◉<br><span>SENSOR</span></div><div class="board"><div class="chip">V</div><i></i><i></i><i></i><i></i><label>VAYUYAAN<br><small>MAKER LAB</small></label></div></div>
@@ -118,6 +132,73 @@
 <a class="guide" href="https://vayuyaan.com/blog/top-10-ultrasonic-sensor-projects-for-engineering-students/"><div class="guide-icon">＋</div><span>PROJECT IDEAS</span><h3>Ultrasonic Sensor Projects</h3><p>Explore beginner-friendly ideas using the HC-SR04 and Arduino.</p><strong>Explore ultrasonic sensor projects →</strong></a><a class="guide" href="ir-sensor-vs-ultrasonic-sensor/"><div class="guide-icon">⇄</div><span>SENSOR COMPARISON</span><h3>IR vs Ultrasonic Sensors</h3><p>Compare detection methods, practical uses and limitations before choosing a sensor for your project.</p><strong>Compare IR and ultrasonic sensors →</strong></a><a class="guide" href="bmp280-arduino-i2c-wiring-altitude/"><div class="guide-icon">⌁</div><span>SENSORS</span><h3>BMP280 Pressure Sensor</h3><p>Connect BMP280 over I2C, scan its address and read pressure, temperature and estimated altitude.</p><strong>Use BMP280 with Arduino →</strong></a><a class="guide" href="ds18b20-arduino-waterproof-temperature-sensor/"><div class="guide-icon">℃</div><span>SENSORS</span><h3>DS18B20 Waterproof Probe</h3><p>Connect a digital temperature probe to Arduino with 1-Wire, a pull-up resistor and the DallasTemperature library.</p><strong>Read the DS18B20 Arduino guide →</strong></a><a class="guide" href="mq3-alcohol-sensor-arduino-wiring-code/"><div class="guide-icon">◉</div><span>GAS SENSOR</span><h3>MQ-3 Alcohol Sensor with Arduino</h3><p>Understand module pins, analog readings, warm-up, calibration limits and safe use.</p><strong>Read the MQ-3 Arduino guide →</strong></a><a class="guide" href="sound-sensor-arduino-wiring-code-calibration/"><div class="guide-icon">♫</div><span>SOUND DETECTION</span><h3>Sound Sensor with Arduino</h3><p>Connect a microphone module, read AO and DO, adjust sensitivity and understand its measurement limits.</p><strong>Read the sound sensor Arduino guide →</strong></a><a class="guide" href="neo-6m-gps-module-arduino-wiring-code/"><div class="guide-icon">⌖</div><span>GPS · ARDUINO</span><h3>NEO-6M GPS Module</h3><p>Connect a GPS receiver over UART, parse NMEA data and troubleshoot missing location fixes.</p><strong>Read the NEO-6M Arduino guide →</strong></a></div></section>
 <section class="section learning-hub plant-watering-guide" aria-labelledby="plant-watering-title"><div class="section-heading"><p class="eyebrow">AUTOMATION PROJECT</p><h2 id="plant-watering-title">Build a soil-moisture-based watering prototype</h2><p>Read a digital moisture threshold, control a relay and switch a small DC pump with an Arduino.</p></div><div class="guide-grid"><article class="guide"><h3><a href="arduino-automatic-plant-watering-system/">Arduino Automatic Plant Watering System</a></h3><p>Connect a soil moisture sensor, relay and mini DC pump; test the threshold logic and protect the circuit.</p></article></div></section>
 <section id="robotics" class="section project-section"><div class="project-copy"><span class="kicker">HANDS-ON PROJECTS</span><h2>Don't just read.<br><em>Build something.</em></h2><p>Explore practical Arduino robotics projects, including line following, DC motor control and ultrasonic automation. Learn how sensors, drivers and code work together.</p><a class="primary" href="robotics/">Browse Arduino robotics projects →</a></div><div id="projects" class="project-list"><a href="https://vayuyaan.com/blog/line-follower-robot-using-arduino/"><span>01</span><div><b>Arduino Line Follower Robot</b><small>Arduino • IR sensors • Motors</small></div>↗</a><a href="https://vayuyaan.com/blog/control-dc-motors-with-arduino-uno-r3-and-l293d/"><span>02</span><div><b>Arduino DC Motor Control with L293D</b><small>Arduino Uno • L293D • PWM</small></div>↗</a><a href="arduino-servo-potentiometer-control/"><span>03</span><div><b>Control a servo with a potentiometer</b><small>Arduino • Analog input • Servo</small></div>↗</a></div></section>
+<section id="troubleshoot" class="section learning-hub" aria-labelledby="build-help-title">
+  <div class="section-heading"><p class="eyebrow">TROUBLESHOOTING</p><h2 id="build-help-title">What went wrong with your build?</h2><p>Choose the symptom you see. Try the first check, then open the guide for your component. Change one thing at a time so you can tell what fixed it.</p></div>
+  <div class="topic-pairs">
+    <details>
+      <summary>The board resets or the button fires twice</summary>
+      <p>If a reset happens just as a module turns on, check the power path first. If one press produces several events but the board keeps running, start with the button test.</p>
+      <ul>
+        <li><a href="arduino-uno-r3-power-supply-guide/">Check Uno power inputs and current limits</a></li>
+        <li><a href="how-breadboard-works-internal-connections-explained/">Trace the connected rows of a breadboard</a></li>
+        <li><a href="breadboard-wiring-mistakes-and-testing/">Find a split rail or misplaced jumper</a></li>
+        <li><a href="arduino-push-button-input-pullup-debounce/">Debounce a push button with INPUT_PULLUP</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>A sensor gives unexpected readings</summary>
+      <p>Watch the raw value in Serial Monitor before adding a threshold. Change just one input, such as light or distance, and check whether the reading follows it.</p>
+      <ul>
+        <li><a href="arduino-uno-r3-analog-vs-digital-sensors/">Choose an analog or digital input</a></li>
+        <li><a href="ldr-multimeter-test-arduino/">Compare LDR resistance in light and shade</a></li>
+        <li><a href="dht11-humidity-sensor-arduino-wiring-code/">Troubleshoot a DHT11 humidity reading</a></li>
+        <li><a href="pir-hc-sr501-arduino-wiring-code/">Test HC-SR501 motion detection</a></li>
+        <li><a href="ir-vs-ultrasonic-obstacle-detection/">Compare IR and ultrasonic obstacle detection</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>A display is blank or audio is silent</summary>
+      <p>Run a simple output test before loading the full project. For an I2C display, check that its address appears in a scan before changing the drawing code.</p>
+      <ul>
+        <li><a href="arduino-16x2-i2c-lcd-wiring-code/">Find the address of a 16×2 I2C LCD</a></li>
+        <li><a href="arduino-096-inch-oled-i2c-wiring-code/">Test a 0.96-inch OLED display</a></li>
+        <li><a href="max7219-arduino-led-matrix/">Check the MAX7219 LED matrix wiring</a></li>
+        <li><a href="dfplayer-mini-arduino-mp3-audio-guide/">Play a test track with DFPlayer Mini</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>A motor stalls or turns at the wrong speed</summary>
+      <p>Start with the motor type. A DC motor uses a speed signal, while a stepper needs a sequence of steps. Match the guide to the driver on your bench.</p>
+      <ul>
+        <li><a href="arduino-bo-motor-control-wiring-speed/">Control BO motor direction and speed</a></li>
+        <li><a href="12v-dc-fan-arduino-wiring-pwm-speed-control/">Adjust a 12 V fan with PWM</a></li>
+        <li><a href="28byj48-stepper-motor-tuning/">Tune 28BYJ-48 steps and speed</a></li>
+        <li><a href="a4988-stepper-motor-driver-arduino-guide/">Set the current limit on an A4988 driver</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>A reader or radio stops responding</summary>
+      <p>Test the connection on its own. A serial loopback checks the adapter, a known card tests the reader, and a short two-board sketch tests a radio link.</p>
+      <ul>
+        <li><a href="usb-to-uart-converter-pinout-wiring-loopback-test/">Run a USB-to-UART loopback test</a></li>
+        <li><a href="rc522-rfid-reader-troubleshooting-arduino/">Check RC522 SPI wiring and card detection</a></li>
+        <li><a href="nrf24l01-arduino-wireless-communication-wiring-code/">Test an nRF24L01 link between two boards</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>A pump, relay or timer switches at the wrong time</summary>
+      <p>Separate the trigger from the output. Log the trigger time and the expected state, then compare them with the controller settings before testing the load.</p>
+      <ul>
+        <li><a href="arduino-5v-relay-module-wiring-control/">Test a single 5 V relay module</a></li>
+        <li><a href="arduino-4-channel-relay-module-arduino-wiring-code/">Check the order of four relay channels</a></li>
+        <li><a href="arduino-dc-water-pump-wiring-control/">Control a DC water pump with Arduino</a></li>
+        <li><a href="yf-s201-water-flow-sensor-arduino-wiring-code/">Calibrate a YF-S201 water flow sensor</a></li>
+        <li><a href="frontier-tm619h2-digital-timer-programming/">Review a TM619H2 weekly timer schedule</a></li>
+        <li><a href="w1209-temperature-controller-wiring-settings/">Check W1209 temperature settings</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
 <section id="write-for-us" class="section write-for-us-section"><div class="write-for-us-inner"><div class="write-for-us-copy"><span class="kicker">CONTRIBUTE TO VAYUYAAN</span><h2>Write for Us: Share Your Electronics &amp; Robotics Knowledge</h2><p>Have hands-on experience with Arduino, ESP32, sensors, IoT or robotics? We welcome original, practical tutorials that help readers build projects, understand components and solve real technical problems.</p><p>Review our contributor guidelines for article quality, relevant links and descriptive backlink anchor text before pitching your idea.</p><div class="write-for-us-actions"><a class="primary" href="write-for-us/">Read Write for Us Guidelines →</a><a class="secondary" href="write-for-us/#backlink-anchor-text">Backlink &amp; Anchor Text Policy</a></div></div><div class="write-for-us-points"><div><strong>01</strong><span>Original, useful tutorials</span></div><div><strong>02</strong><span>Arduino, sensors, IoT &amp; robotics</span></div><div><strong>03</strong><span>Clear editorial and link standards</span></div></div></div></section>
 <section class="section learning-hub internal-learning" aria-labelledby="internal-learning-title"><div class="section-heading"><p class="eyebrow">LEARNING HUB</p><h2 id="internal-learning-title">Explore Arduino projects, ESP32 tutorials and electronics guides</h2><p>Choose a topic to continue learning: Arduino Uno setup and programming, sensor working principles, ESP32 development, motor-driver wiring or beginner robotics. Each guide focuses on practical concepts you can apply to your own builds.</p></div><div class="guide-grid"><article class="guide"><h3><a href="arduino/">Arduino learning hub</a></h3><p>Board basics, sensor inputs, motor control and beginner project workflows.</p></article><article class="guide"><h3><a href="sensors/">Sensor guides</a></h3><p>Understand ultrasonic, IR and light sensors and compare their uses.</p></article><article class="guide"><h3><a href="robotics/">Robotics project hub</a></h3><p>Connect sensing, motor drivers and control logic into reliable builds.</p></article><article class="guide"><h3><a href="motor-drivers/">Arduino motor drivers</a></h3><p>Compare L293D and L298N, wire motors and troubleshoot PWM control.</p></article><article class="guide"><h3><a href="what-is-esp32/">What is ESP32?</a></h3><p>Explore ESP32 features, board selection and getting-started advice.</p></article><article class="guide"><h3><a href="hc-sr04-ultrasonic-sensor-guide/">HC-SR04 ultrasonic sensor guide</a></h3><p>Check pinout, wiring, distance calculations, code and common faults.</p></article><article class="guide"><h3><a href="arduino-line-follower-ir-sensor-calibration/">Line-follower IR sensor calibration</a></h3><p>Read sensor outputs, set thresholds and correct tracking problems on a real robot.</p></article><article class="guide"><h3><a href="hc-sr04-wrong-readings-arduino/">HC-SR04 troubleshooting</a></h3><p>Diagnose zero, unstable or inaccurate distance readings with a controlled test.</p></article><article class="guide"><h3><a href="ldr-vs-photodiode/">LDR vs photodiode</a></h3><p>Compare light-sensing methods and choose the right component for your project.</p></article><article class="guide"><h3><a href="a2212-bldc-motor-30a-esc-wiring-setup/">A2212 BLDC Motor &amp; 30A ESC Setup</a></h3><p>Identify ESC connections, match the battery, calibrate throttle and complete safe propeller-off bench checks.</p></article></div></section>
 <section class="section learning-hub cross-platform-reading" aria-labelledby="cross-platform-reading-title"><div class="section-heading"><p class="eyebrow">CONTINUE READING</p><h2 id="cross-platform-reading-title">More practical electronics guides</h2><p>Continue with focused tutorials on board setup, sensor testing and common project faults.</p></div><div class="guide-grid"><article class="guide"><h3><a href="bo-motor-arduino-wiring-speed-control/">BO Motor with Arduino: Wiring &amp; Speed Control</a></h3><p>Follow L293D pin connections, Arduino code, PWM speed settings and safe power checks for a BO motor robot car.</p></article><article class="guide"><h3><a href="arduino-servo-pwm-calibration/">SG90 Servo PWM Calibration</a></h3><p>Calibrate pulse widths, set safe angle limits and troubleshoot power or jitter with Arduino.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2026/12/26/nodemcu-esp8266-cp2102-driver-setup-arduino-ide/">NodeMCU ESP8266 CP2102 setup</a></h3><p>Install the USB driver, select the board and troubleshoot Arduino IDE uploads.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2026/11/20/arduino-uno-r3-pinout-explained/">Arduino Uno R3 pinout explained</a></h3><p>Check digital, analog, PWM and communication pins before wiring modules.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2025/07/20/learn-everything-about-ultrasonic-sensor-hc-sr04/">HC-SR04 ultrasonic sensor guide</a></h3><p>Understand distance measurement, wiring, Arduino code and troubleshooting.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2026/11/17/arduino-servo-motor-jitter-troubleshooting/">Arduino servo jitter troubleshooting</a></h3><p>Check power, wiring and mechanical load when a servo behaves unpredictably.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2026/11/18/arduino-weather-station-troubleshooting/">Arduino weather station troubleshooting</a></h3><p>Diagnose common sensor and ESP8266 issues in a weather-station build.</p></article><article class="guide"><h3><a href="https://vayuyaan.wordpress.com/2026/11/19/how-to-select-iot-final-year-project-8-ideas/">IoT final-year project ideas</a></h3><p>Compare project ideas by components, scope and difficulty.</p></article><article class="guide"><h3><a href="58mm-bluetooth-thermal-printer-setup-troubleshooting/">58mm Bluetooth Thermal Printer Setup &amp; Troubleshooting</a></h3><p>Pair a compact receipt printer, select a compatible app or driver, test a receipt and diagnose blank, faint or garbled output.</p><article class="guide"><h3><a href="3s-lipo-battery-11-1v-2200mah-guide/">3S LiPo Battery: Voltage, Charging &amp; Storage</a></h3><p>Understand 11.1V and 12.6V pack voltage, 2200mAh capacity, balance charging and safe storage.</p></article></article></div></section>
