@@ -1,0 +1,48 @@
+name: Build line follower branded featured image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/line-follower-branded-featured.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow cairosvg
+      - run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          from pathlib import Path
+          import cairosvg, io, re
+          im=Image.new('RGB',(1200,675),'#142238')
+          d=ImageDraw.Draw(im)
+          font=lambda n: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+          d.rounded_rectangle((48,25,320,105),12,fill='white')
+          logo=Image.open('assets/vayuyaan-logo.png').convert('RGBA')
+          logo.thumbnail((246,65))
+          im.paste(logo,(60,33),logo)
+          d.text((48,125),'Arduino Line Follower',font=font(62),fill='#ffd166')
+          d.text((48,200),'IR Sensor Calibration',font=font(48),fill='white')
+          src=Image.open(io.BytesIO(cairosvg.svg2png(url='assets/line-follower-calibration-featured.svg'))).convert('RGB')
+          art=ImageOps.contain(src.crop((115,185,1100,510)),(1104,375))
+          im.paste(art,((1200-art.width)//2,280))
+          stem='arduino-line-follower-ir-calibration-branded-featured'
+          im.save('assets/'+stem+'.webp',quality=83,method=6)
+          im.save('assets/'+stem+'.jpg',quality=87,optimize=True)
+          p=Path('arduino-line-follower-ir-sensor-calibration/index.html')
+          s=p.read_text()
+          alt='Arduino line follower robot with three reflective IR sensors over a dark track and calibration steps'
+          tag=f'<picture><source srcset="../assets/{stem}.webp" type="image/webp"><img src="../assets/{stem}.jpg" alt="{alt}" title="Arduino line follower IR sensor calibration" width="1200" height="675" fetchpriority="high" decoding="async"></picture>'
+          s,n=re.subn(r'<img src="../assets/line-follower-calibration-featured.svg"[^>]*>',lambda m:tag,s,count=1)
+          assert n==1
+          s=s.replace('assets/social/arduino-line-follower-ir-sensor-calibration.jpg','assets/'+stem+'.jpg').replace('assets/line-follower-calibration-featured.svg','assets/'+stem+'.webp').replace('property="og:image:height" content="630"','property="og:image:height" content="675"')
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/arduino-line-follower-ir-calibration-branded-featured.webp assets/arduino-line-follower-ir-calibration-branded-featured.jpg arduino-line-follower-ir-sensor-calibration/index.html
+          git commit -m "Publish line follower featured image and SEO metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
