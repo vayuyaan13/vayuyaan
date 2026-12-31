@@ -93,6 +93,7 @@ void loop() {
 <p>The digital output is produced by a comparator on many MQ-3 breakout boards. Turning the small potentiometer changes the comparator threshold. When the analog signal crosses that threshold, DO changes state. The active state may be LOW or HIGH depending on the module's comparator wiring, so verify it rather than assuming.</p>
 <p>DO is useful for a simple threshold demonstration, such as turning on an LED when the module output crosses a chosen level. It is not a calibrated alcohol alarm. A threshold that works in one room or on one module may not work on another.</p>
 
+<p>For a side-by-side model choice, see the <a href="../flying-fish-mq-sensor-series-mq2-mq3-mq5/">Flying Fish MQ-2 vs MQ-3 vs MQ-5 comparison</a>. It explains the different target gases, module labels and calibration limits before you choose a board.</p>
 <h2 id="troubleshooting">7. MQ-3 troubleshooting</h2>
 <div class="table-wrap"><table class="table"><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
 <tr><td>Reading stays at 0 or near 0</td><td>Check VCC, GND, AO-to-A0 wiring, module supply and whether the correct pin is being read.</td></tr>

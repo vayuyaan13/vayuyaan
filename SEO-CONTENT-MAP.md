@@ -507,3 +507,26 @@ This automated validation checks repository-local links and fragment targets. It
 - Technical references: Winsen MQ-5 product specifications and manual; Arduino Uno R3 analog input and analogRead() documentation.
 - Publication date: visible byline and structured datePublished use 1 January 2027. Published immediately; no artificial backdating.
 - Scope: GitHub Pages repository only. Windsor.ai was used read-only for Search Console keyword research. Main website was not directly accessed or modified; Quora was excluded and no other platform was changed.
+
+
+## Flying Fish MQ Sensor Series: MQ-2 vs MQ-3 vs MQ-5 (1 January 2027)
+
+- GitHub Pages URL: https://vayuyaan13.github.io/vayuyaan/flying-fish-mq-sensor-series-mq2-mq3-mq5/
+- Category: Sensor Guides.
+- Primary keyword: Flying Fish sensor; supporting terms: MH sensor series Flying Fish, MQ sensor flying fish, MQ-2 vs MQ-3 vs MQ-5.
+- Search intent: comparative model selection—identify which MQ element is intended for smoke/flammable gases, alcohol vapour, or LPG/methane, and understand the limitations of common breakout boards.
+- Search Console evidence (Windsor.ai, read-only, main-site property, last 30 days): query rows included “mh sensor series flying fish” (200 impressions, average position 1.315 on the Flying Fish sensor tag page), “flying fish sensor” (177 impressions on the MQ-3 product page and 64 on the general Flying Fish tag page), “flying fish arduino” (23 impressions on the MQ-3 tag page), and “mq sensor flying fish” (76 impressions on the MQ-3 product page). These are separate query/page rows and should not be summed as unique search volume. Search Console metrics describe the main website, not this GitHub Pages article.
+- Internal overlap check: current GitHub sitemap contains separate MQ-2, MQ-3 and MQ-5 Arduino wiring guides but no combined MQ model-selection article. The new page targets comparison/selection intent and links to those model-specific guides rather than replacing them.
+- Other workbook overlap check: no MQ-2/MQ-3/MQ-5 comparison article was listed in the cleaned Wix, Medium, LinkedIn, DEV, WordPress, Weebly, BlogSpot, GitHub or Webflow sheets. The workbook contains the three matching product destinations below.
+- Priority score: 88/100 (internal estimate, not a Google metric): search demand/relevance 17/20; ranking opportunity 16/20; product/audience relevance 15/15; original practical value 14/15; topical/internal-link support 9/10; referral relevance 8/10; low cannibalization risk 9/10.
+- Contextual product links from the cleaned workbook:
+  - “MQ2 smoke and methane sensor module” → https://vayuyaan.com/shop/sensor/mq2-gas-sensor-module-for-smoke-and-methane-detection/ (MQ-2 model section).
+  - “MQ3 alcohol gas sensor module” → https://vayuyaan.com/shop/sensor/mq3-sensor-alcohol-detector-gas-sensor-module/ (MQ-3 model section).
+  - “MQ5 methane and LPG sensor module” → https://vayuyaan.com/shop/sensor/mq5-sensor-methane-lpg-liquid-propane-gas-sensor-module/ (MQ-5 model section).
+- GitHub internal links: MQ-2, MQ-3 and MQ-5 model guides, Sensor Guides hub and the existing analogue/digital sensor explanation. Added contextual inbound links from all three model guides; added cards to homepage and Sensor Guides hub.
+- Technical content: distinguishes sensing element from breakout PCB, explains AO/DO and comparator trimmer, heater supply, raw ADC limitations, MQ-3 vs MQ-3B variant uncertainty, and model-specific target gases. Does not compare different target-gas ranges as equivalent accuracy measures. Includes certified-detector safety warning.
+- Original visuals: original 1200×630 featured SVG and 1100×680 model-selection diagram. The social-preview workflow generates the dedicated 1200×630 JPEG and WebP hero with image metadata.
+- SEO: unique title, description, excerpt, keywords, canonical, index/follow, Open Graph/Twitter metadata, Article and BreadcrumbList JSON-LD, responsive layout, quick answer, comparison table, FAQ, internal links and sitemap variants.
+- Technical sources: Winsen MQ-2, MQ-3B and MQ-5 manufacturer documentation; Winsen MQ family overview; Arduino Uno R3 analogue-input reference. No hardware testing is claimed.
+- Publication: requested and committed directly to main; deployment status must be verified from Actions and the public URL before reporting it as live.
+- Scope: GitHub Pages repository only. Windsor.ai used read-only for Search Console research; the cleaned workbook was used for product URLs. Main website was not opened, crawled, audited or modified. No other publishing platform was changed; Quora excluded.
