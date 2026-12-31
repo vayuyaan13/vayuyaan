@@ -25,6 +25,8 @@ https://vayuyaan13.github.io/vayuyaan/
 
 - [MQ-2 Gas Sensor with Arduino: Wiring, Code and Calibration](https://vayuyaan13.github.io/vayuyaan/mq2-gas-sensor-arduino-wiring-code-calibration/)
 
+- [NodeMCU vs ESP32: ESP8266, ESP32 and NodeMCU-32S Explained](https://vayuyaan13.github.io/vayuyaan/nodemcu-vs-esp32-difference-esp8266-esp32-boards/)
+
 ## Vayuyaan electronics resources
 For component information and practical electronics projects, visit the [Vayuyaan electronics website](https://vayuyaan.com/). Related technical references include the [Arduino Uno R3 beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/), [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/), and [LDR sensor guide](https://vayuyaan.com/blog/what-is-ldr-sensor/).
 
