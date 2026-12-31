@@ -23,6 +23,8 @@ https://vayuyaan13.github.io/vayuyaan/
 - [LM2596 Buck Converter: Wiring, Voltage Adjustment and Testing](https://vayuyaan13.github.io/vayuyaan/lm2596-buck-converter-wiring-voltage-adjustment/)
 - [XH-W3001 Temperature Controller Manual: Settings, Modes and Troubleshooting](https://vayuyaan13.github.io/vayuyaan/xh-w3001-temperature-controller-manual-settings/)\n\n- [1045 Propeller Guide: 10×4.5 Size, CW/CCW and Quadcopter Fitment](https://vayuyaan13.github.io/vayuyaan/1045-propeller-cw-ccw-drone-guide/)
 
+- [MQ-2 Gas Sensor with Arduino: Wiring, Code and Calibration](https://vayuyaan13.github.io/vayuyaan/mq2-gas-sensor-arduino-wiring-code-calibration/)
+
 ## Vayuyaan electronics resources
 For component information and practical electronics projects, visit the [Vayuyaan electronics website](https://vayuyaan.com/). Related technical references include the [Arduino Uno R3 beginner guide](https://vayuyaan.com/blog/arduino-uno-r3-complete-guide-for-beginners/), [HC-SR04 ultrasonic sensor guide](https://vayuyaan.com/blog/learn-everything-about-ultrasonic-sensor-hc-sr04/), and [LDR sensor guide](https://vayuyaan.com/blog/what-is-ldr-sensor/).
 
