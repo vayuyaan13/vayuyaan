@@ -489,3 +489,21 @@ This automated validation checks repository-local links and fragment targets. It
 - SEO implementation: unique title, meta description, excerpt, keywords, canonical, index/follow directive, Open Graph and Twitter metadata, TechArticle, BreadcrumbList and FAQPage JSON-LD, responsive article layout, FAQ, homepage card, contextual internal links and sitemap entries.
 - Technical references: NodeMCU project documentation; Espressif Arduino-ESP32 board-selection documentation; Espressif ESP32-DevKitC V4 guide; Waveshare NodeMCU-32S documentation. The page distinguishes vendor-specific board features and does not claim physical testing of every board variant.
 - Scope: one new GitHub Pages article. Windsor.ai Search Console access was read-only and used only for keyword research. The cleaned workbook supplied the product URL. No other publishing platform or direct main-site access was used; the main website was not modified.
+
+
+## MQ-5 gas sensor with Arduino guide (1 January 2027)
+
+- New GitHub Pages URL: https://vayuyaan13.github.io/vayuyaan/mq5-gas-sensor-arduino-lpg-methane-wiring-code/
+- Category: Sensor Guides.
+- Search intent: identify a common four-pin MQ-5 breakout, connect it to Arduino Uno, inspect analogue and comparator outputs, understand LPG/methane response, heater power, conditioning and calibration limits.
+- Topic selection: no dedicated MQ-5 tutorial appeared in the current GitHub sitemap. MQ-2 covers a broader smoke/combustible-gas hobby module, MQ-3 focuses on alcohol vapour, while MQ-5 documentation identifies propane/LPG and methane as target gases.
+- Main-site Search Console signal (last 30 days, Windsor.ai read-only): mq5 (10 impressions, average position 5.2), mq5 sensor (5 impressions, position 26.8) and mq5 gas sensor (1 impression, position 69). These are main-site query metrics, not GitHub Pages performance; the direct query signal is modest.
+- Contextual main-site destination from the cleaned workbook: MQ5 Sensor Methane LPG Liquid Propane Gas Sensor Module → https://vayuyaan.com/shop/sensor/mq5-sensor-methane-lpg-liquid-propane-gas-sensor-module/. The main website was not opened, crawled, audited or modified.
+- Internal GitHub links: Sensors hub, MQ-2 guide, MQ-3 guide, Arduino Uno analogue-vs-digital sensor guide and Arduino Uno power-supply guide. Added a contextual link from the MQ-2 article and cards on the homepage and Sensors hub.
+- Web 2.0 links: no MQ-5-specific supporting article URL was present in the cleaned workbook, so no unrelated Web 2.0 link was forced into the article.
+- Original visuals: custom Vayuyaan featured SVG and four-pin Arduino Uno wiring SVG. The social-preview workflow creates a unique 1200×630 JPEG and WebP hero with image metadata.
+- SEO: unique title, meta description, excerpt, keywords, canonical, index/follow directive, Open Graph and Twitter metadata, TechArticle and BreadcrumbList JSON-LD, responsive layout, code sample, troubleshooting table, FAQ, internal links, homepage/Sensors cards and four sitemap variants.
+- Safety: distinguishes the manufacturer's 300–10,000 ppm methane/propane detection range from hobby breakout accuracy; raw Arduino ADC values are not converted to ppm. Explains the 48-hour preheat guidance and heater load up to 950mW under stated conditions; warns that the module is not a certified gas detector. No gas-release test instructions. No physical hardware test is claimed.
+- Technical references: Winsen MQ-5 product specifications and manual; Arduino Uno R3 analog input and analogRead() documentation.
+- Publication date: visible byline and structured datePublished use 1 January 2027. Published immediately; no artificial backdating.
+- Scope: GitHub Pages repository only. Windsor.ai was used read-only for Search Console keyword research. Main website was not directly accessed or modified; Quora was excluded and no other platform was changed.
