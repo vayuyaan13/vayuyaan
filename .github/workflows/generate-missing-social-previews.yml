@@ -31,6 +31,8 @@ on:
       - 'arduino-4-channel-relay-module-arduino-wiring-code/index.html'
       - 'assets/arduino-4-channel-relay-featured.svg'
       - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
+      - 'nodemcu-vs-esp32-difference-esp8266-esp32-boards/index.html'
+      - 'assets/nodemcu-vs-esp32-difference-esp8266-esp32-boards-featured.svg'
       - 'mq2-gas-sensor-arduino-wiring-code-calibration/index.html'
       - 'assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg'
       - '1045-propeller-cw-ccw-drone-guide/index.html'
@@ -103,6 +105,7 @@ jobs:
               ("assets/frontier-tm619h2-timer-featured.svg", "assets/social/frontier-tm619h2-digital-timer-programming.jpg", "Frontier TM619H2 Digital Timer", "Weekly Schedules • ON/OFF Events • AUTO Mode", "Frontier TM619H2 weekly digital timer programming guide. Original Vayuyaan illustration."),
               ("assets/12v-dc-fan-arduino-featured.svg", "assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg", "12V DC Fan with Arduino", "MOSFET Wiring • PWM Speed Control • Safe Power", "12V DC fan with Arduino: MOSFET wiring, PWM speed control and separate power supply. Original Vayuyaan guide."),
               ("assets/ldr-multimeter-test-featured.svg", "assets/social/ldr-multimeter-test-arduino.jpg", "How to Test an LDR", "Multimeter • Arduino • Resistance Checks", "How to test an LDR with a multimeter and Arduino. Original Vayuyaan guide."),
+              ("assets/nodemcu-vs-esp32-difference-esp8266-esp32-boards-featured.svg", "assets/social/nodemcu-vs-esp32-difference-esp8266-esp32-boards.jpg", "NodeMCU vs ESP32", "ESP8266 • NodeMCU-32S • ESP32 DevKit", "NodeMCU vs ESP32: identify ESP8266 and ESP32 development boards before choosing a board package or pinout. Original Vayuyaan guide."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
