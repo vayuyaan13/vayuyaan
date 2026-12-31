@@ -30,6 +30,8 @@ on:
       - 'arduino-4-channel-relay-module-arduino-wiring-code/index.html'
       - 'assets/arduino-4-channel-relay-featured.svg'
       - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
+      - 'a2212-1400kv-bldc-motor-guide/index.html'
+      - 'assets/a2212-1400kv-motor-featured.svg'
       - '58mm-bluetooth-thermal-printer-setup-troubleshooting/index.html'
       - 'assets/58mm-bluetooth-thermal-printer-featured.svg'
       - 'nrf24l01-arduino-wireless-communication-wiring-code/index.html'
@@ -68,6 +70,7 @@ jobs:
           from PIL import Image
           from pathlib import Path
           import re
+          import base64
           items = [
               ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard Wiring Mistakes", "Terminal groups • Power rails • Testing", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
               ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO Motor with Arduino", "L293D Wiring • Direction • PWM Speed", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
@@ -81,6 +84,7 @@ jobs:
               ("assets/raspberry-pi-4-gpio-featured.svg", "assets/social/raspberry-pi-4-gpio-pinout-safe-wiring.jpg", "Raspberry Pi 4 GPIO Pinout", "40-Pin Header • Interfaces • 3.3V Safety", "Raspberry Pi 4 GPIO pinout with power, ground, I2C, SPI, UART and safe wiring. Original Vayuyaan guide."),
               ("assets/pir-hc-sr501-featured.svg", "assets/social/pir-hc-sr501-arduino-wiring-code.jpg", "HC-SR501 PIR Sensor with Arduino", "Motion Detection • Wiring • Testing", "HC-SR501 PIR motion sensor with Arduino: pinout, wiring, example code and testing. Original Vayuyaan guide."),
               ("assets/a2212-bldc-motor-featured.svg", "assets/social/a2212-bldc-motor-30a-esc-wiring-setup.jpg", "A2212 BLDC Motor with 30A ESC", "Wiring • Calibration • Safe Bench Test", "A2212 brushless motor with 30A ESC: wiring, throttle calibration and safe bench testing. Original Vayuyaan guide."),
+              ("assets/a2212-1400kv-motor-featured.svg", "assets/social/a2212-1400kv-bldc-motor-guide.jpg", "A2212 1400KV BLDC Motor Selection", "KV • LiPo Battery • Propeller • ESC", "A2212 1400KV motor selection: battery, propeller, ESC compatibility and safety. Original Vayuyaan illustration."),
               ("assets/sound-sensor-arduino-featured.svg", "assets/social/sound-sensor-arduino-wiring-code-calibration.jpg", "Sound Sensor with Arduino", "Wiring • Analog & Digital Output • Calibration", "Sound sensor module with Arduino: wiring, analog and digital outputs, sensitivity adjustment and practical limitations. Original Vayuyaan guide."),
               ("assets/arduino-4-channel-relay-featured.svg", "assets/social/arduino-4-channel-relay-module-arduino-wiring-code.jpg", "4-Channel Relay Module with Arduino", "Wiring • Four Inputs • Safe Testing", "Four-channel relay module with Arduino: IN1–IN4 wiring, active-LOW code, relay power and safe low-voltage testing. Original Vayuyaan guide."),
               ("assets/58mm-bluetooth-thermal-printer-featured.svg", "assets/social/58mm-bluetooth-thermal-printer-setup-troubleshooting.jpg", "58mm Bluetooth Thermal Printer", "Pairing • Printing • Troubleshooting", "58mm Bluetooth thermal printer setup and troubleshooting guide. Original Vayuyaan illustration."),
@@ -94,6 +98,9 @@ jobs:
           for source, output, title, subtitle, description in items:
               try:
                   svg = Path(source).read_text(encoding="utf-8")
+                  if "__VAYUYAAN_LOGO_DATA_URI__" in svg:
+                      logo_data = base64.b64encode(Path("assets/vayuyaan-logo.png").read_bytes()).decode("ascii")
+                      svg = svg.replace("__VAYUYAAN_LOGO_DATA_URI__", "data:image/png;base64," + logo_data)
                   svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
                   svg = re.sub(r"&(?!#?[A-Za-z0-9]+;)", "&amp;", svg)
                   cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
@@ -116,13 +123,20 @@ jobs:
               check = Image.open(output)
               assert check.size == (1200, 630)
               assert Path(output).stat().st_size < 1_000_000
+              if source == "assets/a2212-1400kv-motor-featured.svg":
+                  webp_output = "assets/a2212-1400kv-motor-featured.webp"
+                  image.save(webp_output, "WEBP", quality=88, method=6, exif=exif)
+                  webp_check = Image.open(webp_output)
+                  assert webp_check.size == (1200, 630)
+                  assert Path(webp_output).stat().st_size < 1_000_000
+                  print("Generated", webp_output, webp_check.size)
               print("Generated", output, check.size)
           PY
       - name: Commit generated previews
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social/*.jpg
+          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0
