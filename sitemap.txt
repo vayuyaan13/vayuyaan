@@ -55,3 +55,4 @@ https://vayuyaan13.github.io/vayuyaan/ldr-multimeter-test-arduino/
 https://vayuyaan13.github.io/vayuyaan/w1209-temperature-controller-wiring-settings/
 https://vayuyaan13.github.io/vayuyaan/neo-6m-gps-module-arduino-wiring-code/
 https://vayuyaan13.github.io/vayuyaan/a2212-1400kv-bldc-motor-guide/
+https://vayuyaan13.github.io/vayuyaan/xh-w3001-temperature-controller-manual-settings/
