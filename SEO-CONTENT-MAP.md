@@ -459,3 +459,19 @@ This automated validation checks repository-local links and fragment targets. It
 - SEO implementation: unique title, meta description, excerpt, keywords, canonical URL, index/follow robots directive, Open Graph and Twitter metadata, TechArticle and BreadcrumbList JSON-LD, responsive article layout, FAQ, relevant internal links and four sitemap variants. Category: Robotics Projects.
 - Technical references: APC Propellers nomenclature and FAQ for size and rotation conventions; Servo Magazine's multirotor propeller balancing article for direction and vibration guidance; EMAX motor specifications as an example of model-specific propeller compatibility. No physical propeller or aircraft test is claimed.
 - Scope: one new GitHub article only. Windsor.ai was used read-only for main-site Search Console keyword and landing-page research. The main website was not directly accessed or modified; no other publishing platform was used.
+
+
+## MQ-2 gas sensor with Arduino guide (31 December 2026)
+
+- New GitHub Pages URL: `https://vayuyaan13.github.io/vayuyaan/mq2-gas-sensor-arduino-wiring-code-calibration/`.
+- Category: Sensor Guides.
+- Search intent: identify a common four-pin MQ-2 breakout, connect it to Arduino Uno, read analogue and comparator outputs, understand sensor warm-up and calibration, and troubleshoot unstable or fixed readings.
+- Topic selection: no dedicated MQ-2 Arduino tutorial appeared in the current GitHub sitemap. Existing GitHub MQ-3 content concerns alcohol sensing and does not cover MQ-2's broader combustible-gas response, so this is a separate component guide.
+- Main-site Search Console signal (last 30 days, Windsor.ai read-only): query rows containing `mq2` included `mq2 gas sensor arduino` (3 impressions), `mq2 gas sensor price` (3), `mq2` (2), `mq2 flying fish` (1) and `mq2 smoke sensor` (1). The recent direct-query signal is small. A historical keyword workbook snapshot from 23 September 2026 recorded 604 impressions for `flying fish mq2 sensor` on the main-site product-tag URL; that older figure is not current 30-day performance and is not GitHub Pages data.
+- Contextual main-site destination selected from the saved Vayuyaan product-link reference: `https://vayuyaan.com/shop/sensor/mq2-gas-sensor-module-for-smoke-and-methane-detection/`. The main website was not opened, crawled, audited or modified.
+- Internal GitHub links: homepage and Sensors hub; related MQ-3 sensor guide and Arduino analog-vs-digital sensor guide. Only links relevant to the reader's next step are included.
+- Original visuals: custom Vayuyaan MQ-2 module illustration and a four-wire Arduino Uno connection diagram. Social-preview workflow renders a unique 1200×630 JPEG and WebP hero.
+- SEO implementation: unique title, meta description, excerpt, keywords, canonical, index/follow robots directive, Open Graph and Twitter metadata, TechArticle and BreadcrumbList JSON-LD, responsive layout, code example, troubleshooting table, FAQ and four sitemap variants.
+- Safety/editorial notes: distinguishes analog signal from the comparator threshold output; warns that a hobby MQ-2 board is not a certified LPG/smoke/CO alarm; does not instruct readers to release flammable gas or create smoke for testing. Manufacturer preheat and calibration notes are cited, and raw ADC values are not presented as ppm.
+- Technical references: Winsen MQ-2 manual, Hanwei MQ-2 technical datasheet, Arduino Uno R3 analog input documentation and Waveshare's board-specific MQ-2 guide. No physical sensor test is claimed.
+- Scope: one new GitHub article only. Windsor.ai used read-only for Search Console keyword research; saved link material used for the contextual product URL. The main website was not directly accessed or modified, and no other publishing platform was used.
