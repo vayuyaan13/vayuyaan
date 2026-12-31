@@ -1,4 +1,5 @@
 name: Generate missing article social previews
+# Include the 1045 propeller guide's original hero in the social preview build.
 
 on:
   push:
