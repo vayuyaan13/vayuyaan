@@ -57,6 +57,8 @@ on:
       - 'assets/12v-dc-fan-arduino-featured.svg'
       - 'ldr-multimeter-test-arduino/index.html'
       - 'assets/ldr-multimeter-test-featured.svg'
+      - '3-channel-servo-tester-guide-manual-neutral-auto-modes/index.html'
+      - 'assets/3-channel-servo-tester-featured.svg'
       - '.github/workflows/generate-missing-social-previews.yml'
   workflow_dispatch:
 
@@ -112,6 +114,7 @@ jobs:
               ("assets/12v-dc-fan-arduino-featured.svg", "assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg", "12V DC Fan with Arduino", "MOSFET Wiring • PWM Speed Control • Safe Power", "12V DC fan with Arduino: MOSFET wiring, PWM speed control and separate power supply. Original Vayuyaan guide."),
               ("assets/ldr-multimeter-test-featured.svg", "assets/social/ldr-multimeter-test-arduino.jpg", "How to Test an LDR", "Multimeter • Arduino • Resistance Checks", "How to test an LDR with a multimeter and Arduino. Original Vayuyaan guide."),
               ("assets/nodemcu-vs-esp32-difference-esp8266-esp32-boards-featured.svg", "assets/social/nodemcu-vs-esp32-difference-esp8266-esp32-boards.jpg", "NodeMCU vs ESP32", "ESP8266 • NodeMCU-32S • ESP32 DevKit", "NodeMCU vs ESP32: identify ESP8266 and ESP32 development boards before choosing a board package or pinout. Original Vayuyaan guide."),
+              ("assets/3-channel-servo-tester-featured.svg", "assets/social/3-channel-servo-tester-guide-manual-neutral-auto-modes.jpg", "3-Channel Servo Tester", "Manual • Neutral • Auto Sweep • ESC Signal", "Three-channel servo tester guide: modes, servo comparison, ESC signal checks and power safety. Original Vayuyaan illustration."),
           ]
           Path("assets/social").mkdir(parents=True, exist_ok=True)
           for source, output, title, subtitle, description in items:
@@ -142,8 +145,8 @@ jobs:
               check = Image.open(output)
               assert check.size == (1200, 630)
               assert Path(output).stat().st_size < 1_000_000
-              if source in ("assets/a2212-1400kv-motor-featured.svg", "assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg", "assets/mq5-gas-sensor-arduino-featured.svg", "assets/flying-fish-mq-sensor-series-featured.svg"):
-                  webp_output = "assets/flying-fish-mq-sensor-series-featured.webp" if source == "assets/flying-fish-mq-sensor-series-featured.svg" else "assets/mq5-gas-sensor-arduino-featured.webp" if source == "assets/mq5-gas-sensor-arduino-featured.svg" else "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp" if source == "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg" else "assets/1045-propeller-cw-ccw-drone-guide-featured.webp" if source == "assets/1045-propeller-cw-ccw-drone-guide-featured.svg" else "assets/xh-w3001-temperature-controller-manual-settings-featured.webp" if source == "assets/xh-w3001-temperature-controller-manual-settings-featured.svg" else "assets/a2212-1400kv-motor-featured.webp"
+              if source in ("assets/a2212-1400kv-motor-featured.svg", "assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg", "assets/mq5-gas-sensor-arduino-featured.svg", "assets/flying-fish-mq-sensor-series-featured.svg", "assets/3-channel-servo-tester-featured.svg"):
+                  webp_output = "assets/flying-fish-mq-sensor-series-featured.webp" if source == "assets/flying-fish-mq-sensor-series-featured.svg" else "assets/mq5-gas-sensor-arduino-featured.webp" if source == "assets/mq5-gas-sensor-arduino-featured.svg" else "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp" if source == "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg" else "assets/1045-propeller-cw-ccw-drone-guide-featured.webp" if source == "assets/1045-propeller-cw-ccw-drone-guide-featured.svg" else "assets/xh-w3001-temperature-controller-manual-settings-featured.webp" if source == "assets/xh-w3001-temperature-controller-manual-settings-featured.svg" else "assets/3-channel-servo-tester-featured.webp" if source == "assets/3-channel-servo-tester-featured.svg" else "assets/a2212-1400kv-motor-featured.webp"
                   image.save(webp_output, "WEBP", quality=88, method=6, exif=exif)
                   webp_check = Image.open(webp_output)
                   assert webp_check.size == (1200, 630)
@@ -155,7 +158,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp assets/1045-propeller-cw-ccw-drone-guide-featured.webp assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp assets/mq5-gas-sensor-arduino-featured.webp assets/flying-fish-mq-sensor-series-featured.webp
+          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp assets/1045-propeller-cw-ccw-drone-guide-featured.webp assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp assets/mq5-gas-sensor-arduino-featured.webp assets/flying-fish-mq-sensor-series-featured.webp assets/3-channel-servo-tester-featured.webp
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0

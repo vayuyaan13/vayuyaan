@@ -531,3 +531,18 @@ This automated validation checks repository-local links and fragment targets. It
 - Technical sources: Winsen MQ-2, MQ-3B and MQ-5 manufacturer documentation; Winsen MQ family overview; Arduino Uno R3 analogue-input reference. No hardware testing is claimed.
 - Publication: requested and committed directly to main; deployment status must be verified from Actions and the public URL before reporting it as live.
 - Scope: GitHub Pages repository only. Windsor.ai used read-only for Search Console research; the cleaned workbook was used for product URLs. Main website was not opened, crawled, audited or modified. No other publishing platform was changed; Quora excluded.
+
+
+## 3-channel servo tester guide (1 January 2027)
+
+- GitHub Pages URL: https://vayuyaan13.github.io/vayuyaan/3-channel-servo-tester-guide-manual-neutral-auto-modes/
+- Category: Robotics Projects.
+- Search intent: understand and use a common three-channel hobby servo tester, including manual adjustment, neutral/centre, automatic sweep, comparing multiple servos and using a compatible tester as an ESC control-signal source.
+- Topic selection: the current GitHub Pages tree had servo PWM calibration and Arduino potentiometer control guides, but no standalone servo-tester operating guide. The cleaned workbook contains no existing servo-tester how-to article across Wix, Medium, LinkedIn, DEV, WordPress, Weebly, BlogSpot, GitHub or Webflow.
+- Main-site Search Console evidence (Windsor.ai, read-only, India, web search, last 30 days): the query "servo motor controller" recorded 144 impressions, 1 click and average position 3.07. Its landing page was the servo-tester/SG90 combo product URL in the saved link workbook. This is a product-page query signal, not GitHub Pages traffic or a forecast.
+- Contextual main-site destination from the cleaned workbook: "3-channel digital servo tester product listing" → https://vayuyaan.com/shop/wheel-motors/servo-tester-3ch-digital-multi-servo-tester-esc-rc-consistency/. The main website was not opened, crawled, audited or modified.
+- Internal GitHub links: SG90 PWM calibration, Arduino potentiometer servo control, A2212 motor/ESC setup, 1045 propeller guide and Robotics hub. Added relevant inbound links from the two servo guides and A2212 ESC setup; added a guide card to homepage and Robotics hub.
+- Original visuals: custom SVG featured illustration and a separate conceptual wiring reference. Social preview workflow generates a unique 1200×630 JPEG with image metadata and a 1200×630 WebP hero.
+- Technical scope: common MANUAL, NEUTRAL and AUTO modes; typical three-channel output behaviour; connector identification; regulated supply checks; unloaded servo testing; multi-servo comparison; ESC signal-only use; ESC-specific calibration and propeller-off safety. Connector pin order, supply voltage, signal range and current limits are explicitly model-dependent.
+- Technical references: HiModel FD Servo Tester V2.1 instructions; RC Trains servo tester setup notes; RC4MAX servo tester notes; Arduino Servo library documentation. The article does not claim a physical hardware test or universal product specification.
+- Scope: GitHub Pages repository only. Windsor.ai was used read-only for Search Console research; the cleaned workbook supplied the product destination. The main website was not directly accessed or modified; Quora excluded and no other publishing platform changed.
