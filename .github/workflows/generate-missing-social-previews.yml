@@ -139,7 +139,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp
+          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0
