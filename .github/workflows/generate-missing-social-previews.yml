@@ -31,6 +31,8 @@ on:
       - 'arduino-4-channel-relay-module-arduino-wiring-code/index.html'
       - 'assets/arduino-4-channel-relay-featured.svg'
       - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
+      - 'mq2-gas-sensor-arduino-wiring-code-calibration/index.html'
+      - 'assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg'
       - '1045-propeller-cw-ccw-drone-guide/index.html'
       - 'assets/1045-propeller-cw-ccw-drone-guide-featured.svg'
       - 'a2212-1400kv-bldc-motor-guide/index.html'
@@ -91,6 +93,7 @@ jobs:
               ("assets/a2212-bldc-motor-featured.svg", "assets/social/a2212-bldc-motor-30a-esc-wiring-setup.jpg", "A2212 BLDC Motor with 30A ESC", "Wiring • Calibration • Safe Bench Test", "A2212 brushless motor with 30A ESC: wiring, throttle calibration and safe bench testing. Original Vayuyaan guide."),
               ("assets/a2212-1400kv-motor-featured.svg", "assets/social/a2212-1400kv-bldc-motor-guide.jpg", "A2212 1400KV BLDC Motor Selection", "KV • LiPo Battery • Propeller • ESC", "A2212 1400KV motor selection: battery, propeller, ESC compatibility and safety. Original Vayuyaan illustration."),
               ("assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/social/1045-propeller-cw-ccw-drone-guide.jpg", "1045 Drone Propellers", "10 × 4.5 in • CW / CCW • Fitment & Balancing", "1045 drone propeller guide: 10 by 4.5 size, clockwise and counter-clockwise matching, fitment and balancing. Original Vayuyaan illustration."),
+              ("assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg", "assets/social/mq2-gas-sensor-arduino-wiring-code-calibration.jpg", "MQ-2 Gas Sensor with Arduino", "A0 Analog • D0 Threshold • Warm-up & Safety", "MQ-2 gas sensor with Arduino: wiring, analogue and digital outputs, warm-up, calibration limits and safety. Original Vayuyaan illustration."),
               ("assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/social/xh-w3001-temperature-controller-manual-settings.jpg", "XH-W3001 Temperature Controller", "Start/Stop • Heating/Cooling • P0–P3 Settings", "XH-W3001 temperature controller manual, settings, operating modes and troubleshooting. Original Vayuyaan illustration."),
               ("assets/sound-sensor-arduino-featured.svg", "assets/social/sound-sensor-arduino-wiring-code-calibration.jpg", "Sound Sensor with Arduino", "Wiring • Analog & Digital Output • Calibration", "Sound sensor module with Arduino: wiring, analog and digital outputs, sensitivity adjustment and practical limitations. Original Vayuyaan guide."),
               ("assets/arduino-4-channel-relay-featured.svg", "assets/social/arduino-4-channel-relay-module-arduino-wiring-code.jpg", "4-Channel Relay Module with Arduino", "Wiring • Four Inputs • Safe Testing", "Four-channel relay module with Arduino: IN1–IN4 wiring, active-LOW code, relay power and safe low-voltage testing. Original Vayuyaan guide."),
@@ -130,8 +133,8 @@ jobs:
               check = Image.open(output)
               assert check.size == (1200, 630)
               assert Path(output).stat().st_size < 1_000_000
-              if source in ("assets/a2212-1400kv-motor-featured.svg", "assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/1045-propeller-cw-ccw-drone-guide-featured.svg"):
-                  webp_output = "assets/1045-propeller-cw-ccw-drone-guide-featured.webp" if source == "assets/1045-propeller-cw-ccw-drone-guide-featured.svg" else "assets/xh-w3001-temperature-controller-manual-settings-featured.webp" if source == "assets/xh-w3001-temperature-controller-manual-settings-featured.svg" else "assets/a2212-1400kv-motor-featured.webp"
+              if source in ("assets/a2212-1400kv-motor-featured.svg", "assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg"):
+                  webp_output = "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp" if source == "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg" else "assets/1045-propeller-cw-ccw-drone-guide-featured.webp" if source == "assets/1045-propeller-cw-ccw-drone-guide-featured.svg" else "assets/xh-w3001-temperature-controller-manual-settings-featured.webp" if source == "assets/xh-w3001-temperature-controller-manual-settings-featured.svg" else "assets/a2212-1400kv-motor-featured.webp"
                   image.save(webp_output, "WEBP", quality=88, method=6, exif=exif)
                   webp_check = Image.open(webp_output)
                   assert webp_check.size == (1200, 630)
@@ -143,7 +146,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp assets/1045-propeller-cw-ccw-drone-guide-featured.webp
+          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp assets/1045-propeller-cw-ccw-drone-guide-featured.webp assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0
