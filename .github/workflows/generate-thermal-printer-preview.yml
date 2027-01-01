@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "assets/thermal-printer-58mm-vs-80mm-featured.svg"
+      - ".github/workflows/generate-thermal-printer-preview.yml"
 permissions:
   contents: write
 jobs:
