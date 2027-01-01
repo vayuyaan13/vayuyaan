@@ -17,3 +17,7 @@ The validator also checks canonical and social URLs, duplicate titles/descriptio
 Legacy one-off writers are archived in `.github/archived-workflows`. The replacement preview generator is manual and read-only: it returns an artifact without committing to main. Commit the article, preview and sitemap together, then use the validated publishing branch workflow. Never use separate automatic repair commits on main.
 
 **Repository settings:** branch-source Pages can publish a direct main push before CI finishes. For an enforceable protection against human bypass, require the "Check SEO and site integrity" status check on main and disallow bypass/direct pushes in Settings → Branches or Rulesets. Alternatively, switch Pages to GitHub Actions and deploy only after validation. These settings require repository administrator access; the workflow alone cannot enforce them.
+
+## Official social profiles
+
+Every indexable page and the accessible Write for Us page must include the seven official social profiles exactly once in its footer and in each Vayuyaan Organization `sameAs` array. The validator enforces the canonical profile URLs defined in `scripts/check_site.py`. Keep unrelated authors and third-party technical references unchanged; redirects need no social footer.

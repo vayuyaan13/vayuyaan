@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import json
+from collections import Counter
 from hashlib import sha256
 from PIL import Image
 import sys
@@ -18,6 +19,35 @@ import xml.etree.ElementTree as ET
 SITE = "https://vayuyaan13.github.io/vayuyaan/"
 # Keep local metadata assets under the same validation as visible page images. Final validation follows preview metadata repairs.
 ROOT = Path(__file__).resolve().parents[1]
+OFFICIAL_SOCIAL_PROFILES = (
+    "https://www.instagram.com/vayuyaan_official/",
+    "https://www.facebook.com/Vayuyaan.official/",
+    "https://www.linkedin.com/company/vayuyaan/",
+    "https://x.com/TechVayuyaan",
+    "https://www.youtube.com/@vayuyaan",
+    "https://www.pinterest.com/vayuyaan/",
+    "https://www.threads.net/@vayuyaan_official",
+)
+SOCIAL_DOMAINS = {"instagram.com", "facebook.com", "linkedin.com", "x.com",
+                  "twitter.com", "youtube.com", "pinterest.com", "threads.net", "threads.com"}
+
+
+def is_social_profile(url: str) -> bool:
+    host = urlsplit(url).hostname or ""
+    return any(host == domain or host.endswith("." + domain) for domain in SOCIAL_DOMAINS)
+
+
+def organization_nodes(value):
+    if isinstance(value, dict):
+        types = value.get("@type", [])
+        if (types == "Organization" or isinstance(types, list) and "Organization" in types) and value.get("name") == "Vayuyaan":
+            yield value
+        for child in value.values():
+            yield from organization_nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from organization_nodes(child)
+
 
 
 class PageParser(HTMLParser):
@@ -45,6 +75,8 @@ class PageParser(HTMLParser):
         self.menu_controls_navigation = False
         self.ids: set[str] = set()
         self.links: list[str] = []
+        self.footer_profiles: list[str] = []
+        self._in_footer = False
         self.images_missing_alt = 0
         self.images_missing_dimensions = 0
         self.jsonld_parts: list[str] = []
@@ -55,6 +87,10 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = dict(attrs)
+        if tag == "footer":
+            self._in_footer = True
+        if tag == "a" and self._in_footer and a.get("href") and is_social_profile(a["href"]):
+            self.footer_profiles.append(a["href"])
         if tag == "head":
             self._in_head = True
         if tag == "title" and self._in_head:
@@ -122,6 +158,8 @@ class PageParser(HTMLParser):
             self._jsonld_current = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "footer":
+            self._in_footer = False
         if tag == "head":
             self._in_head = False
         if tag == "title":
@@ -136,6 +174,26 @@ class PageParser(HTMLParser):
             self.title_parts.append(data)
         if self._in_jsonld:
             self._jsonld_current.append(data)
+
+
+def social_profile_errors(parser: PageParser) -> list[str]:
+    expected = Counter(OFFICIAL_SOCIAL_PROFILES)
+    errors = []
+    if Counter(parser.footer_profiles) != expected:
+        errors.append("footer must contain each verified official social profile exactly once")
+    orgs = []
+    for block in parser.jsonld_parts:
+        try:
+            orgs.extend(organization_nodes(json.loads(block)))
+        except json.JSONDecodeError:
+            errors.append("invalid JSON-LD in social profile check")
+    if not orgs:
+        errors.append("missing Vayuyaan Organization schema")
+    for org in orgs:
+        values = org.get("sameAs")
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values) or Counter(values) != expected:
+            errors.append("Vayuyaan Organization sameAs must contain all seven official profiles exactly once")
+    return errors
 
 
 def page_url(path: Path) -> str:
@@ -265,6 +323,8 @@ def main() -> int:
         robots = " ".join(parser.robots)
         indexable = "noindex" not in robots
         rel = path.relative_to(ROOT).as_posix()
+        if indexable or rel == "write-for-us/index.html":
+            errors.extend(f"{rel}: {error}" for error in social_profile_errors(parser))
         if indexable:
             if parser.title_count != 1 or not "".join(parser.title_parts).strip():
                 errors.append(f"{rel}: missing page title")
