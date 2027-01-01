@@ -557,3 +557,17 @@ This automated validation checks repository-local links and fragment targets. It
 - Differentiation: existing GitHub article covers Bluetooth setup and troubleshooting; this guide covers paper dimensions, printable width, roll fit and selection.
 - Main-site product destinations sourced from the cleaned workbook: 58mm Bluetooth thermal printer and 80mm thermal printer.
 - Technical references: Epson TM-T20III Technical Reference Guide; Sanei BL2-58 manual; Epson TM-T20III product specification.
+
+
+## DHT22 / AM2302 Arduino guide (1 January 2027)
+
+- New GitHub Pages URL: `dht22-arduino-wiring-code-humidity-sensor/`.
+- Search intent: model-specific DHT22 / AM2302 Arduino setup, pinout, pull-up resistor, library selection, reading interval and troubleshooting. The existing DHT11 guide retains DHT11-specific implementation; this page is not another generic DHT11 introduction.
+- Windsor.ai Search Console, main property `https://vayuyaan.com/`, last 30 days: query `humidity sensor` returned 1 click, 424 impressions, 0.24% CTR and average position 19.62. Its landing page was the DHT11 product listing. This is a broad category signal, not DHT22-specific demand or GitHub Pages performance. No DHT22 query rows were returned in the same query check.
+- Competitor review: Adafruit's DHTxx guide, Last Minute Engineers' DHT11/DHT22 tutorial and Jumper Electronics' DHT22 lesson were reviewed. The article adds a distinction between bare four-pin sensors and labelled breakouts, 3.3V logic caution, measurement interval, failure handling and placement guidance.
+- Technical references: DHT22 / AM2302 datasheet, Adafruit DHT library and Adafruit Arduino guide. Manufacturer data is presented as typical family specifications; the exact module datasheet takes priority.
+- Incoming links: homepage troubleshooting list and sensor card, Sensors hub, Arduino hub, DHT11 article and DS18B20 article.
+- Outgoing internal links: DHT11 guide, DS18B20 guide, Sensor hub and Arduino hub. No main-site or cross-platform backlink was added because the referenced cleaned backlink workbook was not attached or retrievable in this run; no destination was guessed.
+- Original featured WebP artwork includes the Vayuyaan wordmark, brand colours and DHT22-to-Uno illustration. Canonical, Open Graph, X card, TechArticle and BreadcrumbList metadata are included.
+- Published immediately on 1 January 2027. A 12 September 2026 backdate was not used because this GitHub Pages workflow has no native scheduled/backdated publication timestamp.
+- Scope: GitHub Pages repository only. No access to or modification of `vayuyaan.com`.

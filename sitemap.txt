@@ -31,6 +31,7 @@ https://vayuyaan13.github.io/vayuyaan/arduino-push-button-input-pullup-debounce/
 https://vayuyaan13.github.io/vayuyaan/bo-motor-arduino-wiring-speed-control/
 https://vayuyaan13.github.io/vayuyaan/breadboard-wiring-mistakes-and-testing/
 https://vayuyaan13.github.io/vayuyaan/dht11-humidity-sensor-arduino-wiring-code/
+https://vayuyaan13.github.io/vayuyaan/dht22-arduino-wiring-code-humidity-sensor/
 https://vayuyaan13.github.io/vayuyaan/arduino-096-inch-oled-i2c-wiring-code/
 https://vayuyaan13.github.io/vayuyaan/rc522-rfid-reader-troubleshooting-arduino/
 https://vayuyaan13.github.io/vayuyaan/arduino-dc-water-pump-wiring-control/
