@@ -571,3 +571,20 @@ This automated validation checks repository-local links and fragment targets. It
 - Original featured WebP artwork includes the Vayuyaan wordmark, brand colours and DHT22-to-Uno illustration. Canonical, Open Graph, X card, TechArticle and BreadcrumbList metadata are included.
 - Published immediately on 1 January 2027. A 12 September 2026 backdate was not used because this GitHub Pages workflow has no native scheduled/backdated publication timestamp.
 - Scope: GitHub Pages repository only. No access to or modification of `vayuyaan.com`.
+
+
+## Power Electronics: Boost Converter Module Guide (1 January 2027)
+
+- GitHub article: [Boost Converter Module: How It Works, Wiring and Safe Setup](https://vayuyaan13.github.io/vayuyaan/boost-converter-module-guide/)
+- Category hub: [Power Electronics](https://vayuyaan13.github.io/vayuyaan/power-electronics/)
+- Primary keyword: boost converter module.
+- Secondary keywords: DC-DC boost converter, step-up converter, boost converter wiring, XL6009 boost converter, MT3608 module, boost converter input current, boost converter vs buck converter.
+- Windsor.ai / Search Console evidence: India, last 28 days; “boost converter module” generated 368 impressions, 0 clicks and average position 5.05. This is main-site query data, not performance data for this new GitHub article.
+- Content gap: existing GitHub coverage includes the LM2596 buck-converter guide but no boost-converter guide. Wix already has a board-specific XL6009 pinout/wiring post, so this article targets broader step-up converter selection, input-current maths, module limits, safe wiring and troubleshooting rather than duplicating it.
+- Verified workbook product destinations: XL6009 boost converter module; MT3608 step-up module; 150W-labelled adjustable boost module. Main website was not opened or modified. Quora destinations excluded.
+- Cross-platform reference: Wix XL6009 pinout and voltage-adjustment walkthrough. Internal links: LM2596 buck-converter and Arduino Uno power-supply guides; LM2596 links back; homepage and Power Electronics hub link to both converter tutorials.
+- Technical sources: Texas Instruments boost power-stage calculation application note; AeroSemi MT3608 datasheet; Pololu step-up regulator specifications and current-rating notes.
+- Image: original Vayuyaan-branded WebP featured image (600 × 315), descriptive EXIF metadata, filename, ALT text, caption, Open Graph and X card metadata.
+- SEO: canonical, title, meta description, keywords, Open Graph, X summary-large-image, TechArticle, BreadcrumbList and FAQPage JSON-LD, semantic headings, tables, worked calculation, troubleshooting and references.
+- Publication: immediately on 1 January 2027. The requested 12 September 2026 date was not used because it is in the past and no scheduled publication evidence exists.
+- Scope: GitHub Pages repository only. No direct access to, audit of or modification to vayuyaan.com.
