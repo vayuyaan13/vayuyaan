@@ -1,175 +1,38 @@
-name: Generate missing article social previews
-# Include the 1045 propeller guide's original hero in the social preview build.
-
+name: Generate article social preview (artifact only)
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'arduino-096-inch-oled-i2c-wiring-code/index.html'
-      - 'assets/arduino-096-oled-featured.svg'
-      - 'rc522-rfid-reader-troubleshooting-arduino/index.html'
-      - 'assets/rc522-rfid-troubleshooting-featured.svg'
-      - 'lm2596-buck-converter-wiring-voltage-adjustment/index.html'
-      - 'assets/lm2596-buck-converter-featured.svg'
-      - 'dht11-humidity-sensor-arduino-wiring-code/index.html'
-      - 'assets/dht11-humidity-sensor-featured.svg'
-      - 'breadboard-wiring-mistakes-and-testing/index.html'
-      - 'bo-motor-arduino-wiring-speed-control/index.html'
-      - 'arduino-push-button-input-pullup-debounce/index.html'
-      - 'assets/breadboard-wiring-mistakes-featured.svg'
-      - 'assets/bo-motor-arduino-featured.svg'
-      - 'assets/arduino-push-button-input-pullup-debounce-featured.svg'
-      - 'ds18b20-arduino-waterproof-temperature-sensor/index.html'
-      - 'assets/ds18b20-arduino-featured.svg'
-      - 'mq3-alcohol-sensor-arduino-wiring-code/index.html'
-      - 'assets/mq3-alcohol-sensor-arduino-featured.svg'
-      - 'pir-hc-sr501-arduino-wiring-code/index.html'
-      - 'raspberry-pi-4-gpio-pinout-safe-wiring/index.html'
-      - 'assets/raspberry-pi-4-gpio-featured.svg'
-      - 'sound-sensor-arduino-wiring-code-calibration/index.html'
-      - 'assets/sound-sensor-arduino-featured.svg'
-      - 'arduino-4-channel-relay-module-arduino-wiring-code/index.html'
-      - 'assets/arduino-4-channel-relay-featured.svg'
-      - 'a2212-bldc-motor-30a-esc-wiring-setup/index.html'
-      - 'nodemcu-vs-esp32-difference-esp8266-esp32-boards/index.html'
-      - 'assets/nodemcu-vs-esp32-difference-esp8266-esp32-boards-featured.svg'
-      - 'mq2-gas-sensor-arduino-wiring-code-calibration/index.html'
-      - 'assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg'
-      - 'mq5-gas-sensor-arduino-lpg-methane-wiring-code/index.html'
-      - 'assets/mq5-gas-sensor-arduino-featured.svg'
-      - 'flying-fish-mq-sensor-series-mq2-mq3-mq5/index.html'
-      - 'assets/flying-fish-mq-sensor-series-featured.svg'
-      - '1045-propeller-cw-ccw-drone-guide/index.html'
-      - 'assets/1045-propeller-cw-ccw-drone-guide-featured.svg'
-      - 'a2212-1400kv-bldc-motor-guide/index.html'
-      - 'assets/a2212-1400kv-motor-featured.svg'
-      - 'xh-w3001-temperature-controller-manual-settings/index.html'
-      - 'assets/xh-w3001-temperature-controller-manual-settings-featured.svg'
-      - '58mm-bluetooth-thermal-printer-setup-troubleshooting/index.html'
-      - 'assets/58mm-bluetooth-thermal-printer-featured.svg'
-      - 'nrf24l01-arduino-wireless-communication-wiring-code/index.html'
-      - 'assets/nrf24l01-arduino-featured.svg'
-      - 'yf-s201-water-flow-sensor-arduino-wiring-code/index.html'
-      - 'assets/yf-s201-arduino-featured.svg'
-      - 'frontier-tm619h2-digital-timer-programming/index.html'
-      - 'assets/frontier-tm619h2-timer-featured.svg'
-      - '12v-dc-fan-arduino-wiring-pwm-speed-control/index.html'
-      - 'assets/12v-dc-fan-arduino-featured.svg'
-      - 'ldr-multimeter-test-arduino/index.html'
-      - 'assets/ldr-multimeter-test-featured.svg'
-      - '3-channel-servo-tester-guide-manual-neutral-auto-modes/index.html'
-      - 'assets/3-channel-servo-tester-featured.svg'
-      - '.github/workflows/generate-missing-social-previews.yml'
   workflow_dispatch:
-
+    inputs:
+      source:
+        description: Existing article-specific artwork path (assets/...)
+        required: true
+      description:
+        description: Descriptive image metadata
+        required: true
 permissions:
-  contents: write
-
-concurrency:
-  group: social-preview-repair-main
-  cancel-in-progress: false
-
+  contents: read
 jobs:
   generate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-      - name: Install image conversion tools
-        run: python -m pip install --disable-pip-version-check cairosvg pillow
-      - name: Render unique 1200 by 630 JPEG previews
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y inkscape
+      - name: Generate one preview without altering the website
+        env:
+          SOURCE: ${{ inputs.source }}
+          DESCRIPTION: ${{ inputs.description }}
         run: |
-          python - <<'PY'
-          import cairosvg
-          from PIL import Image
-          from pathlib import Path
-          import re
-          import base64
-          items = [
-              ("assets/breadboard-wiring-mistakes-featured.svg", "assets/social/breadboard-wiring-mistakes-and-testing.jpg", "Breadboard Wiring Mistakes", "Terminal groups • Power rails • Testing", "Breadboard wiring mistakes and testing guide. Original Vayuyaan illustration."),
-              ("assets/bo-motor-arduino-featured.svg", "assets/social/bo-motor-arduino-wiring-speed-control.jpg", "BO Motor with Arduino", "L293D Wiring • Direction • PWM Speed", "BO motor with Arduino and L293D motor driver guide. Original Vayuyaan illustration."),
-              ("assets/arduino-push-button-input-pullup-debounce-featured.svg", "assets/social/arduino-push-button-input-pullup-debounce.jpg", "Arduino Push Button", "INPUT_PULLUP • Wiring • Debouncing", "Arduino push button INPUT_PULLUP wiring guide. Original Vayuyaan illustration."),
-              ("assets/dht11-humidity-sensor-featured.svg", "assets/social/dht11-humidity-sensor-arduino-wiring-code.jpg", "DHT11 with Arduino", "Humidity • Temperature • Wiring & Code", "DHT11 Arduino wiring, code and troubleshooting guide. Original Vayuyaan illustration."),
-              ("assets/arduino-096-oled-featured.svg", "assets/social/arduino-096-inch-oled-i2c-wiring-code.jpg", "0.96-Inch OLED with Arduino", "I2C Wiring • Address • SSD1306 Code", "0.96-inch OLED with Arduino Uno: I2C wiring, address and code. Original Vayuyaan illustration."),
-              ("assets/rc522-rfid-troubleshooting-featured.svg", "assets/social/rc522-rfid-reader-troubleshooting-arduino.jpg", "RC522 RFID Reader Troubleshooting", "SPI Wiring • 3.3V Logic • Card Detection", "RC522 RFID reader troubleshooting with Arduino: SPI wiring, 3.3V logic and card detection. Original Vayuyaan illustration."),
-              ("assets/lm2596-buck-converter-featured.svg", "assets/social/lm2596-buck-converter-wiring-voltage-adjustment.jpg", "LM2596 Buck Converter", "Wiring • Voltage Adjustment • Testing", "LM2596 buck converter wiring, voltage adjustment and multimeter testing guide. Original Vayuyaan illustration."),
-              ("assets/ds18b20-arduino-featured.svg", "assets/social/ds18b20-arduino-waterproof-temperature-sensor.jpg", "DS18B20 with Arduino", "Waterproof Probe • 1-Wire • Temperature Code", "DS18B20 waterproof temperature probe with Arduino: wiring, code and troubleshooting. Original Vayuyaan illustration."),
-              ("assets/mq3-alcohol-sensor-arduino-featured.svg", "assets/social/mq3-alcohol-sensor-arduino-wiring-code.jpg", "MQ-3 Alcohol Sensor with Arduino", "Wiring • Analog Readings • Calibration", "MQ-3 alcohol sensor with Arduino: module wiring, analog readings, warm-up and calibration limits. Original Vayuyaan guide."),
-              ("assets/raspberry-pi-4-gpio-featured.svg", "assets/social/raspberry-pi-4-gpio-pinout-safe-wiring.jpg", "Raspberry Pi 4 GPIO Pinout", "40-Pin Header • Interfaces • 3.3V Safety", "Raspberry Pi 4 GPIO pinout with power, ground, I2C, SPI, UART and safe wiring. Original Vayuyaan guide."),
-              ("assets/pir-hc-sr501-featured.svg", "assets/social/pir-hc-sr501-arduino-wiring-code.jpg", "HC-SR501 PIR Sensor with Arduino", "Motion Detection • Wiring • Testing", "HC-SR501 PIR motion sensor with Arduino: pinout, wiring, example code and testing. Original Vayuyaan guide."),
-              ("assets/a2212-bldc-motor-featured.svg", "assets/social/a2212-bldc-motor-30a-esc-wiring-setup.jpg", "A2212 BLDC Motor with 30A ESC", "Wiring • Calibration • Safe Bench Test", "A2212 brushless motor with 30A ESC: wiring, throttle calibration and safe bench testing. Original Vayuyaan guide."),
-              ("assets/a2212-1400kv-motor-featured.svg", "assets/social/a2212-1400kv-bldc-motor-guide.jpg", "A2212 1400KV BLDC Motor Selection", "KV • LiPo Battery • Propeller • ESC", "A2212 1400KV motor selection: battery, propeller, ESC compatibility and safety. Original Vayuyaan illustration."),
-              ("assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/social/1045-propeller-cw-ccw-drone-guide.jpg", "1045 Drone Propellers", "10 × 4.5 in • CW / CCW • Fitment & Balancing", "1045 drone propeller guide: 10 by 4.5 size, clockwise and counter-clockwise matching, fitment and balancing. Original Vayuyaan illustration."),
-              ("assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg", "assets/social/mq2-gas-sensor-arduino-wiring-code-calibration.jpg", "MQ-2 Gas Sensor with Arduino", "A0 Analog • D0 Threshold • Warm-up & Safety", "MQ-2 gas sensor with Arduino: wiring, analogue and digital outputs, warm-up, calibration limits and safety. Original Vayuyaan illustration."),
-              ("assets/mq5-gas-sensor-arduino-featured.svg", "assets/social/mq5-gas-sensor-arduino-lpg-methane-wiring-code.jpg", "MQ-5 Gas Sensor with Arduino", "LPG • Methane • Wiring & Calibration Limits", "MQ-5 gas sensor with Arduino: LPG and methane response, module wiring, analogue readings, conditioning and safety limits. Original Vayuyaan illustration."), 
-              ("assets/flying-fish-mq-sensor-series-featured.svg", "assets/social/flying-fish-mq-sensor-series-mq2-mq3-mq5.jpg", "Flying Fish MQ Sensor Series", "MQ-2 • MQ-3 • MQ-5 • Target Gas Comparison", "Flying Fish MQ sensor series comparison: MQ-2 for smoke and flammable gases, MQ-3 for alcohol vapour, and MQ-5 for LPG and methane. Original Vayuyaan illustration."),
-              ("assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/social/xh-w3001-temperature-controller-manual-settings.jpg", "XH-W3001 Temperature Controller", "Start/Stop • Heating/Cooling • P0–P3 Settings", "XH-W3001 temperature controller manual, settings, operating modes and troubleshooting. Original Vayuyaan illustration."),
-              ("assets/sound-sensor-arduino-featured.svg", "assets/social/sound-sensor-arduino-wiring-code-calibration.jpg", "Sound Sensor with Arduino", "Wiring • Analog & Digital Output • Calibration", "Sound sensor module with Arduino: wiring, analog and digital outputs, sensitivity adjustment and practical limitations. Original Vayuyaan guide."),
-              ("assets/arduino-4-channel-relay-featured.svg", "assets/social/arduino-4-channel-relay-module-arduino-wiring-code.jpg", "4-Channel Relay Module with Arduino", "Wiring • Four Inputs • Safe Testing", "Four-channel relay module with Arduino: IN1–IN4 wiring, active-LOW code, relay power and safe low-voltage testing. Original Vayuyaan guide."),
-              ("assets/58mm-bluetooth-thermal-printer-featured.svg", "assets/social/58mm-bluetooth-thermal-printer-setup-troubleshooting.jpg", "58mm Bluetooth Thermal Printer", "Pairing • Printing • Troubleshooting", "58mm Bluetooth thermal printer setup and troubleshooting guide. Original Vayuyaan illustration."),
-              ("assets/nrf24l01-arduino-featured.svg", "assets/social/nrf24l01-arduino-wireless-communication-wiring-code.jpg", "nRF24L01 with Arduino", "SPI Wiring • RF24 Library • Wireless Test", "nRF24L01+ Arduino wireless communication wiring, RF24 library and two-node test. Original Vayuyaan illustration."),
-              ("assets/yf-s201-arduino-featured.svg", "assets/social/yf-s201-water-flow-sensor-arduino-wiring-code.jpg", "YF-S201 Water Flow Sensor with Arduino", "Wiring • Pulse Counting • Calibration", "YF-S201 water flow sensor with Arduino: wiring, pulse counting, flow-rate calculations and calibration. Original Vayuyaan illustration."),
-              ("assets/frontier-tm619h2-timer-featured.svg", "assets/social/frontier-tm619h2-digital-timer-programming.jpg", "Frontier TM619H2 Digital Timer", "Weekly Schedules • ON/OFF Events • AUTO Mode", "Frontier TM619H2 weekly digital timer programming guide. Original Vayuyaan illustration."),
-              ("assets/12v-dc-fan-arduino-featured.svg", "assets/social/12v-dc-fan-arduino-wiring-pwm-speed-control.jpg", "12V DC Fan with Arduino", "MOSFET Wiring • PWM Speed Control • Safe Power", "12V DC fan with Arduino: MOSFET wiring, PWM speed control and separate power supply. Original Vayuyaan guide."),
-              ("assets/ldr-multimeter-test-featured.svg", "assets/social/ldr-multimeter-test-arduino.jpg", "How to Test an LDR", "Multimeter • Arduino • Resistance Checks", "How to test an LDR with a multimeter and Arduino. Original Vayuyaan guide."),
-              ("assets/nodemcu-vs-esp32-difference-esp8266-esp32-boards-featured.svg", "assets/social/nodemcu-vs-esp32-difference-esp8266-esp32-boards.jpg", "NodeMCU vs ESP32", "ESP8266 • NodeMCU-32S • ESP32 DevKit", "NodeMCU vs ESP32: identify ESP8266 and ESP32 development boards before choosing a board package or pinout. Original Vayuyaan guide."),
-              ("assets/3-channel-servo-tester-featured.svg", "assets/social/3-channel-servo-tester-guide-manual-neutral-auto-modes.jpg", "3-Channel Servo Tester", "Manual • Neutral • Auto Sweep • ESC Signal", "Three-channel servo tester guide: modes, servo comparison, ESC signal checks and power safety. Original Vayuyaan illustration."),
-          ]
-          Path("assets/social").mkdir(parents=True, exist_ok=True)
-          for source, output, title, subtitle, description in items:
-              try:
-                  svg = Path(source).read_text(encoding="utf-8")
-                  if "__VAYUYAAN_LOGO_DATA_URI__" in svg:
-                      logo_data = base64.b64encode(Path("assets/vayuyaan-logo.png").read_bytes()).decode("ascii")
-                      svg = svg.replace("__VAYUYAAN_LOGO_DATA_URI__", "data:image/png;base64," + logo_data)
-                  svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
-                  svg = re.sub(r"&(?!#?[A-Za-z0-9]+;)", "&amp;", svg)
-                  cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
-                  image = Image.open("/tmp/social-preview.png").convert("RGB")
-              except Exception as error:
-                  if Path(output).is_file() and Path(output).stat().st_size > 0:
-                      print(f"Source SVG could not be rendered ({source}): {error}; preserving existing preview {output}.")
-                      continue
-                  print(f"Source SVG could not be rendered ({source}): {error}; using a branded typographic preview.")
-                  import html
-                  safe_title = html.escape(title)
-                  safe_subtitle = html.escape(subtitle)
-                  fallback = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f7f3ff"/><rect x="0" y="0" width="24" height="630" fill="#fb9320"/><text x="76" y="110" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#765000">VAYUYAAN • ELECTRONICS &amp; ROBOTICS</text><text x="76" y="280" font-family="Arial,sans-serif" font-size="62" font-weight="700" fill="#1d143e">{safe_title}</text><text x="78" y="360" font-family="Arial,sans-serif" font-size="29" fill="#495762">{safe_subtitle}</text><text x="78" y="560" font-family="Arial,sans-serif" font-size="20" fill="#68737e">Practical guides • Original Vayuyaan learning resources</text></svg>"""
-                  cairosvg.svg2png(bytestring=fallback.encode("utf-8"), write_to="/tmp/social-preview.png", output_width=1200, output_height=630)
-                  image = Image.open("/tmp/social-preview.png").convert("RGB")
-              exif = Image.Exif()
-              exif[270] = description
-              exif[315] = "Vayuyaan"
-              image.save(output, "JPEG", quality=88, optimize=True, progressive=True, exif=exif)
-              check = Image.open(output)
-              assert check.size == (1200, 630)
-              assert Path(output).stat().st_size < 1_000_000
-              if source in ("assets/a2212-1400kv-motor-featured.svg", "assets/xh-w3001-temperature-controller-manual-settings-featured.svg", "assets/1045-propeller-cw-ccw-drone-guide-featured.svg", "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg", "assets/mq5-gas-sensor-arduino-featured.svg", "assets/flying-fish-mq-sensor-series-featured.svg", "assets/3-channel-servo-tester-featured.svg"):
-                  webp_output = "assets/flying-fish-mq-sensor-series-featured.webp" if source == "assets/flying-fish-mq-sensor-series-featured.svg" else "assets/mq5-gas-sensor-arduino-featured.webp" if source == "assets/mq5-gas-sensor-arduino-featured.svg" else "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp" if source == "assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.svg" else "assets/1045-propeller-cw-ccw-drone-guide-featured.webp" if source == "assets/1045-propeller-cw-ccw-drone-guide-featured.svg" else "assets/xh-w3001-temperature-controller-manual-settings-featured.webp" if source == "assets/xh-w3001-temperature-controller-manual-settings-featured.svg" else "assets/3-channel-servo-tester-featured.webp" if source == "assets/3-channel-servo-tester-featured.svg" else "assets/a2212-1400kv-motor-featured.webp"
-                  image.save(webp_output, "WEBP", quality=88, method=6, exif=exif)
-                  webp_check = Image.open(webp_output)
-                  assert webp_check.size == (1200, 630)
-                  assert Path(webp_output).stat().st_size < 1_000_000
-                  print("Generated", webp_output, webp_check.size)
-              print("Generated", output, check.size)
-          PY
-      - name: Commit generated previews
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/social/*.jpg assets/a2212-1400kv-motor-featured.webp assets/xh-w3001-temperature-controller-manual-settings-featured.webp assets/1045-propeller-cw-ccw-drone-guide-featured.webp assets/mq2-gas-sensor-arduino-wiring-code-calibration-featured.webp assets/mq5-gas-sensor-arduino-featured.webp assets/flying-fish-mq-sensor-series-featured.webp assets/3-channel-servo-tester-featured.webp
-          if git diff --cached --quiet; then
-            echo "No generated changes."
-            exit 0
-          fi
-          git commit -m "Generate unique article social preview JPEGs"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push rejected; fetching the latest main branch (attempt $attempt)."
-          done
-          echo "Could not push the previews after three attempts."
-          exit 1
+          mkdir -p /tmp/preview
+          python scripts/prepare_social_preview.py "$SOURCE" /tmp/preview/social.jpg --description "$DESCRIPTION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social-preview
+          path: /tmp/preview/social.jpg

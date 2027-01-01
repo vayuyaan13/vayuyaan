@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free checks for the Vayuyaan GitHub Pages site.
+"""Automated checks for the Vayuyaan GitHub Pages site.
 
 Validates sitemap coverage, canonical metadata, basic document structure,
 JSON-LD syntax, and local links/assets before a change is merged.
@@ -10,6 +10,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import json
+from hashlib import sha256
+from PIL import Image
 import sys
 import xml.etree.ElementTree as ET
 
@@ -22,6 +24,10 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title_parts: list[str] = []
+        self.title_count = 0
+        self.raster_images: list[tuple[str, str, str]] = []
+        self.og_urls: list[str] = []
+        self.twitter_cards: list[str] = []
         self.description: list[str] = []
         self.og_images: list[str] = []
         self.twitter_images: list[str] = []
@@ -43,13 +49,17 @@ class PageParser(HTMLParser):
         self.images_missing_dimensions = 0
         self.jsonld_parts: list[str] = []
         self._in_title = False
+        self._in_head = False
         self._in_jsonld = False
         self._jsonld_current: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = dict(attrs)
-        if tag == "title":
+        if tag == "head":
+            self._in_head = True
+        if tag == "title" and self._in_head:
             self._in_title = True
+            self.title_count += 1
         if tag == "h1":
             self.h1_count += 1
         if tag == "a" and "skip-link" in a.get("class", "").split() and a.get("href") == "#main-content":
@@ -60,7 +70,13 @@ class PageParser(HTMLParser):
             self.has_primary_navigation = True
         if tag == "button" and a.get("aria-controls") == "primary-navigation":
             self.menu_controls_navigation = True
+        if tag in ("img", "source") and a.get("srcset"):
+            for candidate in a["srcset"].split(","):
+                if candidate.strip():
+                    self.links.append(candidate.strip().split()[0])
         if tag == "img":
+            if a.get("src") and a.get("width") and a.get("height"):
+                self.raster_images.append((a["src"], a["width"], a["height"]))
             if "alt" not in a:
                 self.images_missing_alt += 1
             if not a.get("width") or not a.get("height"):
@@ -70,6 +86,10 @@ class PageParser(HTMLParser):
         if tag == "a" and a.get("name"):
             self.ids.add(a["name"])
         if tag == "meta":
+            if a.get("property", "").lower() == "og:url":
+                self.og_urls.append((a.get("content") or "").strip())
+            if a.get("name", "").lower() == "twitter:card":
+                self.twitter_cards.append((a.get("content") or "").strip())
             if a.get("name", "").lower() == "vayuyaan:no-social-preview" and a.get("content", "").lower() == "true":
                 self.no_social_preview = True
             if a.get("name", "").lower() == "description" and a.get("content"):
@@ -102,6 +122,8 @@ class PageParser(HTMLParser):
             self._jsonld_current = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "head":
+            self._in_head = False
         if tag == "title":
             self._in_title = False
         if tag == "script" and self._in_jsonld:
@@ -142,36 +164,29 @@ def local_target(page: Path, raw_url: str) -> tuple[Path | None, str]:
     return target, parts.fragment
 
 
-def jpeg_dimensions(path: Path) -> tuple[int, int] | None:
-    """Read JPEG dimensions without adding an imaging dependency to site checks."""
-    data = path.read_bytes()
-    if not data.startswith(b"\xff\xd8"):
-        return None
-    index = 2
-    sof_markers = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
-    while index + 4 < len(data):
-        if data[index] != 0xFF:
-            index += 1
-            continue
-        while index < len(data) and data[index] == 0xFF:
-            index += 1
-        if index >= len(data):
-            break
-        marker = data[index]
-        index += 1
-        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
-            continue
-        if index + 2 > len(data):
-            break
-        segment_length = int.from_bytes(data[index:index + 2], "big")
-        if segment_length < 2 or index + segment_length > len(data):
-            break
-        if marker in sof_markers and segment_length >= 7:
-            height = int.from_bytes(data[index + 3:index + 5], "big")
-            width = int.from_bytes(data[index + 5:index + 7], "big")
-            return width, height
-        index += segment_length
-    return None
+def raster_details(path: Path) -> tuple[str, tuple[int, int], str]:
+    """Fully decode the file; hash RGB pixels, not metadata or filename."""
+    with Image.open(path) as image:
+        image.load()
+        return image.format, image.size, sha256(image.convert("RGB").tobytes()).hexdigest()
+
+
+def social_preview_details(path: Path) -> str:
+    fmt, size, fingerprint = raster_details(path)
+    if fmt != "JPEG" or size != (1200, 630):
+        raise ValueError(f"actual preview is {fmt} {size}, expected JPEG 1200x630")
+    if path.stat().st_size >= 1_000_000:
+        raise ValueError("social preview must be smaller than 1 MB")
+    return fingerprint
+
+
+def sitemap_urls(path: Path) -> list[str]:
+    if path.suffix == ".txt":
+        return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    root = ET.parse(path).getroot()
+    if root.tag.rsplit("}", 1)[-1] != "urlset":
+        raise ValueError("expected sitemap urlset")
+    return [(n.text or "").strip() for n in root.iter() if n.tag.rsplit("}", 1)[-1] == "loc"]
 
 
 def main() -> int:
@@ -194,6 +209,29 @@ def main() -> int:
         for node in sitemap.iter()
         if node.tag.endswith("loc")
     ]
+    for name in ("sitemap-vayuyaan.xml", "sitemap.txt", "sitemap-vayuyaan.txt"):
+        try:
+            mirror = sitemap_urls(ROOT / name)
+            if len(mirror) != len(set(mirror)) or set(mirror) != set(locs):
+                errors.append(f"{name}: URL set differs from sitemap.xml or contains duplicates")
+        except (OSError, ValueError, ET.ParseError) as exc:
+            errors.append(f"{name}: invalid sitemap ({exc})")
+    try:
+        index = ET.parse(ROOT / "sitemap-index.xml").getroot()
+        children = [(node.text or "").strip() for node in index.iter() if node.tag.rsplit("}", 1)[-1] == "loc"]
+        expected = {SITE + name for name in ("sitemap.xml", "sitemap-vayuyaan.xml", "sitemap.txt", "sitemap-vayuyaan.txt")}
+        if set(children) != expected or len(children) != len(expected):
+            errors.append("sitemap-index.xml must reference each of the four child sitemaps once")
+    except (OSError, ET.ParseError) as exc:
+        errors.append(f"sitemap-index.xml: invalid ({exc})")
+    try:
+        protected_urls = set(sitemap_urls(ROOT / "scripts/published-urls.txt"))
+        for missing in sorted(set(locs) - protected_urls):
+            errors.append(f"new sitemap URL missing from published URL inventory: {missing}")
+        for missing in sorted(protected_urls - set(locs)):
+            errors.append(f"previously published URL removed from sitemap: {missing}")
+    except (OSError, ValueError) as exc:
+        errors.append(f"published URL inventory missing or invalid ({exc})")
     if len(locs) != len(set(locs)):
         errors.append("sitemap.xml contains duplicate URL entries")
 
@@ -207,6 +245,8 @@ def main() -> int:
                 errors.append(f"sitemap URL has no matching file: {loc}")
             else:
                 sitemap_paths.add(target)
+                if loc != page_url(target):
+                    errors.append(f"sitemap URL is not canonical: {loc}")
         else:
             errors.append(f"sitemap URL is outside the GitHub Pages property: {loc}")
 
@@ -226,7 +266,7 @@ def main() -> int:
         indexable = "noindex" not in robots
         rel = path.relative_to(ROOT).as_posix()
         if indexable:
-            if len(parser.title_parts) == 0 or not "".join(parser.title_parts).strip():
+            if parser.title_count != 1 or not "".join(parser.title_parts).strip():
                 errors.append(f"{rel}: missing page title")
             if len(parser.description) != 1:
                 errors.append(f"{rel}: expected exactly one meta description, found {len(parser.description)}")
@@ -240,6 +280,12 @@ def main() -> int:
                 errors.append(f"{rel}: {parser.images_missing_alt} image(s) are missing an alt attribute")
             if parser.images_missing_dimensions:
                 errors.append(f"{rel}: {parser.images_missing_dimensions} image(s) are missing explicit width/height attributes")
+            if parser.no_social_preview:
+                errors.append(f"{rel}: social preview opt-out is not allowed; publish a valid preview")
+            if parser.og_urls != [page_url(path)]:
+                errors.append(f"{rel}: expected one self-referencing og:url")
+            if parser.twitter_cards != ["summary_large_image"]:
+                errors.append(f"{rel}: expected twitter:card summary_large_image")
             if not parser.no_social_preview:
                 if len(parser.og_images) != 1:
                     errors.append(f"{rel}: expected exactly one Open Graph image, found {len(parser.og_images)}")
@@ -292,6 +338,8 @@ def main() -> int:
     seen_titles: dict[str, str] = {}
     seen_descriptions: dict[str, str] = {}
     seen_social_images: dict[str, str] = {}
+    seen_pixels: dict[str, str] = {}
+    decoded: dict[Path, tuple[str, tuple[int, int], str]] = {}
     for path, parser in parsed_pages.items():
         if "noindex" in " ".join(parser.robots):
             continue
@@ -305,8 +353,34 @@ def main() -> int:
             else:
                 seen_social_images[image_url] = rel
             image_path, _ = local_target(path, image_url)
-            if image_path and image_path.is_file() and image_path.stat().st_size >= 1_000_000:
-                errors.append(f"{rel}: social preview image must be smaller than 1 MB")
+            if not image_path or not image_path.is_file():
+                errors.append(f"{rel}: social preview must be an existing local asset")
+            else:
+                try:
+                    image_path.resolve().relative_to(ROOT.resolve())
+                    fingerprint = social_preview_details(image_path)
+                    if fingerprint in seen_pixels:
+                        errors.append(f"{rel}: identical preview pixels also used by {seen_pixels[fingerprint]}")
+                    else:
+                        seen_pixels[fingerprint] = rel
+                except (OSError, ValueError) as exc:
+                    errors.append(f"{rel}: invalid social preview ({exc})")
+        for raw, width, height in parser.raster_images:
+            target, _ = local_target(path, raw)
+            if not target or not target.is_file() or target.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+                continue
+            try:
+                target.resolve().relative_to(ROOT.resolve())
+                if target not in decoded:
+                    decoded[target] = raster_details(target)
+                fmt, (w, h), _ = decoded[target]
+                expected_fmt = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP"}[target.suffix.lower()]
+                if fmt != expected_fmt or int(width) <= 0 or int(height) <= 0:
+                    raise ValueError("wrong file format or invalid dimensions")
+                if abs((int(width) / int(height)) / (w / h) - 1) > .01:
+                    raise ValueError(f"declared {width}x{height} has a different aspect ratio from actual {w}x{h}")
+            except (OSError, ValueError) as exc:
+                errors.append(f"{rel}: image {raw}: {exc}")
         if title in seen_titles:
             errors.append(f"{rel}: duplicate title also used by {seen_titles[title]}")
         else:
@@ -350,7 +424,7 @@ def main() -> int:
     print(
         f"Site checks passed: {len(parsed_pages)} HTML files, "
         f"{indexable_count} indexable pages, {len(sitemap_paths)} sitemap URLs. "
-        "Metadata, canonicals, JSON-LD and local links are consistent."
+        f"{len(seen_pixels)} unique, decoded JPEG social previews. Metadata, canonicals, JSON-LD, sitemap mirrors and local links are consistent."
     )
     return 0
 

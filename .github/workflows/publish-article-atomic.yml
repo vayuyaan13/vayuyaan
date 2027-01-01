@@ -26,5 +26,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Install validation dependency
+        run: python -m pip install -r scripts/requirements.txt
       - name: Validate and publish
         run: bash scripts/publish_article_atomic.sh
