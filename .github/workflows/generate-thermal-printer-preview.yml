@@ -22,6 +22,8 @@ jobs:
       - name: Generate JPEG social preview
         run: |
           python scripts/prepare_social_preview.py assets/thermal-printer-58mm-vs-80mm-featured.svg assets/thermal-printer-58mm-vs-80mm-social.jpg --description "Vayuyaan guide comparing 58mm and 80mm thermal receipt printer paper formats."
+          inkscape assets/thermal-printer-58mm-vs-80mm-featured.svg --export-type=png --export-filename=/tmp/thermal-featured.png --export-width=1200
+          python -c "from PIL import Image; Image.open('/tmp/thermal-featured.png').convert('RGB').save('assets/thermal-printer-58mm-vs-80mm-featured.webp', 'WEBP', quality=88, method=6)"
       - name: Commit generated preview
         run: |
           git config user.name "github-actions[bot]"
