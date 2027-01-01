@@ -546,3 +546,14 @@ This automated validation checks repository-local links and fragment targets. It
 - Technical scope: common MANUAL, NEUTRAL and AUTO modes; typical three-channel output behaviour; connector identification; regulated supply checks; unloaded servo testing; multi-servo comparison; ESC signal-only use; ESC-specific calibration and propeller-off safety. Connector pin order, supply voltage, signal range and current limits are explicitly model-dependent.
 - Technical references: HiModel FD Servo Tester V2.1 instructions; RC Trains servo tester setup notes; RC4MAX servo tester notes; Arduino Servo library documentation. The article does not claim a physical hardware test or universal product specification.
 - Scope: GitHub Pages repository only. Windsor.ai was used read-only for Search Console research; the cleaned workbook supplied the product destination. The main website was not directly accessed or modified; Quora excluded and no other publishing platform changed.
+
+
+## 2027-01-01 — 58mm vs 80mm Thermal Printer Paper Size Guide
+- URL: https://vayuyaan13.github.io/vayuyaan/58mm-vs-80mm-thermal-printer-paper-size-guide/
+- Primary keyword: 58mm vs 80mm thermal printer
+- Supporting terms: 58mm thermal printer, 80mm thermal printer, thermal receipt paper size, receipt printer paper width, printable width, POS receipt layout
+- Intent: compare receipt paper formats and choose a printer / consumable size
+- Search Console evidence (last 30 days): 58mm thermal printer — 267 impressions, avg. position 4.41; bluetooth thermal printer — 573 impressions, avg. position 3.35; 58mm vs 80mm thermal printer-related query — 27 impressions, avg. position 5.07. Individual query rows; not additive totals.
+- Differentiation: existing GitHub article covers Bluetooth setup and troubleshooting; this guide covers paper dimensions, printable width, roll fit and selection.
+- Main-site product destinations sourced from the cleaned workbook: 58mm Bluetooth thermal printer and 80mm thermal printer.
+- Technical references: Epson TM-T20III Technical Reference Guide; Sanei BL2-58 manual; Epson TM-T20III product specification.
