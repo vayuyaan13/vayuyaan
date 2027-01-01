@@ -588,3 +588,14 @@ This automated validation checks repository-local links and fragment targets. It
 - SEO: canonical, title, meta description, keywords, Open Graph, X summary-large-image, TechArticle, BreadcrumbList and FAQPage JSON-LD, semantic headings, tables, worked calculation, troubleshooting and references.
 - Publication: immediately on 1 January 2027. The requested 12 September 2026 date was not used because it is in the past and no scheduled publication evidence exists.
 - Scope: GitHub Pages repository only. No direct access to, audit of or modification to vayuyaan.com.
+
+
+## Multiple-servo power distribution guide (1 January 2027)
+
+- URL: `arduino-multiple-servo-power-supply-guide/`.
+- Intent: current budgeting and power distribution for two or more hobby servos, including external regulated supply sizing, stall-current calculation, common ground and PCA9685 logic-versus-servo power rails.
+- Ownership: the SG90 calibration page remains about pulse width and safe endpoints; the potentiometer page remains a single-servo knob project; the servo tester page remains about tester modes. This guide owns multi-servo power distribution.
+- Main-site context: one early link to the existing SG90 overview. No main-site page was accessed or modified.
+- Incoming links added from the Arduino hub, homepage, SG90 calibration page, potentiometer project and servo tester guide.
+- References: Arduino servo basics and support troubleshooting, Adafruit PCA9685 wiring guide, Arduino Servo library API.
+- Canonical: the GitHub Pages URL above.
