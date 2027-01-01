@@ -50,3 +50,8 @@ For contributor pitches and general enquiries about this GitHub Pages learning h
 
 ## Content quality
 Prefer first-hand test notes, accurate code and wiring diagrams, specific troubleshooting guidance, component requirements, and expected results. Avoid thin pages, repeated keywords, and link schemes.
+
+
+## New guide — 1 January 2027
+- **58mm vs 80mm Thermal Printer: Paper Size & Buying Guide**: [https://vayuyaan13.github.io/vayuyaan/58mm-vs-80mm-thermal-printer-paper-size-guide/](https://vayuyaan13.github.io/vayuyaan/58mm-vs-80mm-thermal-printer-paper-size-guide/)
+- Intent: compare receipt paper formats, printable width, roll dimensions and POS layout; distinct from the existing Bluetooth setup and troubleshooting article.
